@@ -26,6 +26,7 @@ export const CHANGES = 'changes';
 export const HELP = 'help';
 export const AUTHOR = 'author';
 export const BUILD = 'build';
+export const VALUE = 'value';
 const TOAST_MS = 5000;
 const MIN_QUERY = 2;
 const MAX_HITS = 80;
@@ -424,7 +425,8 @@ export class LootfilterState {
       const r = await this.api.apply();
       if (isError(r)) return this.fail(r);
       const msg = this.i18n.t(r.sent ? 'lf.applied' : 'lf.saved', { command: r.command });
-      this.say(r.unresolved ? `${msg} ${this.i18n.t('lf.appliedUnresolved', { n: r.unresolved })}` : msg);
+      const extra = [r.unresolved ? this.i18n.t('lf.appliedUnresolved', { n: r.unresolved }) : '', r.valueSkipped ? this.i18n.t('lf.value.skipped') : ''].filter(Boolean);
+      this.say([msg, ...extra].join(' '));
       await this.refreshStatus();
     });
   }

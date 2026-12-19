@@ -750,6 +750,24 @@ export interface LootfilterHighlight {
   bases: string[];
 }
 
+export interface LootfilterValueTiers {
+  enabled: boolean;
+  /** Thresholds in Divine, high > mid > low. */
+  high: number;
+  mid: number;
+  low: number;
+}
+
+export interface LootfilterValueItem {
+  name: string;
+  value: number;
+}
+
+export interface LootfilterValuePreview {
+  league: string;
+  buckets: { high: LootfilterValueItem[]; mid: LootfilterValueItem[]; low: LootfilterValueItem[] };
+}
+
 export interface ExiladoLootfilterApi {
   status(): Promise<LootfilterReply<LootfilterStatus>>;
   pickFolder(): Promise<LootfilterReply<LootfilterStatus>>;
@@ -760,12 +778,16 @@ export interface ExiladoLootfilterApi {
   undo(index: number): Promise<LootfilterReply<LootfilterView>>;
   reset(types?: string[]): Promise<LootfilterReply<LootfilterView>>;
   apply(): Promise<
-    LootfilterReply<{ written: boolean; sent: boolean; unresolved: number; command: string }>
+    LootfilterReply<{ written: boolean; sent: boolean; unresolved: number; valueSkipped?: boolean; command: string }>
   >;
   fetchUpdate(): Promise<LootfilterReply<{ sent: boolean; command: string }>>;
   /** Bases good for the build, written in their own block at the top of the filter on Apply. */
   highlight(): Promise<LootfilterReply<LootfilterHighlight>>;
   setHighlight(h: LootfilterHighlight): Promise<LootfilterReply<LootfilterHighlight>>;
+  /** Currency-like items in three bands by their poe.ninja price, written at the top of the filter on Apply. */
+  valueTiers(): Promise<LootfilterReply<LootfilterValueTiers>>;
+  setValueTiers(t: LootfilterValueTiers): Promise<LootfilterReply<LootfilterValueTiers>>;
+  valuePreview(t: LootfilterValueTiers): Promise<LootfilterReply<LootfilterValuePreview> | { error: 'prices' }>;
   sounds(): Promise<LootfilterReply<{ game: boolean; custom: string[] }>>;
   sound(pick: LootfilterSoundPick): Promise<LootfilterReply<{ mime: string; data: Uint8Array }>>;
   /** cache: saved list only; auto: reads the site when the list is old; force: reads it now. */

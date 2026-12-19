@@ -32,6 +32,7 @@
     "test:character": "node --no-warnings scripts/test-character-pick.mjs",
     "test:character-diff": "node --no-warnings scripts/test-character-diff.mjs",
     "test:build-analysis": "node --no-warnings scripts/test-build-analysis.mjs",
+    "test:value-tiers": "node --no-warnings scripts/test-value-tiers.mjs",
     "test:build-bases": "node --no-warnings scripts/test-build-bases.mjs",
     "test:item-log": "node --no-warnings scripts/test-item-log.mjs",
     "test:progress-export": "node --no-warnings scripts/test-progress-export.mjs",

@@ -84,7 +84,8 @@
   color: var(--copper-2);
 }
 
-.pin {
+.pin,
+.ritual {
   width: 22px;
   height: 22px;
   display: grid;
@@ -96,11 +97,13 @@
   cursor: pointer;
 }
 
-.pin:hover {
+.pin:hover,
+.ritual:hover {
   color: var(--text);
 }
 
-.pin.on {
+.pin.on,
+.ritual.on {
   color: var(--copper-2);
   background: rgba(224, 172, 88, 0.22);
 }
@@ -121,12 +124,14 @@
 }
 
 .topbar button.lg {
+  margin-right: auto;
   border: none;
   background: transparent;
   cursor: grab;
 }
 
 .topbar button.pin,
+.topbar button.ritual,
 .topbar button.x,
 .topbar .lg-menu {
   cursor: pointer;

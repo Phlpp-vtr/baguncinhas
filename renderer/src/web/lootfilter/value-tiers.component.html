@@ -1,0 +1,61 @@
+<section class="value">
+  <header>
+    <h2><app-icon name="coins" [size]="22" /> {{ 'lf.value.title' | t }}</h2>
+    <p class="intro">{{ 'lf.value.intro' | t }}</p>
+  </header>
+
+  <div class="controls">
+    <label class="num">
+      {{ 'lf.value.high' | t }}
+      <input type="number" min="0.001" step="0.1" [ngModel]="high()" (ngModelChange)="high.set($event)" />
+    </label>
+    <label class="num">
+      {{ 'lf.value.mid' | t }}
+      <input type="number" min="0.001" step="0.01" [ngModel]="mid()" (ngModelChange)="mid.set($event)" />
+    </label>
+    <label class="num">
+      {{ 'lf.value.low' | t }}
+      <input type="number" min="0.001" step="0.01" [ngModel]="low()" (ngModelChange)="low.set($event)" />
+    </label>
+    <label class="switch">
+      <input type="checkbox" [ngModel]="enabled()" (ngModelChange)="enabled.set($event)" />
+      {{ 'lf.value.enable' | t }}
+    </label>
+    <button class="btn primary" [disabled]="saving() || !valid()" (click)="save()">
+      <app-icon name="check" [size]="16" /> {{ 'lf.value.save' | t }}
+    </button>
+  </div>
+  @if (!valid()) {
+    <p class="bad">{{ 'lf.value.invalid' | t }}</p>
+  }
+
+  @if (loading()) {
+    <p class="muted"><span class="spin"></span> {{ 'lf.value.loading' | t }}</p>
+  } @else if (failed()) {
+    <p class="bad">{{ 'lf.value.noPrices' | t }}</p>
+  } @else {
+    @if (league()) {
+      <p class="muted">{{ 'lf.value.league' | t: { league: league() } }}</p>
+    }
+    <div class="bands">
+      @for (b of bands(); track b.tier) {
+        <div class="band">
+          <span class="drop" [class]="'drop ' + b.tier">{{ 'lf.value.sample.' + b.tier | t }}</span>
+          @if (b.items.length) {
+            <ul>
+              @for (i of b.items; track i.name) {
+                <li><span>{{ i.name }}</span><b>{{ fmt(i) }} div</b></li>
+              }
+            </ul>
+            @if (b.more) {
+              <small class="muted">{{ 'lf.value.more' | t: { n: b.more } }}</small>
+            }
+          } @else {
+            <small class="muted">{{ 'lf.value.empty' | t }}</small>
+          }
+        </div>
+      }
+    </div>
+  }
+  <p class="note"><app-icon name="info" [size]="16" /><span>{{ 'lf.value.note' | t }}</span></p>
+</section>

@@ -3,6 +3,7 @@ import { bridge } from '../background/bridge';
 import { TPipe } from '../i18n/i18n';
 import { ActionBarComponent } from './action-bar/action-bar.component';
 import { PriceEstimateComponent } from './action-bar/price-estimate.component';
+import { RitualListComponent } from './ritual/ritual-list.component';
 import { ResultOptionsComponent } from './action-bar/result-options.component';
 import { ItemFiltersComponent } from './filters/item-filters.component';
 import { StatListComponent } from './filters/stat-list.component';
@@ -30,6 +31,7 @@ import { TradeListingComponent } from './trade/trade-listing.component';
     StatListComponent,
     ActionBarComponent,
     PriceEstimateComponent,
+    RitualListComponent,
     ResultOptionsComponent,
     TradeBulkComponent,
     TradeListingComponent,

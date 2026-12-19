@@ -10,8 +10,9 @@ import { LootfilterTiersComponent } from './lootfilter-tiers.component';
 import { FilterGroup } from './lootfilter-groups';
 import { LootfilterHelpComponent } from './lootfilter-help.component';
 import { LootfilterAuthorComponent } from './lootfilter-author.component';
-import { AUTHOR, BUILD, CHANGES, HELP, LootfilterState } from './lootfilter.state';
+import { AUTHOR, BUILD, CHANGES, HELP, LootfilterState, VALUE } from './lootfilter.state';
 import { LootfilterBuildComponent } from './build-bases.component';
+import { LootfilterValueComponent } from './value-tiers.component';
 
 const titleCase = (code: string): string =>
   code
@@ -29,7 +30,7 @@ const strictnessName = (code: string): string => {
 
 @Component({
   selector: 'app-lootfilter',
-  imports: [TPipe, IconComponent, PageHeadComponent, SelectComponent, SideNavComponent, LootfilterTiersComponent, LootfilterSearchComponent, LootfilterChangesComponent, LootfilterHelpComponent, LootfilterAuthorComponent, LootfilterBuildComponent],
+  imports: [TPipe, IconComponent, PageHeadComponent, SelectComponent, SideNavComponent, LootfilterTiersComponent, LootfilterSearchComponent, LootfilterChangesComponent, LootfilterHelpComponent, LootfilterAuthorComponent, LootfilterBuildComponent, LootfilterValueComponent],
   providers: [LootfilterState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lootfilter.component.html',
@@ -42,9 +43,11 @@ export class LootfilterComponent implements OnInit {
   protected readonly HELP = HELP;
   protected readonly AUTHOR = AUTHOR;
   protected readonly BUILD = BUILD;
+  protected readonly VALUE = VALUE;
 
   protected readonly navItems = computed<SideNavItem[]>(() => [
     { id: BUILD, icon: 'target', label: 'lf.build.title', accent: true },
+    { id: VALUE, icon: 'coins', label: 'lf.value.title', accent: true },
     { id: AUTHOR, icon: 'shield', label: 'lf.zh.title', accent: true },
     { id: HELP, icon: 'help', label: 'lf.howTo' },
     { id: CHANGES, icon: 'list', label: 'lf.changes', count: this.state.view()?.intents.length ?? 0 },

@@ -1,0 +1,25 @@
+@if (store.on()) {
+  <section class="ritual" [attr.aria-label]="'price.ritual.title' | t">
+    <div class="head">
+      <b>{{ 'price.ritual.title' | t }}</b>
+      <small>{{ store.entries().length }}</small>
+      @if (store.entries().length) {
+        <button type="button" class="clear" (click)="store.clear()">{{ 'price.ritual.clear' | t }}</button>
+      }
+    </div>
+    @if (store.entries().length) {
+      <ol>
+        @for (e of store.entries(); track e.key; let i = $index) {
+          <li [class.top]="i === 0" [class.now]="e.key === store.currentKey()">
+            <span class="pos">#{{ i + 1 }}</span>
+            <span class="name">{{ e.name }}</span>
+            <span class="val">{{ price(e) }}</span>
+            <button type="button" class="rm" (click)="store.remove(e.key)" [title]="'price.ritual.remove' | t" [attr.aria-label]="'price.ritual.remove' | t">×</button>
+          </li>
+        }
+      </ol>
+    } @else {
+      <p class="hint">{{ 'price.ritual.hint' | t }}</p>
+    }
+  </section>
+}

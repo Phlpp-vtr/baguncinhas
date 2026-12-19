@@ -4,8 +4,11 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 
 const root = path.resolve(import.meta.dirname, '..');
-const { pickBases, slugsFor, baseDps, CLASS_PROFILES } = await import('../renderer/src/web/lootfilter/build-bases.ts');
-const { cleanHighlight, highlightBlock } = createRequire(import.meta.url)('../main/src/lootfilter/build-highlight.cjs');
+const { pickBases, slugsFor, baseDps, CLASS_PROFILES } =
+  await import('../renderer/src/web/lootfilter/build-bases.ts');
+const { cleanHighlight, highlightBlock } = createRequire(import.meta.url)(
+  '../main/src/lootfilter/build-highlight.cjs',
+);
 
 let errors = 0;
 let checked = 0;
@@ -28,10 +31,17 @@ const load = (cls) => {
 // --- every class gets weapons, armour and jewellery from the real data ---
 for (const cls of Object.keys(CLASS_PROFILES)) {
   const picks = pickBases(cls, 80, load(cls));
-  for (const g of ['damage', 'defence', 'jewellery']) ok(picks.some((b) => b.group === g), `${cls}: tem bases de ${g}`);
+  for (const g of ['damage', 'defence', 'jewellery'])
+    ok(
+      picks.some((b) => b.group === g),
+      `${cls}: tem bases de ${g}`,
+    );
   ok(new Set(picks.map((b) => b.name)).size === picks.length, `${cls}: sem base repetida`);
   ok(picks.length <= 60, `${cls}: cabe no limite do filtro (${picks.length})`);
-  ok(picks.every((b) => !/"/.test(b.name)), `${cls}: nomes sem aspas`);
+  ok(
+    picks.every((b) => !/"/.test(b.name)),
+    `${cls}: nomes sem aspas`,
+  );
 }
 
 // --- Duelist: swords first, by base DPS, and str/dex armour ---
@@ -41,8 +51,14 @@ for (const cls of Object.keys(CLASS_PROFILES)) {
   const swords = picks.filter((b) => b.slug === 'One_Hand_Swords');
   ok(swords.length === 3, 'duelista: 3 espadas de uma mão');
   const best = Math.max(...data.One_Hand_Swords.filter((b) => b.lvl <= 85).map(baseDps));
-  ok(swords[0] && swords[0].why === `dps:${best}`, `duelista: a primeira espada tem o maior DPS base (${best})`);
-  ok(picks.some((b) => b.slug === 'Body_Armours'), 'duelista: tem armadura de corpo');
+  ok(
+    swords[0] && swords[0].why === `dps:${best}`,
+    `duelista: a primeira espada tem o maior DPS base (${best})`,
+  );
+  ok(
+    picks.some((b) => b.slug === 'Body_Armours'),
+    'duelista: tem armadura de corpo',
+  );
 }
 
 // --- level limits: a level 10 character does not see level 70 bases ---
@@ -57,18 +73,43 @@ ok(pickBases('Unknown', 80, {}).length === 0, 'classe desconhecida: nenhuma base
 {
   ok(highlightBlock({ enabled: false, bases: ['Golden Blade'] }) === '', 'desligado: sem bloco');
   ok(highlightBlock({ enabled: true, bases: [] }) === '', 'sem bases: sem bloco');
-  const text = highlightBlock({ enabled: true, cls: 'Duelist', bases: ['Golden Blade', 'Energy Blade'] });
+  const text = highlightBlock({
+    enabled: true,
+    cls: 'Duelist',
+    bases: ['Golden Blade', 'Energy Blade'],
+  });
   ok(text.startsWith('Show # BAGUNCINHAS'), 'bloco começa com Show');
   ok(text.includes('BaseType == "Golden Blade" "Energy Blade"'), 'bloco lista as bases');
   ok(text.includes('Rarity Normal Magic Rare'), 'bloco não pega únicos');
   ok(!/Continue/.test(text), 'bloco sem Continue');
-  ok(highlightBlock({ enabled: true, bases: ['A'] }, '\r\n').includes('\r\n'), 'segue o fim de linha do filtro');
-  const bad = cleanHighlight({ enabled: true, cls: 'Duel ist', bases: ['ok', 'bad"quote', 'x\ny', 'ok', 'a'.repeat(90)] });
-  ok(JSON.stringify(bad.bases) === '["ok"]', 'aspas, quebra de linha, repetidas e nomes longos saem');
+  ok(
+    highlightBlock({ enabled: true, bases: ['A'] }, '\r\n').includes('\r\n'),
+    'segue o fim de linha do filtro',
+  );
+  const bad = cleanHighlight({
+    enabled: true,
+    cls: 'Duel ist',
+    bases: ['ok', 'bad"quote', 'x\ny', 'ok', 'a'.repeat(90)],
+  });
+  ok(
+    JSON.stringify(bad.bases) === '["ok"]',
+    'aspas, quebra de linha, repetidas e nomes longos saem',
+  );
   ok(bad.cls === '', 'classe inválida sai');
-  ok(cleanHighlight({ enabled: true, bases: Array.from({ length: 80 }, (_, i) => 'B' + i) }).bases.length === 60, 'no máximo 60 bases');
-  ok(cleanHighlight(null).enabled === false && cleanHighlight([1]).enabled === false, 'entrada estranha vira vazio');
+  ok(
+    cleanHighlight({ enabled: true, bases: Array.from({ length: 80 }, (_, i) => 'B' + i) }).bases
+      .length === 60,
+    'no máximo 60 bases',
+  );
+  ok(
+    cleanHighlight(null).enabled === false && cleanHighlight([1]).enabled === false,
+    'entrada estranha vira vazio',
+  );
 }
 
-console.log(errors ? `bases da build: ${errors} de ${checked} testes falharam.` : `bases da build: ${checked} testes ok`);
+console.log(
+  errors
+    ? `bases da build: ${errors} de ${checked} testes falharam.`
+    : `bases da build: ${checked} testes ok`,
+);
 process.exit(errors ? 1 : 0);

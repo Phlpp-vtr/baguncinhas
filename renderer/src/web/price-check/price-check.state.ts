@@ -12,6 +12,8 @@ import { CATALYSTS, applyCatalyst, catalystAmounts, type CatalystType } from './
 import { socketedAugments } from './item-editor/price-extraction';
 import { PriceDataService, type AnointData, type Augment } from './trade/price-data.service';
 import { PriceService } from './trade/price.service';
+import { estimateDiv } from './ritual/ritual-rank';
+import { RitualStore } from './ritual/ritual.store';
 
 // 100% takes the minimum of its defense and damage down to 0.
 const NORMAL_ITEM_RANGE_PCT = 100;
@@ -24,6 +26,7 @@ export class PriceCheckState {
   private i18n = inject(I18n);
   private data = inject(PriceDataService);
   private svc = inject(PriceService);
+  private ritual = inject(RitualStore);
   private itemLang = inject(ItemLangService);
   private game = inject(GameTextService);
   private readonly iconsReady = inject(IconsService).load();
@@ -218,7 +221,12 @@ export class PriceCheckState {
     }
     this.dirty.set(false);
     bridge.price.tip(null, 0);
+    const it = this.item();
     await this.svc.run(plan, this.listing());
+    // Only the search that just ended, for the item still on screen.
+    if (it && it === this.item() && !this.svc.busy()) {
+      this.ritual.record(it, estimateDiv({ reference: this.svc.reference(), listings: this.svc.listings(), bulk: this.svc.bulk() }));
+    }
   }
 
   touch(): void {

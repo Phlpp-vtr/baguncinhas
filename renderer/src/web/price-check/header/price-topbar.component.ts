@@ -4,6 +4,7 @@ import { I18n, TPipe } from '../../i18n/i18n';
 import { PriceCheckState } from '../price-check.state';
 import { PriceService } from '../trade/price.service';
 import { divRateLines, pickDivRate } from './div-rate';
+import { RitualStore } from '../ritual/ritual.store';
 
 @Component({
   selector: 'app-price-topbar',
@@ -15,6 +16,7 @@ import { divRateLines, pickDivRate } from './div-rate';
 export class PriceTopbarComponent {
   protected state = inject(PriceCheckState);
   protected svc = inject(PriceService);
+  protected ritual = inject(RitualStore);
   private i18n = inject(I18n);
 
   protected readonly leagueMenu = signal(false);
@@ -87,7 +89,7 @@ export class PriceTopbarComponent {
   // A click without moving is still a click.
   protected barDown(e: MouseEvent): void {
     const t = e.target as HTMLElement | null;
-    if (e.button !== 0 || t?.closest('.pin, .x, .lg-menu, .rate, .rate-pop')) return;
+    if (e.button !== 0 || t?.closest('.pin, .ritual, .x, .lg-menu, .rate, .rate-pop')) return;
     const sx = e.screenX;
     const sy = e.screenY;
     let moved = false;

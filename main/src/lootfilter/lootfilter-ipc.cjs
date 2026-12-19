@@ -16,6 +16,7 @@ const { applyIntents, validateIntent, cleanTarget } = require('./filter-intents.
 const { mergeIntents, withoutLook } = require('./filter-changes.cjs');
 const { buildView } = require('./filter-view.cjs');
 const { cleanHighlight, highlightBlock } = require('./build-highlight.cjs');
+const { cleanValueTiers, bucketize, valueBlocks, collectLines } = require('./value-tiers.cjs');
 const sounds = require('./alert-sounds.cjs');
 const { JsonStore } = require('../host-files/store.cjs');
 const tradeAuth = require('../trade/trade-auth.cjs');
@@ -71,8 +72,35 @@ function loadBase(online) {
 
 // The build highlight counts as a change too; while it is off the key stays the old one (no false "pending").
 function appliedKey(intents) {
-  const hl = lfStore.getData().highlight;
-  return hl && hl.enabled ? lfStore.changesKey({ intents, highlight: hl }) : lfStore.changesKey(intents);
+  const { highlight: hl, valueTiers: vt } = lfStore.getData();
+  const extra = { ...(hl && hl.enabled ? { highlight: hl } : {}), ...(vt && vt.enabled ? { valueTiers: vt } : {}) };
+  return Object.keys(extra).length ? lfStore.changesKey({ intents, ...extra }) : lfStore.changesKey(intents);
+}
+
+// The player's price league, or the one poe.ninja suggests.
+async function valueLeague() {
+  const wanted = shared.config?.price?.league;
+  if (typeof wanted === 'string' && wanted) return wanted;
+  return (await shared.trade.leagues()).suggested;
+}
+
+async function valueBuckets(tiers) {
+  const league = await valueLeague();
+  const lines = await collectLines((lg, type) => shared.trade.ninja(lg, type), league);
+  return { league, buckets: bucketize(lines, tiers) };
+}
+
+// Prices are read when applying; without poe.ninja the filter is still written, only without the value bands.
+async function valueText(eol) {
+  const vt = lfStore.getData().valueTiers;
+  if (!vt || !vt.enabled) return { text: '', skipped: false };
+  try {
+    const { buckets } = await valueBuckets(vt);
+    return { text: valueBlocks(buckets, eol), skipped: false };
+  } catch (err) {
+    dlog('lootfilter: precos do poe.ninja indisponiveis', { msg: err && err.message });
+    return { text: '', skipped: true };
+  }
 }
 
 function status() {
@@ -94,7 +122,7 @@ function status() {
       !!current &&
       (applied
         ? applied.changes !== appliedKey(lfStore.intentsFor(current.name))
-        : lfStore.intentsFor(current.name).length > 0 || !!(data.highlight && data.highlight.enabled)),
+        : lfStore.intentsFor(current.name).length > 0 || !!(data.highlight && data.highlight.enabled) || !!(data.valueTiers && data.valueTiers.enabled)),
     localName: paths.LOCAL_NAME,
   };
 }
@@ -187,10 +215,12 @@ async function applyToGame() {
   const intents = lfStore.intentsFor(ctx.online.name);
   const { filter, unresolved } = applyIntents(loadBase(ctx.online), intents);
   const target = paths.localFilterPath(ctx.dir);
+  const text = serializeFilter(stripOnlineHeader(filter));
+  const eol = text.includes('\r\n') ? '\r\n' : '\n';
+  const value = await valueText(eol);
   try {
     lfStore.backupLocal(target);
-    const text = serializeFilter(stripOnlineHeader(filter));
-    lfStore.writeAtomic(target, highlightBlock(lfStore.getData().highlight, text.includes('\r\n') ? '\r\n' : '\n') + text);
+    lfStore.writeAtomic(target, value.text + highlightBlock(lfStore.getData().highlight, eol) + text);
   } catch (err) {
     dlog('lootfilter: erro ao gravar', { code: errorCode(err) });
     return { error: 'write-failed' };
@@ -199,7 +229,7 @@ async function applyToGame() {
   checkForUpdate(true);
   const sent = await sendToGame(`/itemfilter ${paths.LOCAL_NAME}`);
   dlog('lootfilter: aplicado', { changes: intents.length, unresolved: unresolved.length, sent });
-  return { written: true, sent, unresolved: unresolved.length, command: `/itemfilter ${paths.LOCAL_NAME}` };
+  return { written: true, sent, unresolved: unresolved.length, valueSkipped: value.skipped, command: `/itemfilter ${paths.LOCAL_NAME}` };
 }
 
 async function fetchUpdate() {
@@ -386,6 +416,24 @@ function registerLootfilterIpc() {
     call((raw) => {
       lfStore.setHighlight(cleanHighlight(raw));
       return lfStore.getData().highlight;
+    }),
+  );
+  ipcMain.handle('lootfilter:value-tiers', call(() => lfStore.getData().valueTiers));
+  ipcMain.handle(
+    'lootfilter:set-value-tiers',
+    call((raw) => {
+      lfStore.setValueTiers(cleanValueTiers(raw));
+      return lfStore.getData().valueTiers;
+    }),
+  );
+  ipcMain.handle(
+    'lootfilter:value-preview',
+    call(async (raw) => {
+      try {
+        return await valueBuckets(cleanValueTiers(raw));
+      } catch {
+        return { error: 'prices' };
+      }
     }),
   );
   ipcMain.handle('lootfilter:fetch-update', call(fetchUpdate));
