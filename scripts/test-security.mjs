@@ -25,7 +25,7 @@ const test = (name, fn) => {
   }
 };
 
-const RENDERER = path.join('C:\\', 'App', 'resources', 'app.asar', 'dist', 'guia-do-exilado', 'browser');
+const RENDERER = path.join('C:\\', 'App', 'resources', 'app.asar', 'dist', 'baguncinhas', 'browser');
 const rel = { packaged: true, rendererDir: RENDERER };
 const dev = { packaged: false, rendererDir: RENDERER };
 const fileUrl = (p) => pathToFileURL(p).toString();

@@ -133,8 +133,8 @@ await test('corpo: no máximo 4 KB', () => {
 });
 
 await test('sussurro: texto certo nos dois idiomas', () => {
-  assert.equal(m.buildWhisper('BrasaViva', 'Trial 4', 'pt', 2, 'divine'), '@BrasaViva Olá, quero contratar seu serviço "Trial 4" por 2 Divine (Guia do Exilado).');
-  assert.equal(m.buildWhisper('BrasaViva', 'Trial 4', 'en'), '@BrasaViva Hi, I want to hire your "Trial 4" service (Guia do Exilado).');
+  assert.equal(m.buildWhisper('BrasaViva', 'Trial 4', 'pt', 2, 'divine'), '@BrasaViva Olá, quero contratar seu serviço "Trial 4" por 2 Divine (BAGUNCINHAS).');
+  assert.equal(m.buildWhisper('BrasaViva', 'Trial 4', 'en'), '@BrasaViva Hi, I want to hire your "Trial 4" service (BAGUNCINHAS).');
 });
 
 await test('sussurro: quebra de linha, aspas e comando no título não escapam', () => {
@@ -159,10 +159,10 @@ await test('sussurro: título longo cabe em 256', () => {
 });
 
 await test('sussurro em quantidade: anúncio de venda vira "quero comprar"', () => {
-  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 50, 0.3, 'exalted', 'pt'), '@BrasaViva Olá, quero comprar 50x Chaos Orb por 15 Exalted (Guia do Exilado).');
-  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 50, 0.3, 'exalted', 'en'), '@BrasaViva Hi, I want to buy 50x Chaos Orb for 15 Exalted (Guia do Exilado).');
-  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Breach Tablet', 3, 1.25, 'mirror', 'en'), '@BrasaViva Hi, I want to buy 3x Breach Tablet for 3.75 Mirror (Guia do Exilado).');
-  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 3, 0.33, 'chaos', 'pt'), '@BrasaViva Olá, quero comprar 3x Chaos Orb por 0,99 Chaos (Guia do Exilado).');
+  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 50, 0.3, 'exalted', 'pt'), '@BrasaViva Olá, quero comprar 50x Chaos Orb por 15 Exalted (BAGUNCINHAS).');
+  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 50, 0.3, 'exalted', 'en'), '@BrasaViva Hi, I want to buy 50x Chaos Orb for 15 Exalted (BAGUNCINHAS).');
+  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Breach Tablet', 3, 1.25, 'mirror', 'en'), '@BrasaViva Hi, I want to buy 3x Breach Tablet for 3.75 Mirror (BAGUNCINHAS).');
+  assert.equal(m.buildBulkWhisper('BrasaViva', 'sell', 'Chaos Orb', 3, 0.33, 'chaos', 'pt'), '@BrasaViva Olá, quero comprar 3x Chaos Orb por 0,99 Chaos (BAGUNCINHAS).');
 });
 
 await test('sussurro em quantidade: entrada ruim não gera nada e não escapa da linha', () => {
@@ -182,9 +182,9 @@ await test('pedido em quantidade: entre o mínimo e o total do anúncio', () => 
   for (const q of [9, 101, 0, 5.5, null, undefined, 'x']) badInput(() => m.needDealQty(s, q));
   assert.equal(m.needDealQty({ kind: 'service' }, 999), null);
   const listing = { kind: 'sell', character: 'Brasa', title: 'Rune', amount: 2, currency: 'exalted', qty: 10, minQty: 2 };
-  assert.equal(m.whisperFor(listing, 'pt', 4), '@Brasa Olá, quero comprar 4x Rune por 8 Exalted (Guia do Exilado).');
+  assert.equal(m.whisperFor(listing, 'pt', 4), '@Brasa Olá, quero comprar 4x Rune por 8 Exalted (BAGUNCINHAS).');
   assert.equal(m.whisperFor({ ...listing, kind: 'buy' }, 'pt', 4), '', 'no whisper for the dropped buy side');
-  assert.equal(m.whisperFor({ kind: 'service', character: 'Brasa', title: 'Trial' }, 'en', null), '@Brasa Hi, I want to hire your "Trial" service (Guia do Exilado).');
+  assert.equal(m.whisperFor({ kind: 'service', character: 'Brasa', title: 'Trial' }, 'en', null), '@Brasa Hi, I want to hire your "Trial" service (BAGUNCINHAS).');
 });
 
 await test('PKCE: desafio = base64url(sha256(verificador))', () => {

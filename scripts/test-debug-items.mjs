@@ -1,11 +1,11 @@
 // Runs every item saved by the debug log (one block per "===== <date>") through the price check: parseItem -> buildPlan -> trade query.
 // Reports per item what the price check would do and flags anything suspicious. Needs the trade lists the app saved.
-// Usage: node --no-warnings scripts/test-debug-items.mjs [path]   (default: %APPDATA%\guia-do-exilado\debug-itens.log)
+// Usage: node --no-warnings scripts/test-debug-items.mjs [path]   (default: %APPDATA%\baguncinhas\debug-itens.log)
 import fs from 'node:fs';
 import path from 'node:path';
 import { LISTINGS, checkQuery, loadTradeData, makePriceData, ptTranslator } from './item-fixtures.mjs';
 
-const file = process.argv[2] ?? path.join(process.env.APPDATA ?? '', 'guia-do-exilado', 'debug-itens.log');
+const file = process.argv[2] ?? path.join(process.env.APPDATA ?? '', 'baguncinhas', 'debug-itens.log');
 if (!fs.existsSync(file)) {
   console.log(`Sem o log de itens (${file}): nada a testar.`);
   process.exit(0);

@@ -175,7 +175,7 @@ test('casamento: só texto exato ou oposto, nunca a forma solta', () => {
 const siteStats = (lang) => {
   const env = process.env[`TRADE_STATS_${lang.toUpperCase()}`];
   if (env) return JSON.parse(fs.readFileSync(env, 'utf8')).result;
-  const cache = process.env.APPDATA && path.join(process.env.APPDATA, 'guia-do-exilado', 'price-data', `trade-data-${lang}.json`);
+  const cache = process.env.APPDATA && path.join(process.env.APPDATA, 'baguncinhas', 'price-data', `trade-data-${lang}.json`);
   return cache && fs.existsSync(cache) ? JSON.parse(fs.readFileSync(cache, 'utf8')).stats : null;
 };
 const site = siteStats('en');

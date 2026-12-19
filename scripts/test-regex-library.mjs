@@ -256,7 +256,7 @@ const SAMPLE = [
   await src.list.exportCollection();
   const text = clipboard.texts.at(-1);
   const json = JSON.parse(text);
-  same([json.app, json.kind, json.items.length], ['guia-do-exilado', 'regex-collection', 4], 'exportar: formato da coleção');
+  same([json.app, json.kind, json.items.length], ['baguncinhas', 'regex-collection', 4], 'exportar: formato da coleção');
   ok(json.items.every((i) => !('id' in i)), 'exportar: ids não vão junto');
   same(src.flashes.at(-1), 'regex.saved.exported', 'exportar: avisa');
 
