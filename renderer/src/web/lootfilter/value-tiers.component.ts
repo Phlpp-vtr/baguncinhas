@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, inject, linkedSignal, resource, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  linkedSignal,
+  resource,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import type { LootfilterValueItem, LootfilterValueTiers } from '../../../../ipc/types';
 import { bridge } from '../background/bridge';
@@ -33,7 +41,9 @@ export class LootfilterValueComponent {
   });
 
   // Never set up yet: the switch starts on, so the first Save turns the bands on.
-  protected readonly enabled = linkedSignal(() => this.savedTiers().enabled || isDefault(this.savedTiers()));
+  protected readonly enabled = linkedSignal(
+    () => this.savedTiers().enabled || isDefault(this.savedTiers()),
+  );
   protected readonly high = linkedSignal(() => this.savedTiers().high);
   protected readonly mid = linkedSignal(() => this.savedTiers().mid);
   protected readonly low = linkedSignal(() => this.savedTiers().low);
@@ -47,12 +57,19 @@ export class LootfilterValueComponent {
   }));
   protected readonly valid = computed(() => {
     const { high, mid, low } = this.current();
-    return [high, mid, low].every((n) => Number.isFinite(n) && n >= 0.001 && n <= 10000) && high > mid && mid > low;
+    return (
+      [high, mid, low].every((n) => Number.isFinite(n) && n >= 0.001 && n <= 10000) &&
+      high > mid &&
+      mid > low
+    );
   });
 
   // Re-read when the thresholds change; poe.ninja prices come from the app's memory, so this is cheap.
   private readonly preview = resource({
-    params: () => (this.valid() ? { high: this.current().high, mid: this.current().mid, low: this.current().low } : undefined),
+    params: () =>
+      this.valid()
+        ? { high: this.current().high, mid: this.current().mid, low: this.current().low }
+        : undefined,
     loader: ({ params }) => bridge.lootfilter.valuePreview({ ...params, enabled: true }),
   });
   protected readonly loading = computed(() => this.preview.isLoading());

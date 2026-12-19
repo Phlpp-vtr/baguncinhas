@@ -21,11 +21,16 @@ export class RitualStore {
     }
   }
 
-  record(item: { itemClass: string; rarity: string; name: string; base: string }, div: number | null): void {
+  record(
+    item: { itemClass: string; rarity: string; name: string; base: string },
+    div: number | null,
+  ): void {
     const key = ritualKey(item);
     this.currentKey.set(key);
     if (!this.on() || div === null) return;
-    this.entries.update((list) => withEntry(list, { key, name: ritualName(item), div, at: Date.now() }));
+    this.entries.update((list) =>
+      withEntry(list, { key, name: ritualName(item), div, at: Date.now() }),
+    );
   }
 
   remove(key: string): void {

@@ -34,7 +34,9 @@ export function estimateDiv(rows: PriceRows): number | null {
 
 /** The same item checked again takes its new price; the list stays sorted and short. */
 export function withEntry(list: readonly RitualEntry[], entry: RitualEntry): RitualEntry[] {
-  return [...list.filter((e) => e.key !== entry.key), entry].sort((a, b) => b.div - a.div || b.at - a.at).slice(0, RITUAL_MAX);
+  return [...list.filter((e) => e.key !== entry.key), entry]
+    .sort((a, b) => b.div - a.div || b.at - a.at)
+    .slice(0, RITUAL_MAX);
 }
 
 export function withoutEntry(list: readonly RitualEntry[], key: string): RitualEntry[] {
@@ -46,6 +48,13 @@ export function ritualName(item: { rarity: string; name: string; base: string })
   return (item.rarity === 'Unique' ? item.name : item.base) || item.name || item.base;
 }
 
-export function ritualKey(item: { itemClass: string; rarity: string; name: string; base: string }): string {
-  return [item.itemClass, item.rarity, item.rarity === 'Unique' ? item.name : '', item.base].join('|');
+export function ritualKey(item: {
+  itemClass: string;
+  rarity: string;
+  name: string;
+  base: string;
+}): string {
+  return [item.itemClass, item.rarity, item.rarity === 'Unique' ? item.name : '', item.base].join(
+    '|',
+  );
 }
