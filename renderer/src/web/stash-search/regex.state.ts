@@ -218,7 +218,7 @@ export class RegexState {
   async exportCollection(): Promise<void> {
     const items = this.cfg.config().regex.saved.map(({ name, category, variants, fav, kind, sel }) => ({ name, category, variants, fav: !!fav, kind, sel }));
     try {
-      await bridge.clipboard.write(JSON.stringify({ app: 'guia-do-exilado', kind: 'regex-collection', items }));
+      await bridge.clipboard.write(JSON.stringify({ app: 'baguncinhas', kind: 'regex-collection', items }));
       this.flash(this.i18n.t('regex.saved.exported'));
     } catch {
       this.flash(this.i18n.t('regex.copyFail'));

@@ -137,7 +137,7 @@ class TradeClient {
   }
 
   userAgent() {
-    const base = (app.userAgentFallback || '').replace(/\s+Electron\/\S+/i, '').replace(/\s+guia-do-exilado\/\S+/i, '');
+    const base = (app.userAgentFallback || '').replace(/\s+Electron\/\S+/i, '').replace(/\s+baguncinhas\/\S+/i, '');
     return `${base} GuiaDoExilado/${app.getVersion()}`.trim();
   }
 

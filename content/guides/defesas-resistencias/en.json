@@ -106,7 +106,7 @@
         {
           "t": "callout",
           "kind": "info",
-          "text": "Some quests give **permanent resistances**. You can see where to get each one in **Campaign > Rewards**, here in Guia do Exilado. Do not leave any behind."
+          "text": "Some quests give **permanent resistances**. You can see where to get each one in **Campaign > Rewards**, here in BAGUNCINHAS. Do not leave any behind."
         }
       ]
     },
@@ -204,7 +204,7 @@
     {
       "id": "no-guia",
       "title": "Let the Guide do it for you",
-      "intro": "Guia do Exilado already brings all of this ready.",
+      "intro": "BAGUNCINHAS already brings all of this ready.",
       "blocks": [
         {
           "t": "p",

@@ -46,6 +46,17 @@ contextBridge.exposeInMainWorld('exilado', {
     onAppSnapshot: on('obs:app-snapshot'),
     appEvent: (payload) => ipcRenderer.send('obs:app-event', payload),
   },
+  helicopter: {
+    get: () => ipcRenderer.invoke('helicopter:get'),
+    check: () => ipcRenderer.invoke('helicopter:check'),
+    install: () => ipcRenderer.invoke('helicopter:install'),
+    launch: () => ipcRenderer.invoke('helicopter:launch'),
+    info: () => ipcRenderer.invoke('helicopter:info'),
+    openFolder: (which) => ipcRenderer.invoke('helicopter:openFolder', which),
+    showGameFile: (file) => ipcRenderer.invoke('helicopter:showGameFile', file),
+    onStatus: on('helicopter:status'),
+  },
+  community: { builds: () => ipcRenderer.invoke('builds:community') },
   update: {
     get: () => ipcRenderer.invoke('update:get'),
     check: () => ipcRenderer.invoke('update:check'),

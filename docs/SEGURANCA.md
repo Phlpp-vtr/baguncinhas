@@ -1,6 +1,6 @@
 # Segurança
 
-O Guia do Exilado funciona como um programa aberto ao lado do jogo. Ele segue as regras da GGG para ferramentas
+O BAGUNCINHAS funciona como um programa aberto ao lado do jogo. Ele segue as regras da GGG para ferramentas
 de terceiros: cada tecla ou clique seu faz no máximo uma ação no jogo, e nada acontece sozinho.
 
 ## O que o app nunca faz
@@ -52,7 +52,7 @@ This product isn't affiliated with or endorsed by Grinding Gear Games in any way
 
 # Security (English)
 
-Guia do Exilado works like a program open next to the game. It follows GGG's rules for third-party tools:
+BAGUNCINHAS works like a program open next to the game. It follows GGG's rules for third-party tools:
 each key press or click of yours does at most one action in the game, and nothing happens on its own.
 
 ## What the app never does

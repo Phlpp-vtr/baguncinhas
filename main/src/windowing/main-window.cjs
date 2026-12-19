@@ -63,7 +63,7 @@ function createMainWindow() {
     minHeight: 680,
     show: false,
     backgroundColor: '#181613',
-    title: 'Guia do Exilado',
+    title: 'BAGUNCINHAS',
     titleBarStyle: 'hidden',
     titleBarOverlay: { color: '#00000000', symbolColor: '#c9a27a', height: titleBarHeight() },
     webPreferences: {

@@ -1,0 +1,68 @@
+name: Indicar uma build
+description: Sugira uma build para aparecer na aba Builds do BAGUNCINHAS (para todo mundo).
+title: "[Build] "
+labels: ["build-indicada"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Preencha os campos abaixo. Quando a build for **aprovada** (etiqueta `aprovada`), ela entra sozinha no app de todo mundo em poucos minutos.
+  - type: input
+    id: nome
+    attributes:
+      label: Nome da build
+      placeholder: "Ex.: Lich de Chaos DoT"
+    validations:
+      required: true
+  - type: dropdown
+    id: classe
+    attributes:
+      label: Classe
+      options: [Warrior, Ranger, Huntress, Witch, Sorceress, Mercenary, Monk, Druid, Duelist, Shadow]
+    validations:
+      required: true
+  - type: input
+    id: ascendencia
+    attributes:
+      label: Ascendência (nome em inglês, como no jogo)
+      placeholder: "Ex.: Lich"
+  - type: input
+    id: skill
+    attributes:
+      label: Skill principal
+      placeholder: "Ex.: Essence Drain"
+    validations:
+      required: true
+  - type: textarea
+    id: resumo
+    attributes:
+      label: Resumo (até 240 letras)
+      description: Por que essa build é boa? Como ela joga?
+    validations:
+      required: true
+  - type: checkboxes
+    id: finalidade
+    attributes:
+      label: Serve para
+      options:
+        - label: Começo de liga (league start)
+        - label: Endgame
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo do link
+      options: [mobalytics, maxroll, pob, video]
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Link da build (precisa começar com https://)
+    validations:
+      required: true
+  - type: input
+    id: autor
+    attributes:
+      label: Quem está indicando (seu apelido)
+    validations:
+      required: true

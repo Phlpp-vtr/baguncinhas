@@ -6,7 +6,7 @@ export const HELP_EN: HelpSection[] = [
     icon: 'compass',
     title: 'Getting started',
     short: 'Connect the app to the game.',
-    intro: 'Guia do Exilado is a companion tool for Path of Exile 2. Here, you will learn how to use everything it offers.',
+    intro: 'BAGUNCINHAS is a companion tool for Path of Exile 2. Here, you will learn how to use everything it offers.',
     blocks: [
       { t: 'h', text: 'Connect to the game' },
       {
@@ -16,7 +16,7 @@ export const HELP_EN: HelpSection[] = [
       {
         t: 'steps',
         items: [
-          'Open Guia do Exilado, then the game.',
+          'Open BAGUNCINHAS, then the game.',
           'Log in with a character. The app footer shows **Following your game**, with the character name, class and level.',
           'If the footer says the log was not found, pick the Client.txt file in **Settings → Integrations**.',
         ],
@@ -113,7 +113,7 @@ export const HELP_EN: HelpSection[] = [
     blocks: [
       {
         t: 'p',
-        text: 'You do not need to understand Regex to use the tool. Just pick what you are looking for and Guia do Exilado builds the search for you.',
+        text: 'You do not need to understand Regex to use the tool. Just pick what you are looking for and BAGUNCINHAS builds the search for you.',
       },
       {
         t: 'p',
@@ -140,7 +140,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Quick menu' },
       {
         t: 'p',
-        text: 'To make things easier during the campaign, Guia do Exilado has a quick menu that gives you your favorite searches without leaving the game.',
+        text: 'To make things easier during the campaign, BAGUNCINHAS has a quick menu that gives you your favorite searches without leaving the game.',
       },
       {
         t: 'p',
@@ -164,7 +164,7 @@ export const HELP_EN: HelpSection[] = [
     blocks: [
       {
         t: 'p',
-        text: 'You mark once the modifiers that hurt your build and the ones you are looking for, and Guia do Exilado uses those choices to build your stash and trade searches.',
+        text: 'You mark once the modifiers that hurt your build and the ones you are looking for, and BAGUNCINHAS uses those choices to build your stash and trade searches.',
       },
       { t: 'h', text: 'Profile' },
       { t: 'p', text: 'The profile has two parts:' },
@@ -184,7 +184,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'History' },
       {
         t: 'p',
-        text: 'Guia do Exilado keeps track of every map you run. Pick a map from the list to see its layout, its boss and how your runs went: how many times you ran it, the average time, the best time and how many runs had a death.',
+        text: 'BAGUNCINHAS keeps track of every map you run. Pick a map from the list to see its layout, its boss and how your runs went: how many times you ran it, the average time, the best time and how many runs had a death.',
       },
       { t: 'h', text: 'Waystone panel' },
       {
@@ -235,7 +235,7 @@ export const HELP_EN: HelpSection[] = [
         t: 'p',
         text: 'My item filters, ready to follow. Click **Follow on the site**, then **Follow**, and pick the filter in the game.',
       },
-      { t: 'tip', text: '**Tip:** the original filter on the website stays the same. Your changes are kept only in Guia do Exilado.' },
+      { t: 'tip', text: '**Tip:** the original filter on the website stays the same. Your changes are kept only in BAGUNCINHAS.' },
       { t: 'goto', label: 'Open the Filter', route: '/filtro' },
     ],
   },
@@ -254,7 +254,7 @@ export const HELP_EN: HelpSection[] = [
       {
         t: 'steps',
         items: [
-          'Install Path of Building 2. Guia do Exilado finds it on its own; if it does not, point to the folder in **Settings → Integrations**.',
+          'Install Path of Building 2. BAGUNCINHAS finds it on its own; if it does not, point to the folder in **Settings → Integrations**.',
           'In **My builds**, import your build from the Path of Building file, from the build code or from a pobb.in link. Before that, select your main damage skill in Path of Building.',
           'In the game, hover over an item and press [[hk:pobCompare]]. A card shows a score and what gets better or worse.',
         ],
@@ -319,7 +319,7 @@ export const HELP_EN: HelpSection[] = [
       { t: 'h', text: 'Trade account' },
       {
         t: 'p',
-        text: 'Connecting your trade account is optional, but it makes the searches and the Upgrader more complete. To do it, go to **Settings → Price check → Sign in** and log in on the official page. Guia do Exilado never sees your password.',
+        text: 'Connecting your trade account is optional, but it makes the searches and the Upgrader more complete. To do it, go to **Settings → Price check → Sign in** and log in on the official page. BAGUNCINHAS never sees your password.',
       },
       {
         t: 'tip',

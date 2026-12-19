@@ -6,7 +6,7 @@ export const HELP_PT: HelpSection[] = [
     icon: 'compass',
     title: 'Primeiros passos',
     short: 'Ligar o app ao jogo.',
-    intro: 'O Guia do Exilado é uma ferramenta auxiliar para Path of Exile 2. Aqui, vamos aprender como utilizar tudo o que ele oferece.',
+    intro: 'O BAGUNCINHAS é uma ferramenta auxiliar para Path of Exile 2. Aqui, vamos aprender como utilizar tudo o que ele oferece.',
     blocks: [
       { t: 'h', text: 'Conectar ao jogo' },
       {
@@ -16,7 +16,7 @@ export const HELP_PT: HelpSection[] = [
       {
         t: 'steps',
         items: [
-          'Abra o Guia do Exilado e depois o jogo.',
+          'Abra o BAGUNCINHAS e depois o jogo.',
           'Entre com um personagem. O rodapé do app passa a mostrar **Acompanhando o jogo**, com o nome, a classe e o nível do personagem.',
           'Se o rodapé avisar que o log não foi encontrado, escolha o arquivo Client.txt em **Configurações → Integrações**.',
         ],
@@ -113,7 +113,7 @@ export const HELP_PT: HelpSection[] = [
     blocks: [
       {
         t: 'p',
-        text: 'Você não precisa entender de Regex para usar a ferramenta. Basta selecionar o que está procurando e o Guia do Exilado monta a busca automaticamente.',
+        text: 'Você não precisa entender de Regex para usar a ferramenta. Basta selecionar o que está procurando e o BAGUNCINHAS monta a busca automaticamente.',
       },
       {
         t: 'p',
@@ -140,7 +140,7 @@ export const HELP_PT: HelpSection[] = [
       { t: 'h', text: 'Menu rápido' },
       {
         t: 'p',
-        text: 'Para facilitar o uso durante a campanha, o Guia do Exilado conta com um menu rápido que permite acessar suas buscas favoritas sem precisar sair do jogo.',
+        text: 'Para facilitar o uso durante a campanha, o BAGUNCINHAS conta com um menu rápido que permite acessar suas buscas favoritas sem precisar sair do jogo.',
       },
       {
         t: 'p',
@@ -164,7 +164,7 @@ export const HELP_PT: HelpSection[] = [
     blocks: [
       {
         t: 'p',
-        text: 'Você marca uma vez os modificadores que atrapalham e os que você procura, e o Guia do Exilado usa essas escolhas para montar as buscas do baú e do trade.',
+        text: 'Você marca uma vez os modificadores que atrapalham e os que você procura, e o BAGUNCINHAS usa essas escolhas para montar as buscas do baú e do trade.',
       },
       { t: 'h', text: 'Perfil' },
       { t: 'p', text: 'O perfil é dividido em duas partes:' },
@@ -184,7 +184,7 @@ export const HELP_PT: HelpSection[] = [
       { t: 'h', text: 'Histórico' },
       {
         t: 'p',
-        text: 'O Guia do Exilado anota cada mapa que você faz. Escolha um mapa da lista para ver o layout, o chefe e como foram as suas passadas: quantas vezes você fez, o tempo médio, o melhor tempo e em quantas você morreu.',
+        text: 'O BAGUNCINHAS anota cada mapa que você faz. Escolha um mapa da lista para ver o layout, o chefe e como foram as suas passadas: quantas vezes você fez, o tempo médio, o melhor tempo e em quantas você morreu.',
       },
       { t: 'h', text: 'Painel do Waystone' },
       {
@@ -235,7 +235,7 @@ export const HELP_PT: HelpSection[] = [
         t: 'p',
         text: 'Os meus filtros de item, prontos para seguir. Clique em **Seguir no site**, depois em **Follow**, e escolha o filtro no jogo.',
       },
-      { t: 'tip', text: '**Dica:** o filtro original no site continua igual. As suas mudanças ficam guardadas apenas no Guia do Exilado.' },
+      { t: 'tip', text: '**Dica:** o filtro original no site continua igual. As suas mudanças ficam guardadas apenas no BAGUNCINHAS.' },
       { t: 'goto', label: 'Abrir o Filtro', route: '/filtro' },
     ],
   },
@@ -254,7 +254,7 @@ export const HELP_PT: HelpSection[] = [
       {
         t: 'steps',
         items: [
-          'Instale o Path of Building 2. O Guia do Exilado encontra o programa sozinho; se não encontrar, indique a pasta em **Configurações → Integrações**.',
+          'Instale o Path of Building 2. O BAGUNCINHAS encontra o programa sozinho; se não encontrar, indique a pasta em **Configurações → Integrações**.',
           'Em **Minhas builds**, importe a sua build pelo arquivo do Path of Building, pelo código da build ou por um link do pobb.in. Antes, deixe a sua habilidade principal de dano selecionada no Path of Building.',
           'No jogo, passe o mouse em cima de um item e aperte [[hk:pobCompare]]. Um card mostra uma nota e o que melhora ou piora.',
         ],
@@ -319,7 +319,7 @@ export const HELP_PT: HelpSection[] = [
       { t: 'h', text: 'Conta do trade' },
       {
         t: 'p',
-        text: 'Conectar sua conta do trade é opcional, mas deixa as buscas e o Upgrader mais completos. Para isso, vá em **Configurações → Preço → Entrar** e faça login na página oficial. O Guia do Exilado não tem acesso à sua senha.',
+        text: 'Conectar sua conta do trade é opcional, mas deixa as buscas e o Upgrader mais completos. Para isso, vá em **Configurações → Preço → Entrar** e faça login na página oficial. O BAGUNCINHAS não tem acesso à sua senha.',
       },
       {
         t: 'tip',

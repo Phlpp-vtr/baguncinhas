@@ -7,7 +7,7 @@
   "category": "campanha",
   "level": "iniciante",
   "readMin": 5,
-  "desc": "Monte um filtro de itens no FilterBlade e ajuste-o no Guia do Exilado.",
+  "desc": "Monte um filtro de itens no FilterBlade e ajuste-o no BAGUNCINHAS.",
   "cover": "cover.webp",
   "creator": "zahduk",
   "about": [
@@ -103,7 +103,7 @@
         {
           "t": "callout",
           "kind": "info",
-          "text": "**Importante:** você também pode baixar o arquivo e colocar em **Documentos → My Games → Path of Exile 2**. Nesse caso, você precisa atualizar na mão, e a aba Filtro do Guia do Exilado não acha esse arquivo. Prefira a sincronização."
+          "text": "**Importante:** você também pode baixar o arquivo e colocar em **Documentos → My Games → Path of Exile 2**. Nesse caso, você precisa atualizar na mão, e a aba Filtro do BAGUNCINHAS não acha esse arquivo. Prefira a sincronização."
         }
       ]
     },
@@ -169,13 +169,13 @@
         {
           "t": "callout",
           "kind": "info",
-          "text": "**Dica:** quando você escolhe o filtro nas opções, o jogo também baixa o filtro para o computador. Esse é o arquivo que o Guia do Exilado usa no próximo capítulo."
+          "text": "**Dica:** quando você escolhe o filtro nas opções, o jogo também baixa o filtro para o computador. Esse é o arquivo que o BAGUNCINHAS usa no próximo capítulo."
         }
       ]
     },
     {
       "id": "no-guia",
-      "title": "Ajustes na aba Filtro do Guia do Exilado",
+      "title": "Ajustes na aba Filtro do BAGUNCINHAS",
       "intro": "Como esconder ou destacar itens do filtro sem voltar ao site.",
       "blocks": [
         {
@@ -184,7 +184,7 @@
         },
         {
           "t": "p",
-          "text": "Abra a aba **Filtro**. O Guia do Exilado acha a pasta do jogo sozinho e mostra os filtros online que o jogo já baixou. Escolha o filtro em **Qual filtro você quer ajustar?**."
+          "text": "Abra a aba **Filtro**. O BAGUNCINHAS acha a pasta do jogo sozinho e mostra os filtros online que o jogo já baixou. Escolha o filtro em **Qual filtro você quer ajustar?**."
         },
         {
           "t": "p",
@@ -233,12 +233,12 @@
         },
         {
           "t": "p",
-          "text": "Para usar as mudanças, clique em **Aplicar no jogo**. O Guia do Exilado salva uma cópia do filtro com as mudanças, chamada **GuiaDoExilado**, e o jogo passa a usar essa cópia."
+          "text": "Para usar as mudanças, clique em **Aplicar no jogo**. O BAGUNCINHAS salva uma cópia do filtro com as mudanças, chamada **GuiaDoExilado**, e o jogo passa a usar essa cópia."
         },
         {
           "t": "callout",
           "kind": "good",
-          "text": "**Importante:** o filtro original não muda. As mudanças ficam no Guia do Exilado e vão só para a cópia. Em **Suas mudanças** você vê tudo o que mudou e pode usar **Desfazer** em uma mudança ou **Voltar tudo ao original**."
+          "text": "**Importante:** o filtro original não muda. As mudanças ficam no BAGUNCINHAS e vão só para a cópia. Em **Suas mudanças** você vê tudo o que mudou e pode usar **Desfazer** em uma mudança ou **Voltar tudo ao original**."
         },
         {
           "t": "goto",
@@ -254,7 +254,7 @@
       "blocks": [
         {
           "t": "p",
-          "text": "Os filtros ganham versão nova a cada patch. Os ajustes que você fez no Guia do Exilado continuam."
+          "text": "Os filtros ganham versão nova a cada patch. Os ajustes que você fez no BAGUNCINHAS continuam."
         },
         {
           "t": "h",
@@ -262,7 +262,7 @@
         },
         {
           "t": "p",
-          "text": "Quando o filtro online tem uma versão nova, um **ponto laranja** aparece na aba **Filtro**. Clique em **Aplicar no jogo**: o Guia do Exilado usa a versão nova e põe as suas mudanças de novo por cima dela."
+          "text": "Quando o filtro online tem uma versão nova, um **ponto laranja** aparece na aba **Filtro**. Clique em **Aplicar no jogo**: o BAGUNCINHAS usa a versão nova e põe as suas mudanças de novo por cima dela."
         },
         {
           "t": "p",

@@ -1,0 +1,36 @@
+name: Aprovar build indicada
+# Quando o dono do repositório põe a etiqueta "aprovada" numa indicação, a build entra em community/builds.json.
+on:
+  issues:
+    types: [labeled]
+permissions:
+  contents: write
+  issues: write
+concurrency:
+  group: community-builds
+  cancel-in-progress: false
+jobs:
+  aprovar:
+    if: github.event.label.name == 'aprovada' && contains(github.event.issue.labels.*.name, 'build-indicada')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Adicionar a build
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: node .github/scripts/add-community-build.mjs
+      - name: Salvar
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898699+github-actions[bot]@users.noreply.github.com"
+          git add community/builds.json
+          git diff --cached --quiet || git commit -m "feat: build indicada #${{ github.event.issue.number }}"
+          git push
+      - name: Fechar a indicação
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue close ${{ github.event.issue.number }} --repo ${{ github.repository }} --comment "Build aprovada! Ela já aparece na aba Builds do BAGUNCINHAS (pode levar alguns minutos)."

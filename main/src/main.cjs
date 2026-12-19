@@ -1,5 +1,6 @@
 'use strict';
 // Anti-cheat: reads only Client.txt and the foreground window; no memory reads, injection or screen capture.
+// Exception the player opts into: the Helicóptero screen opens PoeRedux, which edits game files (see docs/POLITICAS_GGG.md).
 // Keys and clipboard reads only come from ONE player action with PoE2 focused.
 const { app, protocol, globalShortcut } = require('electron');
 // First: every IPC channel registered after this only answers the app's own pages.
@@ -18,6 +19,7 @@ const security = require('./app/security.cjs');
 const tradeCheck = require('./trade/trade-check-window.cjs');
 const { RENDERER_DIR } = require('./app/constants.cjs');
 const appIpc = require('./app/ipc.cjs');
+const helicopterIpc = require('./helicopter/helicopter-ipc.cjs');
 const snapshot = require('./app/snapshot.cjs');
 const logSession = require('./host-files/log-session.cjs');
 const obsMirror = require('./server/obs-mirror.cjs');
@@ -105,6 +107,7 @@ protocol.registerSchemesAsPrivileged([{ scheme: 'gde', privileges: { standard: t
 
 function registerIpc() {
   appIpc.registerAppIpc();
+  helicopterIpc.registerHelicopterIpc();
   logSession.registerLogIpc();
   itemWindow.registerItemIpc();
   compareWindow.registerCompareIpc();

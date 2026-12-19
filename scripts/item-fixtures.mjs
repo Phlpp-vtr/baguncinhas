@@ -43,7 +43,7 @@ export function fixtureText(fixtures, name) {
 
 // Trade lists saved by the app (open one price check before running); null when missing.
 export function loadTradeData() {
-  const dir = path.join(process.env.APPDATA ?? '', 'guia-do-exilado', 'price-data');
+  const dir = path.join(process.env.APPDATA ?? '', 'baguncinhas', 'price-data');
   try {
     return {
       en: JSON.parse(fs.readFileSync(path.join(dir, 'trade-data-en.json'), 'utf8')),

@@ -65,6 +65,17 @@ function browserFallback(): ExiladoBridge {
       onAppSnapshot: noop,
       appEvent: () => {},
     },
+    helicopter: {
+      get: async () => ({ state: 'missing', installed: null, running: false }),
+      check: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
+      install: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
+      launch: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
+      info: async () => ({ gameFiles: [], patchedPoe2: false, patchedPoe1: false }),
+      openFolder: async () => false,
+      showGameFile: async () => false,
+      onStatus: noop,
+    },
+    community: { builds: async () => null },
     update: {
       get: async () => null,
       check: async () => ({ state: 'none', current: '0.0.0', kind: 'dev' }),

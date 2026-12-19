@@ -35,6 +35,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
     links: [
       { path: '/ajuda', icon: 'help', label: 'nav.help', tone: 'help' },
       { path: CASTLES, icon: 'castle', label: 'nav.castles', tone: 'war' },
+      { path: '/helicoptero', icon: 'helicopter', label: 'nav.helicopter', tone: 'war' },
       { path: SERVICES, tab: 'services', alsoTabs: ['market', 'mine', 'history'], icon: 'scale', label: 'nav.group.services', tone: 'market' },
     ],
   },

@@ -4,7 +4,7 @@
 param(
   [Parameter(Mandatory = $true)][string]$Tag,
   [Parameter(Mandatory = $true)][string]$NotesFile,
-  [string]$Repo = 'zahduk/guia-do-exilado'
+  [string]$Repo = 'Phlpp-vtr/baguncinhas'
 )
 $ErrorActionPreference = 'Stop'
 Set-Location (Split-Path $PSScriptRoot -Parent)
@@ -53,7 +53,7 @@ $inFile = Join-Path $env:TEMP ('gde-cred-' + [guid]::NewGuid() + '.txt')
 try { $cred = cmd /c "git credential fill < `"$inFile`"" } finally { Remove-Item $inFile -Force }
 $token = ($cred | Where-Object { $_ -like 'password=*' }) -replace '^password=', ''
 if (-not $token) { throw 'Sem credencial do GitHub. Faca um git push antes para logar.' }
-$h = @{ Authorization = "Bearer $token"; 'User-Agent' = 'guia-do-exilado-release'; Accept = 'application/vnd.github+json' }
+$h = @{ Authorization = "Bearer $token"; 'User-Agent' = 'baguncinhas-release'; Accept = 'application/vnd.github+json' }
 # A draft left by a failed run has no tag yet: two drafts of the same version could be published by mistake.
 $old = Invoke-RestMethod -Headers $h -Uri "https://api.github.com/repos/$Repo/releases?per_page=100" | Where-Object { $_.tag_name -eq $Tag }
 if ($old) { throw "Ja existe uma Release (talvez rascunho) com a tag $Tag; apague no GitHub antes." }
@@ -62,8 +62,8 @@ $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
 # Everything is checked before touching GitHub: the app updater must never see a release without its files.
 if ($Tag -ne "v$version") { throw "A tag $Tag nao bate com a versao do package.json (v$version)." }
 $files = @(
-  @{ Path = "release\Guia do Exilado-$version-portatil.exe"; Name = "Guia-do-Exilado-$version-portatil.exe" },
-  @{ Path = "release\Guia do Exilado-$version-instalador.exe"; Name = "Guia-do-Exilado-$version-instalador.exe" }
+  @{ Path = "release\BAGUNCINHAS-$version-portatil.exe"; Name = "BAGUNCINHAS-$version-portatil.exe" },
+  @{ Path = "release\BAGUNCINHAS-$version-instalador.exe"; Name = "BAGUNCINHAS-$version-instalador.exe" }
 )
 $asarTime = (Get-Item -LiteralPath $asarPath).LastWriteTime
 # Last commit that changed what goes into the package (scripts, data importers and docs stay out of it).
@@ -85,7 +85,7 @@ try {
   }
   $notes = [IO.File]::ReadAllText((Resolve-Path $NotesFile))
   Assert-NoPrivate $notes 'notas da versao'
-  $body = @{ tag_name = $Tag; target_commitish = $head; name = "Guia do Exilado $Tag"; body = $notes; draft = $true; prerelease = $false } | ConvertTo-Json
+  $body = @{ tag_name = $Tag; target_commitish = $head; name = "BAGUNCINHAS $Tag"; body = $notes; draft = $true; prerelease = $false } | ConvertTo-Json
   $rel = Invoke-RestMethod -Method Post -Uri "https://api.github.com/repos/$Repo/releases" -Headers $h -Body ([Text.Encoding]::UTF8.GetBytes($body)) -ContentType 'application/json; charset=utf-8'
 
   # The release stays a draft until both files are up; if an upload fails, delete the draft on GitHub and run again.

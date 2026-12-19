@@ -190,7 +190,7 @@ export class HelpComponent {
     const c = this.cfg.config();
     const game = env.gameElevated ? t('help.st.admin') : env.gameMissing ? t('help.st.noGame') : t('help.st.game');
     const lines = [
-      `Guia do Exilado ${up?.current ?? '?'} (${up?.kind ?? '?'})`,
+      `BAGUNCINHAS ${up?.current ?? '?'} (${up?.kind ?? '?'})`,
       `${t('help.info.lang')}: ${c.ui.lang} / ${c.ui.gameNames}`,
       `${t('help.info.game')}: ${game}`,
       `${t('help.info.log')}: ${this.log.status()}`,

@@ -28,6 +28,23 @@ export interface UpdateStatus {
   checkedAt?: number;
 }
 
+// PoeRedux kept inside the app (Helicóptero screen).
+export interface HelicopterStatus {
+  state: 'missing' | 'downloading' | 'ready';
+  installed: string | null;
+  running: boolean;
+  latest?: string;
+  notes?: string;
+  progress?: number;
+  error?: string;
+}
+
+export interface HelicopterInfo {
+  gameFiles: string[];
+  patchedPoe2: boolean;
+  patchedPoe1: boolean;
+}
+
 export interface ObsStatus {
   running: boolean;
   port: number;
@@ -818,6 +835,18 @@ export interface ExiladoBridge {
     onAppSnapshot(cb: () => void): Unsub;
     appEvent(payload: { base: string; event: unknown; error?: string }): void;
   };
+  helicopter: {
+    get(): Promise<HelicopterStatus>;
+    check(): Promise<HelicopterStatus>;
+    install(): Promise<HelicopterStatus>;
+    launch(): Promise<HelicopterStatus>;
+    info(): Promise<HelicopterInfo>;
+    openFolder(which: 'logs' | 'backups'): Promise<boolean>;
+    showGameFile(file: string): Promise<boolean>;
+    onStatus(cb: (s: HelicopterStatus) => void): Unsub;
+  };
+  // Friends' build tips from the app's repo; null when offline.
+  community: { builds(): Promise<unknown> };
   update: {
     get(): Promise<UpdateStatus | null>;
     check(): Promise<UpdateStatus>;

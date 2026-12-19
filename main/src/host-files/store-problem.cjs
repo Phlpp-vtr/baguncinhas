@@ -23,7 +23,7 @@ function show(p) {
   const key = p.kind + '|' + p.file;
   if (Date.now() - (lastShown.get(key) || 0) < 10 * 60_000) return;
   lastShown.set(key, Date.now());
-  void dialog.showMessageBox({ type: 'warning', title: 'Guia do Exilado', message: message(p), buttons: ['OK'] }).catch(() => undefined);
+  void dialog.showMessageBox({ type: 'warning', title: 'BAGUNCINHAS', message: message(p), buttons: ['OK'] }).catch(() => undefined);
 }
 
 function report(p) {

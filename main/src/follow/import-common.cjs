@@ -6,7 +6,7 @@ const path = require('node:path');
 const ROOT = path.join(__dirname, '..', '..', '..');
 // Built app first; the source copy serves tests and the dev run before the first build.
 const CATALOG_FILES = [
-  path.join(ROOT, 'dist', 'guia-do-exilado', 'browser', 'data', 'gem-catalog.json'),
+  path.join(ROOT, 'dist', 'baguncinhas', 'browser', 'data', 'gem-catalog.json'),
   path.join(ROOT, 'renderer', 'public', 'data', 'gem-catalog.json'),
 ];
 const ITEM_CATALOG_FILES = CATALOG_FILES.map((f) => path.join(path.dirname(f), 'item-catalog.json'));

@@ -29,6 +29,12 @@
       </div>
     </div>
 
+    <div class="suggest">
+      <app-icon name="spark" [size]="20" />
+      <p>{{ 'builds.suggest.text' | t }}</p>
+      <button class="chip" type="button" (click)="svc.suggest()">{{ 'builds.suggest.button' | t }}</button>
+    </div>
+
     <div class="grid">
       @for (b of filtered(); track b.id) {
         @let c = svc.creator(b.creator);
@@ -84,7 +90,7 @@
           </div>
         </div>
       } @empty {
-        <p class="empty">{{ (!svc.loaded() ? 'builds.loading' : onlyFavs() && !svc.favs().length ? 'builds.emptyFavs' : 'builds.empty') | t }}</p>
+        <p class="empty">{{ (!svc.loaded() ? 'builds.loading' : onlyFavs() && !svc.favs().length ? 'builds.emptyFavs' : !svc.builds().length ? 'builds.none' : 'builds.empty') | t }}</p>
       }
     </div>
   } @else {

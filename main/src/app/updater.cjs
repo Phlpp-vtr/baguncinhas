@@ -9,11 +9,11 @@ const { Readable, Transform } = require('node:stream');
 const { pipeline } = require('node:stream/promises');
 const { tr } = require('./lang.cjs');
 
-const REPO = 'zahduk/guia-do-exilado';
+const REPO = 'Phlpp-vtr/baguncinhas';
 /** Longest wait for the release check, and longest time the installer download may go without receiving any data. */
 const CHECK_TIMEOUT_MS = 15000;
 const DOWNLOAD_STALL_MS = 60 * 1000;
-const HEADERS = { 'User-Agent': 'guia-do-exilado-updater', Accept: 'application/vnd.github+json' };
+const HEADERS = { 'User-Agent': 'baguncinhas-updater', Accept: 'application/vnd.github+json' };
 
 // Semver-like "1.2.3" or "1.2" with optional "v" and "-pre.release"; anything else (release-2026, nightly) is not a version.
 function parseVersion(v) {

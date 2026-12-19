@@ -1,5 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { I18n } from '../i18n/i18n';
+import { bridge } from '../background/bridge';
+import { GITHUB_URL } from '../background/channel.service';
+
+const SUGGEST_URL = `${GITHUB_URL}/issues/new?template=indicar-build.yml`;
 
 export type BuildPurpose = 'league-start' | 'endgame';
 export type ContentLang = 'pt-BR' | 'en';
@@ -124,14 +128,30 @@ export class BuildsService {
     void this.load();
   }
 
+  // Bundled builds plus the friends' tips approved in the app's repo (community/builds.json), shown to everyone.
   private async load(): Promise<void> {
-    try {
-      const res = await fetch('data/builds.json');
-      this.catalog.set(parse(await res.json()));
-    } catch {
-      this.catalog.set({ creators: [], builds: [] });
-    }
+    const [bundled, community] = await Promise.all([
+      fetch('data/builds.json')
+        .then((r) => r.json())
+        .then(parse)
+        .catch(() => parse(null)),
+      bridge.community
+        .builds()
+        .then(parse)
+        .catch(() => parse(null)),
+    ]);
+    const ids = new Set(bundled.builds.map((b) => b.id));
+    const creatorIds = new Set(bundled.creators.map((c) => c.id));
+    this.catalog.set({
+      creators: [...bundled.creators, ...community.creators.filter((c) => c.id && !creatorIds.has(c.id))],
+      builds: [...bundled.builds, ...community.builds.filter((b) => !ids.has(b.id))],
+    });
     this.loaded.set(true);
+  }
+
+  /** Opens the form where a friend suggests a build; once approved it shows up for everyone. */
+  suggest(): void {
+    void bridge.files.openExternal(SUGGEST_URL);
   }
 
   creator(id: string): BuildCreator | undefined {

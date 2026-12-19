@@ -44,7 +44,7 @@ const castlesIpc = require('../castles/castles-ipc.cjs');
 const anointsIpc = require('../anoints/anoints-ipc.cjs');
 
 function exportsDir() {
-  return path.join(app.getPath('documents'), 'Guia do Exilado');
+  return path.join(app.getPath('documents'), 'BAGUNCINHAS');
 }
 
 function registerAppIpc() {

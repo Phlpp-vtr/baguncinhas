@@ -109,7 +109,7 @@
         {
           "t": "callout",
           "kind": "info",
-          "text": "Algumas missões dão **resistências permanentes**. Você vê onde pegar cada uma em **Campanha > Recompensas**, aqui no Guia do Exilado. Não deixe nenhuma para trás."
+          "text": "Algumas missões dão **resistências permanentes**. Você vê onde pegar cada uma em **Campanha > Recompensas**, aqui no BAGUNCINHAS. Não deixe nenhuma para trás."
         }
       ]
     },
@@ -207,7 +207,7 @@
     {
       "id": "no-guia",
       "title": "Deixe o Guia fazer por você",
-      "intro": "O Guia do Exilado já traz tudo isso pronto.",
+      "intro": "O BAGUNCINHAS já traz tudo isso pronto.",
       "blocks": [
         {
           "t": "p",

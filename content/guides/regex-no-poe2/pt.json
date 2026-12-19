@@ -13,7 +13,7 @@
   "about": [
     {
       "t": "p",
-      "text": "Descubra o que é um Regex e onde ele te economiza tempo. Copie alguns exemplos prontos ou monte seus próprios Regexes com o Guia do Exilado."
+      "text": "Descubra o que é um Regex e onde ele te economiza tempo. Copie alguns exemplos prontos ou monte seus próprios Regexes com o BAGUNCINHAS."
     }
   ],
   "chapters": [
@@ -131,14 +131,14 @@
         {
           "t": "callout",
           "kind": "info",
-          "text": "O jogo muda o texto dos itens de vez em quando. Se uma busca parar de funcionar depois de um patch, é melhor montar de novo pelo Guia do Exilado (próximo capítulo)."
+          "text": "O jogo muda o texto dos itens de vez em quando. Se uma busca parar de funcionar depois de um patch, é melhor montar de novo pelo BAGUNCINHAS (próximo capítulo)."
         }
       ]
     },
     {
       "id": "no-guia",
       "title": "Deixe o Guia fazer por você",
-      "intro": "Você nem precisa decorar nada: o Guia do Exilado monta as buscas.",
+      "intro": "Você nem precisa decorar nada: o BAGUNCINHAS monta as buscas.",
       "blocks": [
         {
           "t": "p",

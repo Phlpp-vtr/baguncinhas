@@ -1,14 +1,16 @@
-# Check build of the EXEs (portable + installer) straight from the repository code.
-# Runs only manually (Run workflow); the EXEs are kept as run artifacts, nothing is published.
-# Official Releases are published by scripts/publish-release.ps1, with the SHA-256 on the page.
+# Builds the EXEs (portable + installer) from the repository code.
+# Pushing a tag like v1.0.0 publishes them as a GitHub Release (friends download from there; the app's updater reads it).
+# Running it by hand (Run workflow) only keeps the EXEs as run artifacts.
 
-name: Build
+name: Release
 
 on:
+  push:
+    tags: ['v*']
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -26,8 +28,18 @@ jobs:
       - run: npx electron-builder --win --publish never
       - uses: actions/upload-artifact@v4
         with:
-          name: guia-do-exilado
+          name: baguncinhas
           path: |
             release/*-portatil.exe
             release/*-instalador.exe
           if-no-files-found: error
+      - name: Publicar a Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" release/*-portatil.exe release/*-instalador.exe \
+            --repo "$GITHUB_REPOSITORY" --title "BAGUNCINHAS $TAG" \
+            --notes "Baixe o **instalador** (recomendado) ou o **portátil**. Na primeira vez o Windows pode avisar \"aplicativo não reconhecido\": clique em Mais informações → Executar assim mesmo."

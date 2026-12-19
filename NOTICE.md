@@ -1,5 +1,7 @@
 # Créditos e licenças
 
+- [Guia do Exilado](https://github.com/zahduk/guia-do-exilado) (MIT): base deste projeto.
+- [PoeRedux](https://github.com/Gineticus/PoeRedux) (MIT): baixado e aberto pela aba Helicóptero; não vem junto com o app.
 - [Exile-UI](https://github.com/Lailloken/Exile-UI)
 - [Exiled Exchange 2](https://github.com/kvan7/Exiled-Exchange-2)
 - [poe.re](https://github.com/veiset/poe.re)

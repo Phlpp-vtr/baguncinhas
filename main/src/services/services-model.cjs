@@ -171,8 +171,8 @@ function fitLine(character, title, make) {
 function buildWhisper(character, title, lang, amount, currency) {
   const priced = amount > 0 && CURRENCIES.includes(currency);
   const value = priced ? `${fmtAmount(amount, lang)} ${CURRENCY_NAMES[currency]}` : '';
-  const en = (c, t) => `@${c} Hi, I want to hire your "${t}" service${priced ? ` for ${value}` : ''} (Guia do Exilado).`;
-  const pt = (c, t) => `@${c} Olá, quero contratar seu serviço "${t}"${priced ? ` por ${value}` : ''} (Guia do Exilado).`;
+  const en = (c, t) => `@${c} Hi, I want to hire your "${t}" service${priced ? ` for ${value}` : ''} (BAGUNCINHAS).`;
+  const pt = (c, t) => `@${c} Olá, quero contratar seu serviço "${t}"${priced ? ` por ${value}` : ''} (BAGUNCINHAS).`;
   return fitLine(character, title, lang === 'en' ? en : pt);
 }
 
@@ -181,8 +181,8 @@ function buildBulkWhisper(character, kind, title, qty, unit, currency, lang) {
   if (kind !== 'sell' || !CURRENCIES.includes(currency) || !isInt(qty, 1, MAX_QTY) || !(unit > 0)) return '';
   const cur = CURRENCY_NAMES[currency];
   const total = fmtAmount(unit * qty, lang);
-  const en = (c, t) => `@${c} Hi, I want to buy ${qty}x ${t} for ${total} ${cur} (Guia do Exilado).`;
-  const pt = (c, t) => `@${c} Olá, quero comprar ${qty}x ${t} por ${total} ${cur} (Guia do Exilado).`;
+  const en = (c, t) => `@${c} Hi, I want to buy ${qty}x ${t} for ${total} ${cur} (BAGUNCINHAS).`;
+  const pt = (c, t) => `@${c} Olá, quero comprar ${qty}x ${t} por ${total} ${cur} (BAGUNCINHAS).`;
   return fitLine(character, title, lang === 'en' ? en : pt);
 }
 

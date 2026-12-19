@@ -155,7 +155,7 @@ export class MapInfoService {
 
   exportProfile(): string {
     const mi = this.cfg.config().mapInfo;
-    return JSON.stringify({ app: 'guia-do-exilado', kind: 'map-profile', name: mi.profile, ranks: mi.ranks, hidden: mi.hidden });
+    return JSON.stringify({ app: 'baguncinhas', kind: 'map-profile', name: mi.profile, ranks: mi.ranks, hidden: mi.hidden });
   }
 
   importProfile(text: string): string {
@@ -267,7 +267,7 @@ export class MapInfoService {
 
   exportFarm(): string {
     const mi = this.cfg.config().mapInfo;
-    return JSON.stringify({ app: 'guia-do-exilado', kind: 'farm-profile', v: 2, name: mi.farmProfile, interest: mi.interest, mins: mi.mins });
+    return JSON.stringify({ app: 'baguncinhas', kind: 'farm-profile', v: 2, name: mi.farmProfile, interest: mi.interest, mins: mi.mins });
   }
 
   importFarm(text: string): string {
