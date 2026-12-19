@@ -72,6 +72,12 @@ t('refuses an unknown class', () => {
   assert.throws(() => buildFromIssue(body.replace('\nWitch\n', '\nHacker\n'), 1), /classe/);
 });
 
+t('removes invisible direction and control characters', () => {
+  const { build } = buildFromIssue(body.replace(/(### Resumo[^\n]*\n\n)/, '$1\u202Eevil\u200B\u0007 '), 1);
+  assert.match(build.summary, /evil/);
+  assert.doesNotMatch(build.summary, /[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2060-\u2069]/);
+});
+
 t('adds without duplicating the creator and replaces the same build', () => {
   const e = buildFromIssue(body, 7);
   const once = addToCatalog({}, e);

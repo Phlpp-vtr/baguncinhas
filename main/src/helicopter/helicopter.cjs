@@ -122,7 +122,11 @@ class Helicopter {
 
   async download(asset, dest) {
     const url = new URL(asset.browser_download_url);
-    if (url.hostname !== 'github.com' || !url.pathname.startsWith(`/${REPO}/releases/download/`)) {
+    if (
+      url.protocol !== 'https:' ||
+      url.hostname !== 'github.com' ||
+      !url.pathname.startsWith(`/${REPO}/releases/download/`)
+    ) {
       throw new Error(tr('Endereço de download inesperado', 'Unexpected download address'));
     }
     const digest = String(asset.digest || '');
