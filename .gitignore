@@ -67,3 +67,10 @@ claude.md
 cloudflare/twitch-status/README.md
 cloudflare/servicos/README.md
 cloudflare/servicos/API.md
+
+# Secrets never go in the repository (wrangler secrets live in Cloudflare).
+.env
+.env.*
+.dev.vars
+*.pem
+*.pfx
