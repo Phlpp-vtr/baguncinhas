@@ -35,11 +35,6 @@ contextBridge.exposeInMainWorld('exilado', {
     openItemLog: () => ipcRenderer.invoke('shell:openItemLog'),
     openExternal: (url) => ipcRenderer.invoke('shell:openExternal', url),
   },
-  channel: {
-    get: () => ipcRenderer.invoke('channel:get'),
-    refresh: () => ipcRenderer.invoke('channel:refresh'),
-    onStatus: on('channel:status'),
-  },
   obs: {
     status: () => ipcRenderer.invoke('obs:status'),
     onAppView: on('obs:app-view'),

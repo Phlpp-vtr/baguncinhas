@@ -178,6 +178,8 @@ export class HelpComponent {
     void this.router.navigateByUrl(route);
   }
 
+  protected readonly hasDiscord = !!DISCORD_URL;
+
   protected url(kind: 'discord' | 'docs'): void {
     void bridge.files.openExternal(kind === 'discord' ? DISCORD_URL : DOCS_URL);
   }

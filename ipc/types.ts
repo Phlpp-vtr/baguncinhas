@@ -903,11 +903,6 @@ export interface ExiladoBridge {
     openItemLog(): Promise<boolean>;
     openExternal(url: string): Promise<boolean>;
   };
-  channel: {
-    get(): Promise<ChannelStatus | null>;
-    refresh(): Promise<ChannelStatus | null>;
-    onStatus(cb: (s: ChannelStatus) => void): Unsub;
-  };
   obs: {
     status(): Promise<ObsStatus>;
     // The main window records its own DOM only while this holds.
@@ -1026,13 +1021,6 @@ export interface ExiladoBridge {
     dragEnd(): void;
     resetPosition(): void;
   };
-}
-
-export interface ChannelStatus {
-  live: boolean;
-  title: string;
-  game: string;
-  viewers: number;
 }
 
 // --- slot: anoints --- (Tools › Anoints)

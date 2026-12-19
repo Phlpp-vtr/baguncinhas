@@ -19,7 +19,6 @@ import { WidgetSyncService } from '../tools/widget-sync.service';
 import { IconComponent } from '../ui/icon.component';
 import { EmblemComponent } from '../ui/emblem.component';
 import { ChannelBadgeComponent } from '../ui/channel-badge.component';
-import { PartnerBadgeComponent } from '../ui/partner-badge.component';
 import { IntroComponent } from '../ui/intro.component';
 import { ToastStackComponent } from '../ui/toast-stack.component';
 import { CraftDataService } from '../craft/craft-data.service';
@@ -37,7 +36,7 @@ const LONE_PAGES: Readonly<Record<string, string>> = { '/configuracoes': 'nav.se
 
 @Component({
   selector: 'app-shell',
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, IconComponent, EmblemComponent, ChannelBadgeComponent, PartnerBadgeComponent, IntroComponent, ToastStackComponent, SlideIndicatorDirective],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, TPipe, IconComponent, EmblemComponent, ChannelBadgeComponent, IntroComponent, ToastStackComponent, SlideIndicatorDirective],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './shell.component.html',
   styleUrl: './shell.component.scss',

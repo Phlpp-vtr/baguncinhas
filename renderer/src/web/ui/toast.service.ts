@@ -37,7 +37,9 @@ export class ToastService {
     const text = title.trim();
     if (!text) return;
     // The same message again only restarts its time, so repeated clicks don't pile up.
-    const same = this.list().find((t) => t.kind === kind && t.title === text && t.detail === detail);
+    const same = this.list().find(
+      (t) => t.kind === kind && t.title === text && t.detail === detail,
+    );
     if (same) {
       this.schedule(same.id, kind);
       return;
@@ -56,7 +58,10 @@ export class ToastService {
 
   private schedule(id: number, kind: ToastKind): void {
     this.clearTimer(id);
-    this.timers.set(id, setTimeout(() => this.dismiss(id), DURATION_MS[kind]));
+    this.timers.set(
+      id,
+      setTimeout(() => this.dismiss(id), DURATION_MS[kind]),
+    );
   }
 
   private clearTimer(id: number): void {
