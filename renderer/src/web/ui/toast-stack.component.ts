@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { UpdateService } from '../background/update.service';
 import { TPipe } from '../i18n/i18n';
 import { ToastService } from './toast.service';
 
@@ -9,6 +10,29 @@ import { ToastService } from './toast.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="stack" aria-live="polite">
+      @if (updates.notice(); as up) {
+        <div class="toast update" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="text">
+            <strong>{{ 'update.available' | t: { v: up.latest ?? '' } }}</strong>
+            @switch (up.state) {
+              @case ('downloading') {
+                <span>{{ 'update.downloading' | t: { p: ((up.progress ?? 0) * 100).toFixed(0) } }}</span>
+              }
+              @case ('installing') {
+                <span>{{ 'update.installing' | t }}</span>
+              }
+              @case ('error') {
+                <span>{{ up.error }}</span>
+              }
+            }
+          </div>
+          @if (up.state === 'available' || up.state === 'error') {
+            <button type="button" class="act" (click)="updates.install()">{{ 'update.install' | t }}</button>
+            <button type="button" class="close" [attr.aria-label]="'toast.close' | t" (click)="updates.closeNotice()">×</button>
+          }
+        </div>
+      }
       @for (t of toasts.toasts(); track t.id) {
         <div class="toast" [class]="t.kind" [attr.role]="t.kind === 'err' ? 'alert' : 'status'">
           <span class="dot" aria-hidden="true"></span>
@@ -50,10 +74,18 @@ import { ToastService } from './toast.service';
       font-size: 18px; line-height: 1; padding: 2px 6px; cursor: pointer; border-radius: 6px;
     }
     .close:hover, .close:focus-visible { opacity: 1; background: rgba(255, 255, 255, .08); }
+    .update { align-items: center; border-color: rgba(224, 172, 88, .6); }
+    .update .dot { margin-top: 0; }
+    .act {
+      flex: none; border: 0; border-radius: 999px; padding: 6px 12px; cursor: pointer;
+      background: #e0ac58; color: #2a1a05; font: inherit; font-size: 13px; font-weight: 600;
+    }
+    .act:hover, .act:focus-visible { background: #f1c97a; }
     @keyframes in { from { opacity: 0; transform: translateY(8px); } }
     @media (prefers-reduced-motion: reduce) { .toast { animation: none; } }
   `,
 })
 export class ToastStackComponent {
   protected readonly toasts = inject(ToastService);
+  protected readonly updates = inject(UpdateService);
 }
