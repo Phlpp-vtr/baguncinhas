@@ -268,6 +268,29 @@ export interface ExiladoPobApi {
   deleteXml(filePath: string): Promise<boolean>;
   // Missing id = active build. Codes: NO_BUILD, INVALID_XML, READ_FAILED.
   buildData(profileId?: string): Promise<PobReply<PobBuildData>>;
+  // PoB's own numbers for one added build. Codes: NO_BUILD, POB2_MISSING, plus the worker's.
+  report(profileId: string): Promise<PobReply<PobBuildReport>>;
+}
+
+export interface PobReportItem {
+  slot: string;
+  equipped: boolean;
+  name: string;
+  baseName: string;
+  rarity: string;
+  type: string;
+  // Item text as PoB keeps it (mods included).
+  raw: string;
+}
+
+export interface PobBuildReport {
+  className: string;
+  ascendancy: string;
+  level: number;
+  mainSkill: string;
+  // PoB output names (Life, FireResist, MissingFireResist, FullDPS...). Absent = not measured.
+  metrics: Record<string, number>;
+  equipment: PobReportItem[];
 }
 
 export interface PobGemData {
@@ -721,6 +744,12 @@ export interface AuthorFiltersState {
   profileUrl: string;
 }
 
+export interface LootfilterHighlight {
+  enabled: boolean;
+  cls: string;
+  bases: string[];
+}
+
 export interface ExiladoLootfilterApi {
   status(): Promise<LootfilterReply<LootfilterStatus>>;
   pickFolder(): Promise<LootfilterReply<LootfilterStatus>>;
@@ -734,6 +763,9 @@ export interface ExiladoLootfilterApi {
     LootfilterReply<{ written: boolean; sent: boolean; unresolved: number; command: string }>
   >;
   fetchUpdate(): Promise<LootfilterReply<{ sent: boolean; command: string }>>;
+  /** Bases good for the build, written in their own block at the top of the filter on Apply. */
+  highlight(): Promise<LootfilterReply<LootfilterHighlight>>;
+  setHighlight(h: LootfilterHighlight): Promise<LootfilterReply<LootfilterHighlight>>;
   sounds(): Promise<LootfilterReply<{ game: boolean; custom: string[] }>>;
   sound(pick: LootfilterSoundPick): Promise<LootfilterReply<{ mime: string; data: Uint8Array }>>;
   /** cache: saved list only; auto: reads the site when the list is old; force: reads it now. */

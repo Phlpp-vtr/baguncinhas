@@ -5,10 +5,11 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 const { JsonStore } = require('../host-files/store.cjs');
 const { validateIntent } = require('./filter-intents.cjs');
+const { cleanHighlight, EMPTY_HIGHLIGHT } = require('./build-highlight.cjs');
 
 const BACKUPS_KEPT = 5;
 const MAX_INTENTS = 2000;
-const EMPTY = Object.freeze({ version: 1, gameDir: null, active: null, intents: {}, applied: {} });
+const EMPTY = Object.freeze({ version: 1, gameDir: null, active: null, intents: {}, applied: {}, highlight: EMPTY_HIGHLIGHT });
 
 let store = null;
 let backupDir = '';
@@ -34,7 +35,7 @@ function normalize(raw) {
     isPlainObject(raw.active) && cleanName(raw.active.file) && cleanName(raw.active.name)
       ? { file: raw.active.file, name: raw.active.name }
       : null;
-  return { version: 1, gameDir: cleanName(raw.gameDir), active, intents, applied };
+  return { version: 1, gameDir: cleanName(raw.gameDir), active, intents, applied, highlight: cleanHighlight(raw.highlight) };
 }
 
 function initStore(dir, onProblem) {
@@ -52,6 +53,7 @@ function update(change) {
 
 const setGameDir = (gameDir) => update({ gameDir: gameDir || null });
 const setActive = (active) => update({ active });
+const setHighlight = (highlight) => update({ highlight: cleanHighlight(highlight) });
 
 // The followed filter was renamed or downloaded again: its changes and "applied" mark follow it.
 function followActive(file, name) {
@@ -107,6 +109,7 @@ Object.assign(exports, {
   getData,
   setGameDir,
   setActive,
+  setHighlight,
   followActive,
   intentsFor,
   setIntents,

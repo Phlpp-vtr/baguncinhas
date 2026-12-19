@@ -294,6 +294,47 @@ const HANDLERS = {
     return result;
   },
 
+  // Stats, class and equipment of one build (My character analysis). Puts the previous build back afterwards,
+  // so the Upgrader and the comparator keep the build they had loaded.
+  build_report(state, params) {
+    const buildPath = String(params?.build_path || '').trim();
+    if (!buildPath) throw new PobError('NO_BUILD_LOADED', 'No PoB2 build file path was provided.');
+    const prev = state.buildPath
+      ? { pob_path: state.pobPath, build_path: state.buildPath, context: state.context, item_set: state.itemSet, tree_set: state.treeSet, loadout: state.loadout }
+      : null;
+    try {
+      const loaded = state.loadBuild({ pob_path: params?.pob_path || state.pobPath, build_path: buildPath, context: params?.context || 'MAP' });
+      const info = state.host.dispatchBridge('get_build_info', {});
+      const gear = state.host.dispatchBridge('get_equipment', {});
+      const b = info?.build || {};
+      return {
+        className: String(b.class || ''),
+        ascendancy: String(b.ascendancy || ''),
+        level: Number(info?.metrics?.CharacterLevel) || 0,
+        mainSkill: String(b.main_skill || ''),
+        metrics: info?.metrics || {},
+        equipment: (Array.isArray(gear?.equipment) ? gear.equipment : []).map((e) => ({
+          slot: String(e?.slot || ''),
+          equipped: !!e?.equipped,
+          name: String(e?.name || ''),
+          baseName: String(e?.base_name || ''),
+          rarity: String(e?.rarity || ''),
+          type: String(e?.type || ''),
+          raw: String(e?.raw || '').slice(0, 6000),
+        })),
+        reloaded: !!loaded?.reloaded,
+      };
+    } finally {
+      if (prev && prev.build_path !== state.buildPath) {
+        try {
+          state.loadBuild(prev);
+        } catch {
+          // The next Upgrader or comparator call loads its build by path anyway.
+        }
+      }
+    }
+  },
+
   trader_get_meta: (state, params) => handleTraderGetMeta(state, params),
   trader_detect_slot: (state, params) => handleTraderDetectSlot(state, params),
   trader_list_slot_mods: (state, params) => handleTraderListSlotMods(state, params),

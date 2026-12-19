@@ -7,6 +7,7 @@ import { CHARACTER_PROFILE_ID, PobService } from '../background/pob.service';
 import { FollowService } from '../builds/follow/follow.service';
 import { I18n, TPipe } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
+import { BuildAnalysisComponent } from './build-analysis.component';
 import { characterDiff, type CharacterDiff } from './character-diff';
 import { CharacterService } from './character.service';
 
@@ -19,12 +20,13 @@ const ERROR_KEYS: Record<string, string> = {
 
 @Component({
   selector: 'app-my-character',
-  imports: [TPipe, IconComponent, FormsModule, RouterLink],
+  imports: [TPipe, IconComponent, FormsModule, RouterLink, BuildAnalysisComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './my-character.component.html',
   styleUrl: './my-character.component.scss',
 })
 export class MyCharacterComponent {
+  protected readonly isApp = bridge.isElectron;
   protected readonly pob = inject(PobService);
   protected readonly character = inject(CharacterService);
   protected readonly follow = inject(FollowService);

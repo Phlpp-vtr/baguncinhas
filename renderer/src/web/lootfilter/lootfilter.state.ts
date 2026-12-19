@@ -25,6 +25,7 @@ import { tierId, tierName } from './lootfilter-text';
 export const CHANGES = 'changes';
 export const HELP = 'help';
 export const AUTHOR = 'author';
+export const BUILD = 'build';
 const TOAST_MS = 5000;
 const MIN_QUERY = 2;
 const MAX_HITS = 80;
@@ -481,7 +482,7 @@ export class LootfilterState {
     this.error.set(r ? r.error : 'unexpected');
   }
 
-  private say(text: string): void {
+  say(text: string): void {
     this.toast.set(text);
     if (this.toastTimer) clearTimeout(this.toastTimer);
     this.toastTimer = setTimeout(() => this.toast.set(''), TOAST_MS);

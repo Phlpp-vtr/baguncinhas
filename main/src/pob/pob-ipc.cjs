@@ -249,6 +249,14 @@ function pob2Reply(res) {
 
 function registerPob2Ipc() {
   ipcMain.handle('pob:build-data', (_e, profileId) => buildData(profileId));
+  // Only a profile the player added: the page sends an id, never a path.
+  ipcMain.handle('pob:report', (_e, profileId) => {
+    const profile = profileFor(String(profileId || ''));
+    if (!profile) return { ok: false, code: 'NO_BUILD', error: tr('Nenhuma build do Path of Building 2 foi adicionada.', 'No Path of Building 2 build was added.') };
+    const pobPath = shared.config?.pob?.pobPath;
+    if (!pobPath) return pob2Reply({ ok: false, code: 'POB2_MISSING', error: '' });
+    return shared.pobWorker.buildReport({ buildPath: profile.xmlPath, pobPath });
+  });
   ipcMain.handle('pob2:tree', (_e, version) => pob2Reply(pob2Data.treeJson(shared.config?.pob?.pobPath, String(version || ''))));
   ipcMain.handle('pob2:anoints', () => pob2Reply(pob2Data.anointRecipes(shared.config?.pob?.pobPath)));
   ipcMain.handle('pob2:gems', () => pob2Reply(pob2Data.gemsInfo(shared.config?.pob?.pobPath)));

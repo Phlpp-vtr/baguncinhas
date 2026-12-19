@@ -12,6 +12,7 @@ const SHUTDOWN_TIMEOUT_MS = 3_000;
 const IDLE_SHUTDOWN_MS = 5 * 60_000;
 const HEAVY_METHODS = new Set([
   'load_build',
+  'build_report',
   'set_preset',
   'evaluate_item',
   'trader_get_meta',
@@ -329,6 +330,14 @@ class PobWorker {
     if (opts.treeSet !== undefined) params.tree_set = opts.treeSet;
     if (opts.loadout !== undefined) params.loadout = opts.loadout;
     return this.request('set_preset', params);
+  }
+
+  buildReport(opts = {}) {
+    return this.request('build_report', {
+      build_path: String(opts.buildPath || ''),
+      pob_path: opts.pobPath || undefined,
+      context: opts.context || 'MAP',
+    });
   }
 
   evaluateItem(opts = {}) {

@@ -86,6 +86,8 @@
                 </section>
               } @else if (state.searching()) {
                 <app-lootfilter-search />
+              } @else if (state.open() === BUILD) {
+                <app-lootfilter-build />
               } @else if (state.open() === AUTHOR) {
                 <app-lootfilter-author />
               } @else if (state.open() === HELP) {

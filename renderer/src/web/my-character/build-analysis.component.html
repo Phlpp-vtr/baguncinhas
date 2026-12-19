@@ -1,0 +1,103 @@
+<section class="card box">
+  <header class="head">
+    <app-icon name="spark" [size]="20" />
+    <h2>{{ 'analysis.title' | t }}</h2>
+    <button class="btn small ghost refresh" [disabled]="loading()" (click)="reload()" [title]="'analysis.reload' | t">
+      <app-icon name="reset" [size]="14" />
+    </button>
+  </header>
+
+  @if (loading() && !loaded()) {
+    <p class="muted"><span class="spin"></span> {{ 'analysis.loading' | t }}</p>
+  } @else if (loaded()?.error; as err) {
+    <p class="err" role="alert">{{ err }}</p>
+  } @else if (analysis(); as a) {
+    <p class="muted">
+      @if (loaded()?.targetName; as name) {
+        {{ 'analysis.vs' | t: { name: name } }}
+      } @else {
+        {{ 'analysis.noTarget' | t }}
+      }
+    </p>
+
+    <!-- 1. Health panel -->
+    <div class="stats">
+      @for (s of a.stats; track s.key) {
+        <div class="stat" [class]="'stat ' + s.level">
+          <span class="lbl">{{ s.key | t }}</span>
+          <b>{{ fmt(s.value) }}</b>
+          @if (s.target) {
+            <small>{{ 'analysis.target' | t: { n: fmt(s.target) } }}</small>
+          }
+        </div>
+      }
+    </div>
+    <div class="res">
+      @for (r of a.resists; track r.element) {
+        <div [class]="'resist ' + r.level + ' ' + r.element.toLowerCase()">
+          <span>{{ 'analysis.el.' + r.element | t }}</span>
+          <b>{{ fmt(r.value) }}%</b>
+          @if (r.missing > 0 && r.element !== 'Chaos') {
+            <small>{{ 'analysis.missing' | t: { n: fmt(r.missing) } }}</small>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- 2. Step-by-step plan -->
+    <h3>{{ 'analysis.plan' | t }}</h3>
+    @if (!groups().length) {
+      <p class="ok"><app-icon name="circleCheck" [size]="16" /> {{ 'analysis.allGood' | t }}</p>
+    } @else {
+      <ol class="plan">
+        @for (g of groups(); track g.urgency) {
+          @for (s of g.steps; track $index) {
+            <li [class]="g.urgency">
+              <span class="tag">{{ 'analysis.urgency.' + g.urgency | t }}</span>
+              <div class="what">
+                <span>{{ stepText(s) }}</span>
+                @if (tip(s); as tipText) {
+                  <small><app-icon name="coins" [size]="12" /> {{ tipText }}</small>
+                }
+              </div>
+              @if (s.slot) {
+                <button class="btn small ghost" (click)="search(s.slot, false)">{{ 'analysis.search' | t }}</button>
+              }
+            </li>
+          }
+        }
+      </ol>
+    }
+
+    <!-- 3. Per-slot checklist -->
+    <div class="check-head">
+      <h3>{{ 'analysis.slots' | t }}</h3>
+      <label class="budget">
+        {{ 'analysis.budget' | t }}
+        <input type="number" min="1" step="1" [ngModel]="budget()" (ngModelChange)="budget.set($event)" />
+      </label>
+    </div>
+    <ul class="slots">
+      @for (c of a.slots; track c.slot) {
+        <li [class]="c.level">
+          <span class="dot" aria-hidden="true"></span>
+          <div class="who">
+            <b>{{ slot(c.slot) }}</b>
+            <small>{{ c.item || ('analysis.emptySlot' | t) }}</small>
+            @for (h of c.hints; track h.key) {
+              <small class="hint">{{ hintText(h) }}</small>
+            }
+          </div>
+          @if (c.level !== 'ok' || c.item) {
+            <div class="acts">
+              <button class="btn small ghost" (click)="search(c.slot, false)" [title]="'analysis.searchTip' | t">{{ 'analysis.search' | t }}</button>
+              <button class="btn small ghost cheap" (click)="search(c.slot, true)" [title]="'analysis.cheapTip' | t: { n: budget() }">
+                <app-icon name="coins" [size]="13" /> {{ 'analysis.cheap' | t }}
+              </button>
+            </div>
+          }
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -1,0 +1,52 @@
+<section class="build">
+  <header>
+    <h2><app-icon name="target" [size]="22" /> {{ 'lf.build.title' | t }}</h2>
+    <p class="intro">{{ 'lf.build.intro' | t }}</p>
+  </header>
+
+  <div class="controls">
+    <app-select [options]="classOptions()" [value]="cls()" (valueChange)="pickClass($any($event))" [label]="'lf.build.class' | t" />
+    <label class="lvl">
+      {{ 'lf.build.level' | t }}
+      <input type="number" min="1" max="100" [ngModel]="level()" (ngModelChange)="level.set($event)" />
+    </label>
+    <label class="switch">
+      <input type="checkbox" [ngModel]="enabled()" (ngModelChange)="enabled.set($event)" />
+      {{ 'lf.build.enable' | t }}
+    </label>
+    <button class="btn primary" [disabled]="saving() || !cls()" (click)="save()">
+      <app-icon name="check" [size]="16" /> {{ 'lf.build.save' | t: { n: chosen().length } }}
+    </button>
+  </div>
+
+  <div class="preview" aria-hidden="true">
+    <span class="drop">{{ 'lf.build.sample' | t }}</span>
+    <small>{{ 'lf.build.look' | t }}</small>
+  </div>
+
+  @if (!cls()) {
+    <p class="muted">{{ 'lf.build.pickClass' | t }}</p>
+  } @else if (loading()) {
+    <p class="muted"><span class="spin"></span> {{ 'lf.build.loading' | t }}</p>
+  } @else {
+    @for (g of groups(); track g.group) {
+      <h3>{{ 'lf.build.group.' + g.group | t }}</h3>
+      <ul class="bases">
+        @for (b of g.bases; track b.name) {
+          <li>
+            <button type="button" [class.off]="off().has(b.name)" (click)="toggle(b.name)" [attr.aria-pressed]="!off().has(b.name)" [title]="'lf.build.toggle' | t">
+              @if (b.img) {
+                <img [src]="b.img" alt="" loading="lazy" draggable="false" referrerpolicy="no-referrer" />
+              }
+              <span class="txt">
+                <b>{{ label(b) }}</b>
+                <small>{{ why(b) }}@if (b.lvl) { · {{ 'lf.build.req' | t: { n: b.lvl } }} }</small>
+              </span>
+            </button>
+          </li>
+        }
+      </ul>
+    }
+    <p class="note"><app-icon name="info" [size]="16" /><span>{{ 'lf.build.note' | t }}</span></p>
+  }
+</section>

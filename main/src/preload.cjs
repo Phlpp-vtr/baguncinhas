@@ -114,6 +114,7 @@ contextBridge.exposeInMainWorld('exilado', {
     evaluate: (opts) => ipcRenderer.invoke('pob:evaluate', opts),
     deleteXml: (filePath) => ipcRenderer.invoke('pob:delete-xml', filePath),
     buildData: (profileId) => ipcRenderer.invoke('pob:build-data', profileId),
+    report: (profileId) => ipcRenderer.invoke('pob:report', profileId),
   },
   pob2: {
     tree: (version) => ipcRenderer.invoke('pob2:tree', version),
@@ -264,6 +265,8 @@ contextBridge.exposeInMainWorld('exilado', {
     resetLook: (target) => ipcRenderer.invoke('lootfilter:reset-look', target),
     reset: (categories) => ipcRenderer.invoke('lootfilter:reset', categories),
     apply: () => ipcRenderer.invoke('lootfilter:apply'),
+    highlight: () => ipcRenderer.invoke('lootfilter:highlight'),
+    setHighlight: (h) => ipcRenderer.invoke('lootfilter:set-highlight', h),
     fetchUpdate: () => ipcRenderer.invoke('lootfilter:fetch-update'),
     sounds: () => ipcRenderer.invoke('lootfilter:sounds'),
     sound: (pick) => ipcRenderer.invoke('lootfilter:sound', pick),

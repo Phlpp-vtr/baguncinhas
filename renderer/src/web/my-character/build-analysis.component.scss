@@ -1,0 +1,323 @@
+$levels: (
+  ok: var(--ok),
+  warn: var(--warn),
+  bad: var(--danger),
+);
+
+:host {
+  display: block;
+  grid-column: 1 / -1;
+}
+
+.box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  padding: var(--space-lg);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--copper-2);
+
+  h2 {
+    margin: 0;
+    color: var(--title);
+    font-family: var(--font-title);
+    font-size: var(--fs-lg);
+    font-weight: 600;
+  }
+
+  .refresh {
+    margin-left: auto;
+  }
+}
+
+h3 {
+  margin: var(--space-sm) 0 0;
+  color: var(--copper-2);
+  font-size: var(--fs-md);
+  font-weight: 600;
+}
+
+.muted,
+.err,
+.ok {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  margin: 0;
+  font-size: var(--fs-sm);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.err {
+  color: var(--warn);
+}
+
+.ok {
+  color: var(--ok);
+}
+
+// 1. Health panel: big numbers first, resistances as a strip under them.
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-sm);
+}
+
+.stat {
+  --lv: var(--ok);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-md);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--lv);
+  border-radius: var(--radius);
+  background: var(--panel-2);
+
+  .lbl {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  b {
+    color: var(--title);
+    font-family: var(--font-title);
+    font-size: 1.7rem;
+    line-height: 1.1;
+  }
+
+  small {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+  }
+}
+
+.res {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  gap: var(--space-sm);
+}
+
+.resist {
+  --lv: var(--ok);
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--lv);
+  border-radius: var(--radius);
+  font-size: var(--fs-sm);
+
+  span {
+    color: var(--text-2);
+  }
+
+  b {
+    color: var(--lv);
+  }
+
+  small {
+    width: 100%;
+    color: var(--lv);
+    font-size: var(--fs-xs);
+  }
+}
+
+@each $name, $color in $levels {
+  .stat.#{$name},
+  .resist.#{$name} {
+    --lv: #{$color};
+  }
+}
+
+// 2. Plan: numbered steps, the urgency as a tag.
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+
+  li {
+    --lv: var(--muted);
+    display: flex;
+    align-items: center;
+    gap: var(--space-md);
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    counter-increment: step;
+
+    &::before {
+      content: counter(step);
+      flex: none;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--panel-2);
+      color: var(--title);
+      font-weight: 600;
+      line-height: 1.6rem;
+      text-align: center;
+    }
+
+    &.urgent {
+      --lv: var(--danger);
+    }
+
+    &.next {
+      --lv: var(--warn);
+    }
+  }
+
+  .tag {
+    flex: none;
+    min-width: 5.5rem;
+    color: var(--lv);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .what {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 2px;
+    color: var(--text);
+    font-size: var(--fs-sm);
+
+    small {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      color: var(--copper-2);
+      font-size: var(--fs-xs);
+    }
+  }
+}
+
+// 3. Checklist: one row per slot.
+.check-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.budget {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+
+  input {
+    width: 4.5rem;
+  }
+}
+
+.slots {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    --lv: var(--ok);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    transition: border-color 0.15s;
+
+    &:hover {
+      border-color: var(--line-2);
+    }
+
+    &.warn {
+      --lv: var(--warn);
+    }
+
+    &.bad {
+      --lv: var(--danger);
+    }
+  }
+
+  .dot {
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--lv);
+  }
+
+  .who {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+
+    b {
+      color: var(--title);
+      font-size: var(--fs-sm);
+    }
+
+    small {
+      overflow: hidden;
+      color: var(--muted);
+      font-size: var(--fs-xs);
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .hint {
+      color: var(--lv);
+      white-space: normal;
+    }
+  }
+
+  .acts {
+    display: flex;
+    flex: none;
+    gap: 4px;
+  }
+
+  .cheap {
+    color: var(--copper-2);
+  }
+}
+
+.spin {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--line-2);
+  border-top-color: var(--copper-2);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

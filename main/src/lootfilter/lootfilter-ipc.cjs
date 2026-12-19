@@ -15,6 +15,7 @@ const { parseFilter, serializeFilter, stripOnlineHeader } = require('./filter-pa
 const { applyIntents, validateIntent, cleanTarget } = require('./filter-intents.cjs');
 const { mergeIntents, withoutLook } = require('./filter-changes.cjs');
 const { buildView } = require('./filter-view.cjs');
+const { cleanHighlight, highlightBlock } = require('./build-highlight.cjs');
 const sounds = require('./alert-sounds.cjs');
 const { JsonStore } = require('../host-files/store.cjs');
 const tradeAuth = require('../trade/trade-auth.cjs');
@@ -68,6 +69,12 @@ function loadBase(online) {
   return cache.filter;
 }
 
+// The build highlight counts as a change too; while it is off the key stays the old one (no false "pending").
+function appliedKey(intents) {
+  const hl = lfStore.getData().highlight;
+  return hl && hl.enabled ? lfStore.changesKey({ intents, highlight: hl }) : lfStore.changesKey(intents);
+}
+
 function status() {
   const dir = gameDir();
   const online = dir ? paths.listOnlineFilters(dir) : [];
@@ -83,7 +90,11 @@ function status() {
     changes: data.active ? lfStore.intentsFor(data.active.name).length : 0,
     appliedAt: applied ? applied.at : null,
     updateAvailable: !!applied && applied.hash !== current.hash,
-    pending: !!current && (applied ? applied.changes !== lfStore.changesKey(lfStore.intentsFor(current.name)) : lfStore.intentsFor(current.name).length > 0),
+    pending:
+      !!current &&
+      (applied
+        ? applied.changes !== appliedKey(lfStore.intentsFor(current.name))
+        : lfStore.intentsFor(current.name).length > 0 || !!(data.highlight && data.highlight.enabled)),
     localName: paths.LOCAL_NAME,
   };
 }
@@ -178,12 +189,13 @@ async function applyToGame() {
   const target = paths.localFilterPath(ctx.dir);
   try {
     lfStore.backupLocal(target);
-    lfStore.writeAtomic(target, serializeFilter(stripOnlineHeader(filter)));
+    const text = serializeFilter(stripOnlineHeader(filter));
+    lfStore.writeAtomic(target, highlightBlock(lfStore.getData().highlight, text.includes('\r\n') ? '\r\n' : '\n') + text);
   } catch (err) {
     dlog('lootfilter: erro ao gravar', { code: errorCode(err) });
     return { error: 'write-failed' };
   }
-  lfStore.markApplied(ctx.online.name, ctx.online.hash, lfStore.changesKey(intents));
+  lfStore.markApplied(ctx.online.name, ctx.online.hash, appliedKey(intents));
   checkForUpdate(true);
   const sent = await sendToGame(`/itemfilter ${paths.LOCAL_NAME}`);
   dlog('lootfilter: aplicado', { changes: intents.length, unresolved: unresolved.length, sent });
@@ -368,6 +380,14 @@ function registerLootfilterIpc() {
     }),
   );
   ipcMain.handle('lootfilter:apply', call(applyToGame));
+  ipcMain.handle('lootfilter:highlight', call(() => lfStore.getData().highlight));
+  ipcMain.handle(
+    'lootfilter:set-highlight',
+    call((raw) => {
+      lfStore.setHighlight(cleanHighlight(raw));
+      return lfStore.getData().highlight;
+    }),
+  );
   ipcMain.handle('lootfilter:fetch-update', call(fetchUpdate));
   ipcMain.handle('lootfilter:author-list', call(authorList));
   ipcMain.handle('lootfilter:author-check', call(authorCheck));

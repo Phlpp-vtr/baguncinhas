@@ -143,6 +143,7 @@ function browserFallback(): ExiladoBridge {
       evaluate: async () => ({ ok: false, error: appOnly() }),
       deleteXml: async () => false,
       buildData: async () => ({ ok: false, error: appOnly(), code: 'APP_ONLY' }),
+      report: async () => ({ ok: false, error: appOnly(), code: 'APP_ONLY' }),
     },
     pob2: {
       tree: async () => ({ ok: false, error: appOnly(), code: 'APP_ONLY' }),
@@ -455,6 +456,8 @@ function browserFallback(): ExiladoBridge {
       reset: async () => ({ error: 'no-game-folder' as const }),
       apply: async () => ({ error: 'no-game-folder' as const }),
       fetchUpdate: async () => ({ error: 'no-game-folder' as const }),
+      highlight: async () => ({ enabled: false, cls: '', bases: [] }),
+      setHighlight: async (h) => h,
       sounds: async () => ({ game: false, custom: [] }),
       sound: async () => ({ error: 'no-game-sounds' as const }),
       authorList: async () => demoAuthorFilters(/[?&]demo=1/.test(location.hash)),
