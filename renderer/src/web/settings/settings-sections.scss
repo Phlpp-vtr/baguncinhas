@@ -34,7 +34,7 @@ select.file {
   overflow: hidden;
   transition: border-color var(--dur);
   &.open {
-    border-color: rgba(201, 138, 82, 0.3);
+    border-color: rgba(224, 172, 88, 0.3);
   }
   &.open .ov-head {
     border-bottom: 1px solid var(--glass-line);
@@ -375,7 +375,7 @@ select.file {
   height: 4.6rem;
   border-radius: 50%;
   border: 1px solid var(--copper-dim);
-  background: rgba(194, 122, 67, 0.14);
+  background: rgba(224, 172, 88, 0.14);
   color: var(--copper-2);
 }
 
@@ -400,7 +400,7 @@ select.file {
   border-radius: 14px;
   background:
     radial-gradient(ellipse at 85% 20%, rgba(255, 155, 74, 0.16), transparent 55%),
-    linear-gradient(135deg, rgba(201, 138, 82, 0.18), rgba(201, 138, 82, 0.04) 55%, rgba(0, 0, 0, 0.15));
+    linear-gradient(135deg, rgba(224, 172, 88, 0.18), rgba(224, 172, 88, 0.04) 55%, rgba(0, 0, 0, 0.15));
   &::before {
     content: '';
     position: absolute;
@@ -535,7 +535,7 @@ select.file {
   box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.04), 0 10px 28px rgba(0, 0, 0, 0.25);
   transition: border-color var(--dur);
   &:hover {
-    border-color: rgba(201, 138, 82, 0.3);
+    border-color: rgba(224, 172, 88, 0.3);
   }
 }
 .cm-card-top {

@@ -60,8 +60,8 @@
     }
 
     &.on {
-      border-color: rgba(201, 138, 82, 0.6);
-      background: linear-gradient(180deg, rgba(194, 122, 67, 0.2), rgba(194, 122, 67, 0.06)), var(--glass);
+      border-color: rgba(224, 172, 88, 0.6);
+      background: linear-gradient(180deg, rgba(224, 172, 88, 0.2), rgba(224, 172, 88, 0.06)), var(--glass);
 
       app-icon,
       b {
@@ -148,7 +148,7 @@
   padding: 8px 12px;
   border-radius: 8px;
   border: 1px solid var(--copper-dim);
-  background: rgba(201, 138, 82, 0.1);
+  background: rgba(224, 172, 88, 0.1);
   color: var(--text);
   font-size: var(--fs-sm);
 
@@ -264,8 +264,8 @@ h2 {
   }
 
   &.on {
-    border-color: rgba(194, 122, 67, 0.7);
-    background: linear-gradient(90deg, rgba(194, 122, 67, 0.16), rgba(194, 122, 67, 0.04));
+    border-color: rgba(224, 172, 88, 0.7);
+    background: linear-gradient(90deg, rgba(224, 172, 88, 0.16), rgba(224, 172, 88, 0.04));
 
     &::before {
       content: '';
@@ -442,9 +442,9 @@ h2 {
   flex-direction: column;
   gap: 4px;
   padding: 10px 12px;
-  border: 1px solid rgba(201, 138, 82, 0.35);
+  border: 1px solid rgba(224, 172, 88, 0.35);
   border-radius: 8px;
-  background: rgba(201, 138, 82, 0.07);
+  background: rgba(224, 172, 88, 0.07);
   color: var(--text-2);
   font-size: var(--fs-xs);
   line-height: 1.45;

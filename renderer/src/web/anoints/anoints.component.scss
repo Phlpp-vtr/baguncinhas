@@ -56,7 +56,7 @@ h2 {
   padding: 8px 12px;
   border: 1px solid var(--line-2);
   border-radius: 10px;
-  background: rgba(201, 138, 82, 0.08);
+  background: rgba(224, 172, 88, 0.08);
   font-size: var(--fs-sm);
 }
 .empty {
@@ -179,7 +179,7 @@ h2 {
   }
   &.on {
     border-color: var(--copper);
-    background: rgba(194, 122, 67, 0.18);
+    background: rgba(224, 172, 88, 0.18);
     color: var(--copper-2);
   }
   &.any.on {

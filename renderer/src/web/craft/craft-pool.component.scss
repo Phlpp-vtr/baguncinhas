@@ -62,7 +62,7 @@
 }
 
 .jump button.on {
-  background: rgba(194, 122, 67, 0.2);
+  background: rgba(224, 172, 88, 0.2);
   border-color: var(--copper);
   color: var(--copper-2);
 }
@@ -150,7 +150,7 @@
 
 .tg.on {
   border-color: var(--copper);
-  background: rgba(194, 122, 67, 0.2);
+  background: rgba(224, 172, 88, 0.2);
 }
 
 // Tag colours, shared by the filter buttons and the row icons.
@@ -258,7 +258,7 @@
   margin-left: 6px;
   padding: 0 6px;
   border-radius: 999px;
-  background: rgba(194, 122, 67, 0.18);
+  background: rgba(224, 172, 88, 0.18);
   color: var(--copper-2);
   font-style: normal;
   font-size: var(--fs-xs);
@@ -284,7 +284,7 @@
 
 .t.on {
   border-color: var(--copper-dim);
-  background: rgba(194, 122, 67, 0.16);
+  background: rgba(224, 172, 88, 0.16);
   color: var(--title);
 }
 
@@ -355,7 +355,7 @@
 }
 
 .dm:hover:not(:disabled) {
-  background: rgba(194, 122, 67, 0.12);
+  background: rgba(224, 172, 88, 0.12);
   outline: 1px solid var(--copper-dim);
 }
 

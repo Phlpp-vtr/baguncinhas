@@ -28,7 +28,7 @@
 .outline {
   position: absolute;
   box-sizing: border-box;
-  border: 1px solid rgba(201, 138, 82, 0.25);
+  border: 1px solid rgba(224, 172, 88, 0.25);
   border-radius: 3px;
 }
 
@@ -37,7 +37,7 @@
   box-sizing: border-box;
   transform: translate(-100%, -100%);
   padding: 0 3px;
-  border: 1px solid rgba(201, 138, 82, 0.55);
+  border: 1px solid rgba(224, 172, 88, 0.55);
   border-radius: 3px;
   background: rgba(14, 12, 10, 0.86);
   color: var(--copper-2);
@@ -113,7 +113,7 @@
     }
     &.on {
       border-color: var(--copper);
-      background: rgba(201, 138, 82, 0.18);
+      background: rgba(224, 172, 88, 0.18);
       color: var(--title);
     }
   }

@@ -235,9 +235,9 @@
   justify-content: center;
   gap: 6px;
   padding: 5px 8px;
-  border: 1px solid rgba(201, 138, 82, 0.45);
+  border: 1px solid rgba(224, 172, 88, 0.45);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(201, 138, 82, 0.22), rgba(201, 138, 82, 0.08));
+  background: linear-gradient(180deg, rgba(224, 172, 88, 0.22), rgba(224, 172, 88, 0.08));
   color: #f5dcc0;
   font: inherit;
   font-size: var(--fs-sm);
@@ -246,7 +246,7 @@
   cursor: pointer;
   &:hover {
     border-color: var(--copper);
-    background: linear-gradient(180deg, rgba(201, 138, 82, 0.32), rgba(201, 138, 82, 0.12));
+    background: linear-gradient(180deg, rgba(224, 172, 88, 0.32), rgba(224, 172, 88, 0.12));
   }
   .chip {
     padding: 0 7px;
@@ -359,7 +359,7 @@
   outline: none;
   &:hover,
   &:focus-visible {
-    background: rgba(201, 138, 82, 0.1);
+    background: rgba(224, 172, 88, 0.1);
   }
   .sl {
     flex: none;
@@ -407,7 +407,7 @@
   padding: 4px 10px;
   border-left: 2px solid var(--copper-dim);
   border-radius: 0 6px 6px 0;
-  background: rgba(201, 138, 82, 0.05);
+  background: rgba(224, 172, 88, 0.05);
   color: var(--text-2);
   font-size: var(--fs-sm);
   line-height: 1.45;

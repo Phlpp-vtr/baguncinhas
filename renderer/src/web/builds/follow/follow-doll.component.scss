@@ -49,11 +49,11 @@
   }
   &.new {
     border-color: var(--copper);
-    box-shadow: inset 0 0 0 1px rgba(201, 138, 82, 0.25);
+    box-shadow: inset 0 0 0 1px rgba(224, 172, 88, 0.25);
   }
   &.on {
     border-color: var(--copper-2);
-    background: rgba(201, 138, 82, 0.14);
+    background: rgba(224, 172, 88, 0.14);
   }
 }
 

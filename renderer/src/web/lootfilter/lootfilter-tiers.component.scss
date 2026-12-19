@@ -40,7 +40,7 @@
     opacity 0.15s,
     background 0.15s;
   &.open {
-    border-color: rgba(201, 138, 82, 0.3);
+    border-color: rgba(224, 172, 88, 0.3);
   }
   &.is-hidden .head .name,
   &.is-hidden .preview {
@@ -319,7 +319,7 @@
     text-align: left;
     cursor: pointer;
     &:hover {
-      background: rgba(194, 122, 67, 0.15);
+      background: rgba(224, 172, 88, 0.15);
       color: var(--text);
     }
     &.danger:hover {

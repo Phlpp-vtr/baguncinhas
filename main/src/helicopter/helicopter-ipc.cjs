@@ -12,12 +12,15 @@ const COMMUNITY_TIMEOUT_MS = 10000;
 const COMMUNITY_MAX_BYTES = 512 * 1024;
 
 let heli = null;
-const helicopter = () => (heli ??= new Helicopter((st) => overlays.send(shared.mainWin, 'helicopter:status', st), dlog));
+const helicopter = () =>
+  (heli ??= new Helicopter((st) => overlays.send(shared.mainWin, 'helicopter:status', st), dlog));
 
 /** The friends' build tips; null when offline (the screen then shows only the bundled list). */
 async function communityBuilds() {
   try {
-    const res = await fetch(`${COMMUNITY_URL}?t=${Math.floor(Date.now() / 60000)}`, { signal: AbortSignal.timeout(COMMUNITY_TIMEOUT_MS) });
+    const res = await fetch(`${COMMUNITY_URL}?t=${Math.floor(Date.now() / 60000)}`, {
+      signal: AbortSignal.timeout(COMMUNITY_TIMEOUT_MS),
+    });
     if (!res.ok) return null;
     const text = await res.text();
     if (text.length > COMMUNITY_MAX_BYTES) return null;
@@ -34,8 +37,12 @@ function registerHelicopterIpc() {
   ipcMain.handle('helicopter:install', () => helicopter().install());
   ipcMain.handle('helicopter:launch', () => helicopter().launch());
   ipcMain.handle('helicopter:info', () => helicopter().info());
-  ipcMain.handle('helicopter:openFolder', (_e, which) => helicopter().openFolder(String(which ?? '')));
-  ipcMain.handle('helicopter:showGameFile', (_e, file) => helicopter().showGameFile(String(file ?? '')));
+  ipcMain.handle('helicopter:openFolder', (_e, which) =>
+    helicopter().openFolder(String(which ?? '')),
+  );
+  ipcMain.handle('helicopter:showGameFile', (_e, file) =>
+    helicopter().showGameFile(String(file ?? '')),
+  );
   ipcMain.handle('builds:community', () => communityBuilds());
 }
 

@@ -1,8 +1,16 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { bridge, type HelicopterInfo, type HelicopterStatus } from '../background/bridge';
 import { I18n } from '../i18n/i18n';
 import { IconComponent } from '../ui/icon.component';
+import { ToastService } from '../ui/toast.service';
 import { helicopterText, type PatchKind } from './helicopter-content';
 
 // The rules warning is answered once per app session: every new session asks again.
@@ -20,9 +28,14 @@ type Filter = PatchKind | 'all';
 export class HelicopterComponent {
   private readonly i18n = inject(I18n);
   private readonly router = inject(Router);
+  private readonly toast = inject(ToastService);
   protected readonly tx = computed(() => helicopterText(this.i18n.lang()));
   protected readonly accepted = consent.asReadonly();
-  protected readonly status = signal<HelicopterStatus>({ state: 'missing', installed: null, running: false });
+  protected readonly status = signal<HelicopterStatus>({
+    state: 'missing',
+    installed: null,
+    running: false,
+  });
   protected readonly info = signal<HelicopterInfo | null>(null);
   protected readonly filter = signal<Filter>('all');
   protected readonly showNotes = signal(false);
@@ -46,13 +59,17 @@ export class HelicopterComponent {
 
   private async load(): Promise<void> {
     this.status.set(await bridge.helicopter.get());
-    const [checked, info] = await Promise.all([bridge.helicopter.check(), bridge.helicopter.info()]);
+    const [checked, info] = await Promise.all([
+      bridge.helicopter.check(),
+      bridge.helicopter.info(),
+    ]);
     this.status.set(checked);
     this.info.set(info);
   }
 
   protected accept(): void {
     consent.set(true);
+    this.toast.info(this.i18n.t('toast.heli.unlocked'));
     void this.load();
   }
 
@@ -65,19 +82,31 @@ export class HelicopterComponent {
   }
 
   protected async install(): Promise<void> {
-    this.status.set(await bridge.helicopter.install());
+    const s = await bridge.helicopter.install();
+    this.status.set(s);
+    if (s.state === 'ready' && !s.error) {
+      this.toast.ok(this.i18n.t('toast.heli.ready', { v: s.installed ?? '' }), this.i18n.t('toast.heli.ready.detail'));
+    } else {
+      this.toast.err(this.i18n.t('toast.heli.failed'), s.error);
+    }
   }
 
   protected async launch(): Promise<void> {
-    this.status.set(await bridge.helicopter.launch());
+    const s = await bridge.helicopter.launch();
+    this.status.set(s);
+    if (s.running && !s.error) {
+      this.toast.ok(this.i18n.t('toast.heli.opened'), this.i18n.t('toast.heli.opened.detail'));
+    } else {
+      this.toast.err(this.i18n.t('toast.heli.openFailed'), s.error);
+    }
     this.info.set(await bridge.helicopter.info());
   }
 
-  protected openFolder(which: 'logs' | 'backups'): void {
-    void bridge.helicopter.openFolder(which);
+  protected async openFolder(which: 'logs' | 'backups'): Promise<void> {
+    if (!(await bridge.helicopter.openFolder(which))) this.toast.err(this.i18n.t('toast.folderFailed'));
   }
 
-  protected showGameFile(file: string): void {
-    void bridge.helicopter.showGameFile(file);
+  protected async showGameFile(file: string): Promise<void> {
+    if (!(await bridge.helicopter.showGameFile(file))) this.toast.err(this.i18n.t('toast.folderFailed'));
   }
 }

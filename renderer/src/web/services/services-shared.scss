@@ -292,10 +292,10 @@ p.small {
   cursor: pointer;
   transition: background var(--dur-fast);
   &:hover {
-    background: rgba(201, 138, 82, 0.06);
+    background: rgba(224, 172, 88, 0.06);
   }
   &.sel {
-    background: rgba(201, 138, 82, 0.1);
+    background: rgba(224, 172, 88, 0.1);
   }
   &:focus-visible {
     outline: 2px solid var(--copper);

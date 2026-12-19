@@ -23,13 +23,19 @@ const HEADERS = { 'User-Agent': 'baguncinhas-helicoptero', Accept: 'application/
 const toolDir = () => path.join(app.getPath('userData'), 'helicoptero');
 const metaFile = () => path.join(toolDir(), 'installed.json');
 // PoeRedux keeps its settings, backups and logs here (see its README).
-const reduxData = () => path.join(process.env.LOCALAPPDATA || path.join(app.getPath('home'), 'AppData', 'Local'), 'PoeRedux');
+const reduxData = () =>
+  path.join(
+    process.env.LOCALAPPDATA || path.join(app.getPath('home'), 'AppData', 'Local'),
+    'PoeRedux',
+  );
 
 function readMeta() {
   try {
     const m = JSON.parse(fs.readFileSync(metaFile(), 'utf8'));
     const file = path.join(toolDir(), path.basename(String(m.file || '')));
-    return typeof m.version === 'string' && fs.existsSync(file) ? { version: m.version, file } : null;
+    return typeof m.version === 'string' && fs.existsSync(file)
+      ? { version: m.version, file }
+      : null;
   } catch {
     return null;
   }
@@ -49,7 +55,11 @@ class Helicopter {
     this.release = null;
     this.child = null;
     const meta = readMeta();
-    this.status = { state: meta ? 'ready' : 'missing', installed: meta?.version ?? null, running: false };
+    this.status = {
+      state: meta ? 'ready' : 'missing',
+      installed: meta?.version ?? null,
+      running: false,
+    };
   }
 
   set(patch) {
@@ -60,15 +70,34 @@ class Helicopter {
   // GitHub allows 60 anonymous API calls an hour per IP: one answer is reused for a while.
   async fetchRelease() {
     if (this.release && Date.now() - this.release.at < RELEASE_CACHE_MS) return this.release;
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: HEADERS, signal: AbortSignal.timeout(CHECK_TIMEOUT_MS) });
+    const res = await fetch(`https://api.github.com/repos/${REPO}/releases/latest`, {
+      headers: HEADERS,
+      signal: AbortSignal.timeout(CHECK_TIMEOUT_MS),
+    });
     if (res.status === 403 || res.status === 429) {
-      throw new Error(tr('O GitHub limitou as consultas por agora. Tente de novo em alguns minutos.', 'GitHub is limiting requests right now. Try again in a few minutes.'));
+      throw new Error(
+        tr(
+          'O GitHub limitou as consultas por agora. Tente de novo em alguns minutos.',
+          'GitHub is limiting requests right now. Try again in a few minutes.',
+        ),
+      );
     }
     if (!res.ok) throw new Error(tr('GitHub respondeu ', 'GitHub replied ') + res.status);
     const rel = await res.json();
     const asset = (rel.assets || []).find((a) => ASSET_RE.test(String(a.name || '')));
-    if (!asset) throw new Error(tr('A versão mais nova do PoeRedux não tem o EXE esperado.', 'The latest PoeRedux release has no expected EXE.'));
-    this.release = { at: Date.now(), version: String(rel.tag_name || '').replace(/^v/i, ''), notes: String(rel.body || '').slice(0, 4000), asset };
+    if (!asset)
+      throw new Error(
+        tr(
+          'A versão mais nova do PoeRedux não tem o EXE esperado.',
+          'The latest PoeRedux release has no expected EXE.',
+        ),
+      );
+    this.release = {
+      at: Date.now(),
+      version: String(rel.tag_name || '').replace(/^v/i, ''),
+      notes: String(rel.body || '').slice(0, 4000),
+      asset,
+    };
     return this.release;
   }
 
@@ -77,7 +106,13 @@ class Helicopter {
     try {
       const rel = await this.fetchRelease();
       const meta = readMeta();
-      this.set({ latest: rel.version, notes: rel.notes, installed: meta?.version ?? null, error: undefined, state: meta ? 'ready' : 'missing' });
+      this.set({
+        latest: rel.version,
+        notes: rel.notes,
+        installed: meta?.version ?? null,
+        error: undefined,
+        state: meta ? 'ready' : 'missing',
+      });
     } catch (err) {
       this.set({ error: String(err.message || err) });
       this.log('helicoptero check erro', String(err.message || err));
@@ -91,7 +126,13 @@ class Helicopter {
       throw new Error(tr('Endereço de download inesperado', 'Unexpected download address'));
     }
     const digest = String(asset.digest || '');
-    if (!digest.startsWith('sha256:')) throw new Error(tr('A versão não informa o SHA-256; download recusado por segurança.', 'The release has no SHA-256; download refused for safety.'));
+    if (!digest.startsWith('sha256:'))
+      throw new Error(
+        tr(
+          'A versão não informa o SHA-256; download recusado por segurança.',
+          'The release has no SHA-256; download refused for safety.',
+        ),
+      );
     const ctl = new AbortController();
     let stall = setTimeout(() => ctl.abort(), DOWNLOAD_STALL_MS);
     const alive = () => {
@@ -100,8 +141,13 @@ class Helicopter {
     };
     const tmp = dest + '.part';
     try {
-      const res = await fetch(url, { headers: { 'User-Agent': HEADERS['User-Agent'] }, redirect: 'follow', signal: ctl.signal });
-      if (!res.ok || !res.body) throw new Error(tr('Falha no download (', 'Download failed (') + res.status + ')');
+      const res = await fetch(url, {
+        headers: { 'User-Agent': HEADERS['User-Agent'] },
+        redirect: 'follow',
+        signal: ctl.signal,
+      });
+      if (!res.ok || !res.body)
+        throw new Error(tr('Falha no download (', 'Download failed (') + res.status + ')');
       const total = Number(res.headers.get('content-length')) || asset.size || 0;
       const hash = crypto.createHash('sha256');
       let done = 0;
@@ -119,8 +165,12 @@ class Helicopter {
         },
       });
       await pipeline(Readable.fromWeb(res.body), meter, fs.createWriteStream(tmp));
-      if (asset.size && done !== asset.size) throw new Error(tr('Download incompleto', 'Incomplete download'));
-      if (digest.slice(7).toLowerCase() !== hash.digest('hex')) throw new Error(tr('Arquivo corrompido (SHA-256 diferente)', 'Corrupted file (SHA-256 mismatch)'));
+      if (asset.size && done !== asset.size)
+        throw new Error(tr('Download incompleto', 'Incomplete download'));
+      if (digest.slice(7).toLowerCase() !== hash.digest('hex'))
+        throw new Error(
+          tr('Arquivo corrompido (SHA-256 diferente)', 'Corrupted file (SHA-256 mismatch)'),
+        );
       fs.renameSync(tmp, dest);
     } catch (err) {
       fs.rmSync(tmp, { force: true });
@@ -134,7 +184,9 @@ class Helicopter {
   async install() {
     if (this.busy) return this.status;
     if (this.child) {
-      this.set({ error: tr('Feche o PoeRedux antes de atualizar.', 'Close PoeRedux before updating.') });
+      this.set({
+        error: tr('Feche o PoeRedux antes de atualizar.', 'Close PoeRedux before updating.'),
+      });
       return this.status;
     }
     this.busy = true;
@@ -145,13 +197,25 @@ class Helicopter {
       fs.mkdirSync(dir, { recursive: true });
       const name = path.basename(rel.asset.name);
       const dest = path.join(dir, name);
-      if (readMeta()?.version !== rel.version || !fs.existsSync(dest)) await this.download(rel.asset, dest);
-      for (const f of fs.readdirSync(dir)) if (f !== name && ASSET_RE.test(f)) fs.rmSync(path.join(dir, f), { force: true });
+      if (readMeta()?.version !== rel.version || !fs.existsSync(dest))
+        await this.download(rel.asset, dest);
+      for (const f of fs.readdirSync(dir))
+        if (f !== name && ASSET_RE.test(f)) fs.rmSync(path.join(dir, f), { force: true });
       fs.writeFileSync(metaFile(), JSON.stringify({ version: rel.version, file: name }));
       this.log('helicoptero instalado', { version: rel.version });
-      this.set({ state: 'ready', installed: rel.version, latest: rel.version, notes: rel.notes, progress: undefined });
+      this.set({
+        state: 'ready',
+        installed: rel.version,
+        latest: rel.version,
+        notes: rel.notes,
+        progress: undefined,
+      });
     } catch (err) {
-      this.set({ state: readMeta() ? 'ready' : 'missing', error: String(err.message || err), progress: undefined });
+      this.set({
+        state: readMeta() ? 'ready' : 'missing',
+        error: String(err.message || err),
+        progress: undefined,
+      });
       this.log('helicoptero erro', String(err.message || err));
     } finally {
       this.busy = false;
@@ -175,7 +239,11 @@ class Helicopter {
       child.unref();
       this.set({ running: true, error: undefined });
     } catch (err) {
-      this.set({ error: tr('Não consegui abrir o PoeRedux: ', 'Could not open PoeRedux: ') + String(err.message || err) });
+      this.set({
+        error:
+          tr('Não consegui abrir o PoeRedux: ', 'Could not open PoeRedux: ') +
+          String(err.message || err),
+      });
     }
     return this.status;
   }

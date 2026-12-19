@@ -2,6 +2,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { I18n } from '../i18n/i18n';
 import { bridge } from '../background/bridge';
 import { GITHUB_URL } from '../background/channel.service';
+import { ToastService } from '../ui/toast.service';
 
 const SUGGEST_URL = `${GITHUB_URL}/issues/new?template=indicar-build.yml`;
 
@@ -58,19 +59,33 @@ interface Catalog {
 
 const KEY = 'gde.builds.v1';
 
-const str = (v: unknown, max = 200): string => (typeof v === 'string' ? v.replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, max) : '');
+const str = (v: unknown, max = 200): string =>
+  typeof v === 'string'
+    ? v
+        .replace(/[\u0000-\u001f]/g, ' ')
+        .trim()
+        .slice(0, max)
+    : '';
 // Only https (the app only opens those).
 const url = (v: unknown): string => {
   const s = str(v, 400);
   return /^https:\/\/[^\s]+$/.test(s) ? s : '';
 };
-const list = <T extends string>(v: unknown, allowed: readonly T[]): T[] => (Array.isArray(v) ? v.filter((x): x is T => allowed.includes(x as T)) : []);
+const list = <T extends string>(v: unknown, allowed: readonly T[]): T[] =>
+  Array.isArray(v) ? v.filter((x): x is T => allowed.includes(x as T)) : [];
 
 function parse(raw: unknown): Catalog {
   const r = (raw ?? {}) as { creators?: unknown[]; builds?: unknown[] };
   const creators: BuildCreator[] = (Array.isArray(r.creators) ? r.creators : []).map((c) => {
     const o = (c ?? {}) as Record<string, unknown>;
-    return { id: str(o['id'], 40), name: str(o['name'], 60), youtube: url(o['youtube']), twitch: url(o['twitch']), mobalytics: url(o['mobalytics']), maxroll: url(o['maxroll']) };
+    return {
+      id: str(o['id'], 40),
+      name: str(o['name'], 60),
+      youtube: url(o['youtube']),
+      twitch: url(o['twitch']),
+      mobalytics: url(o['mobalytics']),
+      maxroll: url(o['maxroll']),
+    };
   });
   const builds: BuildEntry[] = (Array.isArray(r.builds) ? r.builds : [])
     .map((b) => {
@@ -79,7 +94,12 @@ function parse(raw: unknown): Catalog {
         .map((l) => {
           const x = (l ?? {}) as Record<string, unknown>;
           const type = x['type'];
-          return { type: type as BuildLinkType, label: str(x['label'], 60), labelEn: str(x['labelEn'], 60) || undefined, url: url(x['url']) };
+          return {
+            type: type as BuildLinkType,
+            label: str(x['label'], 60),
+            labelEn: str(x['labelEn'], 60) || undefined,
+            url: url(x['url']),
+          };
         })
         .filter((l) => ['mobalytics', 'maxroll', 'video', 'pob'].includes(l.type) && l.url)
         .slice(0, 8);
@@ -97,8 +117,10 @@ function parse(raw: unknown): Catalog {
         languages: list(o['languages'], ['pt-BR', 'en'] as const),
         creator: str(o['creator'], 40),
         // Images only from inside the app, never an external address.
-        image: /^[\w\-./]+$/.test(image) && !image.includes('..') && !image.startsWith('/') ? image : '',
-        status: status === 'current' || status === 'waiting' || status === 'old' ? status : undefined,
+        image:
+          /^[\w\-./]+$/.test(image) && !image.includes('..') && !image.startsWith('/') ? image : '',
+        status:
+          status === 'current' || status === 'waiting' || status === 'old' ? status : undefined,
         league: str(o['league'], 60) || undefined,
         playstyle: str(o['playstyle'], 60) || undefined,
         damage: str(o['damage'], 60) || undefined,
@@ -117,10 +139,16 @@ export class BuildsService {
   private readonly catalog = signal<Catalog>({ creators: [], builds: [] });
   readonly loaded = signal(false);
   private readonly i18n = inject(I18n);
+  private readonly toast = inject(ToastService);
   readonly builds = computed(() => {
     const list = this.catalog().builds;
     if (this.i18n.lang() !== 'en') return list;
-    return list.map((b) => ({ ...b, summary: b.summaryEn ?? b.summary, difficulty: b.difficultyEn ?? b.difficulty, links: b.links.map((l) => ({ ...l, label: l.labelEn ?? l.label })) }));
+    return list.map((b) => ({
+      ...b,
+      summary: b.summaryEn ?? b.summary,
+      difficulty: b.difficultyEn ?? b.difficulty,
+      links: b.links.map((l) => ({ ...l, label: l.labelEn ?? l.label })),
+    }));
   });
   readonly favs = signal<string[]>(this.loadFavs());
 
@@ -143,7 +171,10 @@ export class BuildsService {
     const ids = new Set(bundled.builds.map((b) => b.id));
     const creatorIds = new Set(bundled.creators.map((c) => c.id));
     this.catalog.set({
-      creators: [...bundled.creators, ...community.creators.filter((c) => c.id && !creatorIds.has(c.id))],
+      creators: [
+        ...bundled.creators,
+        ...community.creators.filter((c) => c.id && !creatorIds.has(c.id)),
+      ],
       builds: [...bundled.builds, ...community.builds.filter((b) => !ids.has(b.id))],
     });
     this.loaded.set(true);
@@ -152,6 +183,7 @@ export class BuildsService {
   /** Opens the form where a friend suggests a build; once approved it shows up for everyone. */
   suggest(): void {
     void bridge.files.openExternal(SUGGEST_URL);
+    this.toast.info(this.i18n.t('toast.suggest'), this.i18n.t('toast.suggest.detail'));
   }
 
   creator(id: string): BuildCreator | undefined {
@@ -163,7 +195,9 @@ export class BuildsService {
   }
 
   toggleFav(id: string): void {
-    this.favs.update((f) => (f.includes(id) ? f.filter((x) => x !== id) : [...f, id]));
+    const adding = !this.favs().includes(id);
+    this.favs.update((f) => (adding ? [...f, id] : f.filter((x) => x !== id)));
+    this.toast.ok(this.i18n.t(adding ? 'toast.fav.on' : 'toast.fav.off'));
     try {
       localStorage.setItem(KEY, JSON.stringify(this.favs()));
     } catch {

@@ -347,16 +347,16 @@
   justify-content: center;
   gap: 8px;
   padding: 7px 10px;
-  border: 1px solid rgba(201, 138, 82, 0.45);
+  border: 1px solid rgba(224, 172, 88, 0.45);
   border-radius: 8px;
-  background: linear-gradient(180deg, rgba(201, 138, 82, 0.22), rgba(201, 138, 82, 0.08));
+  background: linear-gradient(180deg, rgba(224, 172, 88, 0.22), rgba(224, 172, 88, 0.08));
   color: #f5dcc0;
   font-size: var(--fs-sm);
   font-weight: 600;
   cursor: pointer;
   &:hover {
     border-color: var(--ember);
-    background: linear-gradient(180deg, rgba(255, 155, 74, 0.3), rgba(201, 138, 82, 0.12));
+    background: linear-gradient(180deg, rgba(255, 155, 74, 0.3), rgba(224, 172, 88, 0.12));
     color: #fff;
   }
 }

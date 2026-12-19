@@ -1,20 +1,23 @@
 @use 'ui-kit';
 
 :root {
-  --bg: #181613;
-  --bg-2: #1c1916;
-  --panel: #24201c;
-  --panel-2: #2b2621;
-  --line: #36302a;
-  --line-2: #40372d;
-  --copper: #c98a52;
-  --copper-2: #d0a36c;
-  --copper-dim: #86603a;
-  --ember: #ff9b4a;
-  --text: #e4ded3;
-  --text-2: #cdc4b5;
-  --muted: #a89f90;
-  --title: #f1ebe0;
+  // Layout 10 · Âmbar e Obsidiana: obsidian base, amber light, translucent glass panels.
+  --bg: #07060a;
+  --bg-2: #0d0b10;
+  --panel: rgba(26, 21, 17, 0.82);
+  --panel-2: rgba(36, 29, 22, 0.86);
+  --line: rgba(241, 201, 122, 0.14);
+  --line-2: rgba(241, 201, 122, 0.24);
+  --copper: #e0ac58;
+  --copper-2: #f1c97a;
+  --copper-dim: #9a7638;
+  --ember: #ffcf8a;
+  --text: #eee4d2;
+  --text-2: #d6cab4;
+  --muted: #a99d88;
+  --title: #fff3dc;
+  --glass-edge: inset 0 1px 0 rgba(255, 236, 200, 0.22);
+  --glass-blur: blur(22px) saturate(160%);
   --blue: #9cc0f0;
   --blue-2: #6f9ad6;
   --ok: #7fd18b;
@@ -111,12 +114,12 @@ textarea {
   transition: border-color 0.15s, box-shadow 0.15s;
   &:focus {
     border-color: var(--copper);
-    box-shadow: 0 0 0 3px rgba(194, 122, 67, 0.18);
+    box-shadow: 0 0 0 3px rgba(224, 172, 88, 0.18);
   }
 }
 
 ::selection {
-  background: rgba(227, 154, 91, 0.35);
+  background: rgba(241, 201, 122, 0.3);
 }
 
 ::-webkit-scrollbar {
@@ -124,7 +127,7 @@ textarea {
   height: 8px;
 }
 ::-webkit-scrollbar-thumb {
-  background: #5a4330;
+  background: rgba(241, 201, 122, 0.28);
   border-radius: 99px;
   border: 2px solid var(--bg);
   &:hover {
@@ -204,7 +207,7 @@ textarea {
 .copper-rule {
   height: 2px;
   width: 110px;
-  background: linear-gradient(90deg, var(--copper), rgba(194, 122, 67, 0));
+  background: linear-gradient(90deg, var(--copper), rgba(224, 172, 88, 0));
   border-radius: 2px;
 }
 

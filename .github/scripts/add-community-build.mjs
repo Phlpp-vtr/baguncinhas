@@ -4,11 +4,38 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const FILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'community', 'builds.json');
-const CLASSES = ['Warrior', 'Ranger', 'Huntress', 'Witch', 'Sorceress', 'Mercenary', 'Monk', 'Druid', 'Duelist', 'Shadow'];
+const FILE = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+  '..',
+  'community',
+  'builds.json',
+);
+const CLASSES = [
+  'Warrior',
+  'Ranger',
+  'Huntress',
+  'Witch',
+  'Sorceress',
+  'Mercenary',
+  'Monk',
+  'Druid',
+  'Duelist',
+  'Shadow',
+];
 const LINK_TYPES = ['mobalytics', 'maxroll', 'pob', 'video'];
-const LINK_LABEL = { mobalytics: 'Mobalytics', maxroll: 'Maxroll', pob: 'Path of Building', video: 'Vídeo' };
-const LINK_LABEL_EN = { mobalytics: 'Mobalytics', maxroll: 'Maxroll', pob: 'Path of Building', video: 'Video' };
+const LINK_LABEL = {
+  mobalytics: 'Mobalytics',
+  maxroll: 'Maxroll',
+  pob: 'Path of Building',
+  video: 'Vídeo',
+};
+const LINK_LABEL_EN = {
+  mobalytics: 'Mobalytics',
+  maxroll: 'Maxroll',
+  pob: 'Path of Building',
+  video: 'Video',
+};
 
 const clean = (s, max) =>
   String(s ?? '')
@@ -28,7 +55,9 @@ export const slug = (s) =>
 /** Splits an issue-form body ("### Label\n\nvalue") into label -> value; "_No response_" becomes ''. */
 export function sections(body) {
   const out = {};
-  for (const part of String(body ?? '').split(/^###\s+/m).slice(1)) {
+  for (const part of String(body ?? '')
+    .split(/^###\s+/m)
+    .slice(1)) {
     const nl = part.indexOf('\n');
     const label = (nl < 0 ? part : part.slice(0, nl)).trim();
     const value = nl < 0 ? '' : part.slice(nl + 1).trim();

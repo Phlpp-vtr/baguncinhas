@@ -80,9 +80,9 @@ html.motion-off *::after {
       border-color var(--dur),
       color var(--dur);
     &:hover:not(:disabled) {
-      border-color: rgba(201, 138, 82, 0.55);
+      border-color: rgba(224, 172, 88, 0.55);
       color: #fff3e2;
-      box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.12), 0 0 0 3px rgba(201, 138, 82, 0.12), 0 6px 20px rgba(0, 0, 0, 0.4);
+      box-shadow: inset 0 1px 0 rgba(255, 240, 220, 0.12), 0 0 0 3px rgba(224, 172, 88, 0.12), 0 6px 20px rgba(0, 0, 0, 0.4);
     }
     &:active:not(:disabled) {
       transform: translateY(1px) scale(0.98);
@@ -93,14 +93,14 @@ html.motion-off *::after {
     }
     // Dark copper, like the rest of the app: light text, copper rim and a warm glow.
     &.primary {
-      color: #fbe6cc;
-      border-color: rgba(201, 138, 82, 0.75);
-      background-image: linear-gradient(180deg, #4a2f1c, #2a1a10);
-      box-shadow: inset 0 1px 0 rgba(255, 190, 130, 0.22), 0 0 18px rgba(227, 120, 50, 0.18), 0 6px 18px rgba(0, 0, 0, 0.4);
+      color: #1a1206;
+      border-color: rgba(255, 224, 160, 0.9);
+      background-image: linear-gradient(180deg, #ffe0a0, #d9a548);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 0 18px rgba(230, 160, 50, 0.28), 0 6px 18px rgba(0, 0, 0, 0.45);
       &:hover:not(:disabled) {
-        color: #fff3e2;
-        border-color: var(--copper-2);
-        box-shadow: inset 0 1px 0 rgba(255, 190, 130, 0.3), 0 0 0 3px rgba(201, 138, 82, 0.14), 0 0 26px rgba(227, 120, 50, 0.32);
+        color: #120c03;
+        border-color: #fff0c8;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 0 0 3px rgba(241, 201, 122, 0.2), 0 0 28px rgba(230, 160, 50, 0.45);
       }
     }
     &.ghost {
@@ -249,10 +249,10 @@ html.motion-off *::after {
   height: var(--ind-h, 0);
   transform: translate(var(--ind-x, 0), var(--ind-y, 0));
   border-radius: 12px;
-  background: linear-gradient(90deg, rgba(201, 138, 82, 0.26), rgba(201, 138, 82, 0.06));
+  background: linear-gradient(90deg, rgba(224, 172, 88, 0.26), rgba(224, 172, 88, 0.06));
   box-shadow:
     inset 0 1px 0 rgba(255, 220, 180, 0.12),
-    0 0 0 1px rgba(201, 138, 82, 0.28),
+    0 0 0 1px rgba(224, 172, 88, 0.28),
     0 6px 20px rgba(0, 0, 0, 0.3);
   transition:
     transform var(--dur-slow) var(--ease-out),

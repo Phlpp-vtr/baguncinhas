@@ -62,7 +62,10 @@ t('empty answers become empty strings', () => {
 });
 
 t('refuses a link that is not https', () => {
-  assert.throws(() => buildFromIssue(body.replace('https://mobalytics', 'javascript://x'), 1), /https/);
+  assert.throws(
+    () => buildFromIssue(body.replace('https://mobalytics', 'javascript://x'), 1),
+    /https/,
+  );
 });
 
 t('refuses an unknown class', () => {

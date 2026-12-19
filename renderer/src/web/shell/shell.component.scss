@@ -10,8 +10,8 @@
     'status status';
   height: 100vh;
   background:
-    radial-gradient(1100px 600px at 75% 20%, rgba(120, 70, 35, 0.14), transparent 60%),
-    radial-gradient(900px 500px at 0% 100%, rgba(60, 40, 25, 0.25), transparent 60%),
+    radial-gradient(900px 520px at 55% -8%, rgba(230, 160, 50, 0.22), rgba(120, 60, 10, 0.07) 50%, transparent 72%),
+    radial-gradient(620px 520px at -4% 104%, rgba(110, 60, 170, 0.2), transparent 65%),
     var(--bg);
 }
 
@@ -25,7 +25,9 @@
   width: 236px;
   min-height: 0;
   border-right: 1px solid var(--line);
-  background: linear-gradient(180deg, #1f1b17, #1a1714 60%, #181512);
+  background: rgba(255, 240, 210, 0.035);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge);
   view-transition-name: sidemenu;
   transition: width var(--dur) var(--ease-out);
   // Copper light along the edge, strongest in the middle.
@@ -36,7 +38,7 @@
     bottom: 0;
     right: -1px;
     width: 1px;
-    background: linear-gradient(180deg, transparent, rgba(201, 138, 82, 0.45) 45%, transparent);
+    background: linear-gradient(180deg, transparent, rgba(224, 172, 88, 0.45) 45%, transparent);
     pointer-events: none;
   }
 }
@@ -333,7 +335,9 @@
   /* The window buttons' width at the current interface scale (shell.component.ts captionWidth). */
   padding: 0 var(--caption-w, 138px) 0 0;
   border-bottom: 1px solid var(--line);
-  background: linear-gradient(180deg, #211c18, rgba(24, 22, 19, 0.75));
+  background: rgba(255, 240, 210, 0.04);
+  backdrop-filter: var(--glass-blur);
+  box-shadow: var(--glass-edge);
   view-transition-name: topbar;
   -webkit-app-region: drag;
   &::after {
@@ -343,7 +347,7 @@
     right: 0;
     bottom: 0;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(201, 138, 82, 0.55) 50%, transparent);
+    background: linear-gradient(90deg, transparent, rgba(224, 172, 88, 0.55) 50%, transparent);
     pointer-events: none;
   }
 }
@@ -428,7 +432,7 @@
     background: rgba(255, 255, 255, 0.08);
   }
   &.active {
-    background: rgba(201, 138, 82, 0.18);
+    background: rgba(224, 172, 88, 0.18);
     color: #f1d2ad;
   }
   &:focus-visible {
@@ -468,7 +472,7 @@
   }
   &.active {
     border-color: var(--copper-dim);
-    background: rgba(194, 122, 67, 0.22);
+    background: rgba(224, 172, 88, 0.22);
     color: #f4ebde;
   }
 }
@@ -499,7 +503,8 @@
   border-top: 1px solid var(--line);
   font-size: var(--fs-sm);
   color: var(--text-2);
-  background: rgba(10, 9, 8, 0.6);
+  background: rgba(255, 240, 210, 0.03);
+  backdrop-filter: var(--glass-blur);
 }
 
 // The partner card takes the free space; the channel links sit right after it.

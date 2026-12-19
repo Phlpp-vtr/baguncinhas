@@ -113,7 +113,7 @@ p {
   }
   &.primary {
     border-color: var(--copper);
-    background: rgba(194, 122, 67, 0.28);
+    background: rgba(224, 172, 88, 0.28);
   }
   &.danger {
     border-color: #a34a3a;
@@ -139,7 +139,7 @@ p {
   cursor: pointer;
   &.on {
     border-color: var(--copper);
-    background: rgba(194, 122, 67, 0.24);
+    background: rgba(224, 172, 88, 0.24);
     color: var(--text);
   }
 }

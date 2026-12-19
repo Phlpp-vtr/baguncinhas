@@ -49,7 +49,7 @@
 .qbadge {
   padding: 1px 6px;
   border-radius: 5px;
-  background: rgba(201, 138, 82, 0.18);
+  background: rgba(224, 172, 88, 0.18);
   color: var(--copper-2);
   font-size: var(--fs-xs);
   font-variant-numeric: tabular-nums;
@@ -169,7 +169,7 @@
   }
   &.best {
     border-left-color: var(--copper);
-    background: linear-gradient(90deg, rgba(201, 138, 82, 0.2), rgba(201, 138, 82, 0.04));
+    background: linear-gradient(90deg, rgba(224, 172, 88, 0.2), rgba(224, 172, 88, 0.04));
     .nm,
     .val {
       color: var(--ember);
@@ -242,8 +242,8 @@
     background: rgba(255, 255, 255, 0.04);
   }
   &.top {
-    border-color: rgba(201, 138, 82, 0.45);
-    background: rgba(201, 138, 82, 0.1);
+    border-color: rgba(224, 172, 88, 0.45);
+    background: rgba(224, 172, 88, 0.1);
     .val {
       color: var(--ember);
     }

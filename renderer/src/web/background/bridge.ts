@@ -68,7 +68,12 @@ function browserFallback(): ExiladoBridge {
     helicopter: {
       get: async () => ({ state: 'missing', installed: null, running: false }),
       check: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
-      install: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
+      install: async () => ({
+        state: 'missing',
+        installed: null,
+        running: false,
+        error: appOnly(),
+      }),
       launch: async () => ({ state: 'missing', installed: null, running: false, error: appOnly() }),
       info: async () => ({ gameFiles: [], patchedPoe2: false, patchedPoe1: false }),
       openFolder: async () => false,
@@ -108,9 +113,25 @@ function browserFallback(): ExiladoBridge {
       openInSimulator: () => {},
       onOpenInSimulator: noop,
     },
-    compare: { onState: noop, size: () => {}, close: () => {}, pin: () => {}, dragStart: () => {}, dragEnd: () => {}, openFromItem: () => {}, translated: () => {} },
+    compare: {
+      onState: noop,
+      size: () => {},
+      close: () => {},
+      pin: () => {},
+      dragStart: () => {},
+      dragEnd: () => {},
+      openFromItem: () => {},
+      translated: () => {},
+    },
     pob: {
-      status: async () => ({ state: 'idle', running: false, pid: null, pobPath: '', buildPath: '', lastError: '' }),
+      status: async () => ({
+        state: 'idle',
+        running: false,
+        pid: null,
+        pobPath: '',
+        buildPath: '',
+        lastError: '',
+      }),
       onStatus: noop,
       discover: async () => ({ ok: false, error: appOnly() }),
       validate: async () => ({ ok: false, error: appOnly() }),
@@ -141,11 +162,21 @@ function browserFallback(): ExiladoBridge {
       onShow: (cb) => {
         const q = new URLSearchParams(location.hash.split('?')[1] || '');
         if (q.get('demo') !== '1') return () => {};
-        const type = (['skill', 'support', 'spirit'] as const).find((t) => t === q.get('type')) ?? 'skill';
+        const type =
+          (['skill', 'support', 'spirit'] as const).find((t) => t === q.get('type')) ?? 'skill';
         const payload =
           q.get('mode') === 'uncut'
             ? { mode: 'uncut' as const, uncut: { type, level: 18, lang: 'en' as const }, token: 1 }
-            : { mode: 'gem' as const, gem: { name: q.get('gem') || 'Rapid Attacks II', support: true, level: 5, lang: 'en' as const }, token: 1 };
+            : {
+                mode: 'gem' as const,
+                gem: {
+                  name: q.get('gem') || 'Rapid Attacks II',
+                  support: true,
+                  level: 5,
+                  lang: 'en' as const,
+                },
+                token: 1,
+              };
         setTimeout(() => cb(payload), 0);
         return () => {};
       },
@@ -169,10 +200,25 @@ function browserFallback(): ExiladoBridge {
         return () => (clearTimeout(t), window.removeEventListener('resize', fire));
       },
       onKey: (cb) => {
-        const keys: Record<string, import('../../../../ipc/types').TreeKey> = { q: 'prev', e: 'next', '=': 'zoomIn', '+': 'zoomIn', '-': 'zoomOut', ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right' };
+        const keys: Record<string, import('../../../../ipc/types').TreeKey> = {
+          q: 'prev',
+          e: 'next',
+          '=': 'zoomIn',
+          '+': 'zoomIn',
+          '-': 'zoomOut',
+          ArrowUp: 'up',
+          ArrowDown: 'down',
+          ArrowLeft: 'left',
+          ArrowRight: 'right',
+        };
         const fn = (ev: KeyboardEvent) => {
           const k = keys[ev.key.length === 1 ? ev.key.toLowerCase() : ev.key];
-          if (k) cb(ev.shiftKey && /^(up|down|left|right)$/.test(k) ? (`${k}Fast` as import('../../../../ipc/types').TreeKey) : k);
+          if (k)
+            cb(
+              ev.shiftKey && /^(up|down|left|right)$/.test(k)
+                ? (`${k}Fast` as import('../../../../ipc/types').TreeKey)
+                : k,
+            );
         };
         window.addEventListener('keydown', fn);
         return () => window.removeEventListener('keydown', fn);
@@ -188,7 +234,8 @@ function browserFallback(): ExiladoBridge {
     // Browser test: #/stash-prices?demo=1 draws sample prices over a 1920x1080 frame.
     stash: {
       onShow: (cb) => {
-        if (/[?&]demo=1/.test(location.hash)) setTimeout(() => cb({ clientW: 1920, clientH: 1080, game: false }), 0);
+        if (/[?&]demo=1/.test(location.hash))
+          setTimeout(() => cb({ clientW: 1920, clientH: 1080, game: false }), 0);
         return () => {};
       },
       rects: () => {},
@@ -214,7 +261,8 @@ function browserFallback(): ExiladoBridge {
 
     // --- slot: character ---
     character: {
-      import: async (input) => (input.trim() ? { ok: false, code: 'fetch' } : { ok: false, code: 'empty' }),
+      import: async (input) =>
+        input.trim() ? { ok: false, code: 'fetch' } : { ok: false, code: 'empty' },
     },
 
     // --- slot: follow ---
@@ -222,7 +270,8 @@ function browserFallback(): ExiladoBridge {
     // Minha build follows the sample build until "Stop following"; any import brings it back, one starting with "error" fails.
     follow: ((): ExiladoBridge['follow'] => {
       const OFF = 'gde-follow-demo-off';
-      const en = () => (read<AppConfig>('gde-config')?.ui?.lang ?? navigator.language).startsWith('en');
+      const en = () =>
+        (read<AppConfig>('gde-config')?.ui?.lang ?? navigator.language).startsWith('en');
       // A real imported build saved in 'gde-follow-demo-build' replaces the sample (checking site imports in the browser).
       const sample = () => read<FollowBuild>('gde-follow-demo-build') ?? demoFollowBuild(en());
       let build: FollowBuild | null = read<boolean>(OFF) ? null : sample();
@@ -230,7 +279,8 @@ function browserFallback(): ExiladoBridge {
       return {
         import: async (input) => {
           await new Promise((r) => setTimeout(r, IMPORT_DELAY_MS));
-          if (/^erro/i.test(input.trim())) return { ok: false as const, code: 'not-found' as const, error: 'browser' };
+          if (/^erro/i.test(input.trim()))
+            return { ok: false as const, code: 'not-found' as const, error: 'browser' };
           localStorage.removeItem(OFF);
           build = sample();
           return { ok: true as const, data: build };
@@ -243,15 +293,27 @@ function browserFallback(): ExiladoBridge {
         },
         setStageLevel: async (stageId, level) => {
           if (!build) return { ok: false as const, code: 'unsupported' as const, error: 'browser' };
-          build = { ...build, stages: build.stages.map((st) => (st.id === stageId ? { ...st, userLevel: level } : st)) };
+          build = {
+            ...build,
+            stages: build.stages.map((st) =>
+              st.id === stageId ? { ...st, userLevel: level } : st,
+            ),
+          };
           return { ok: true as const, data: build };
         },
         setStageSkip: async (stageId, skipped) => {
           if (!build) return { ok: false as const, code: 'unsupported' as const, error: 'browser' };
-          build = { ...build, stages: build.stages.map((st) => (st.id === stageId ? { ...st, skipped } : st)) };
+          build = {
+            ...build,
+            stages: build.stages.map((st) => (st.id === stageId ? { ...st, skipped } : st)),
+          };
           return { ok: true as const, data: build };
         },
-        fromProfile: async () => ({ ok: false as const, code: 'unsupported' as const, error: 'browser' }),
+        fromProfile: async () => ({
+          ok: false as const,
+          code: 'unsupported' as const,
+          error: 'browser',
+        }),
         stop: async () => {
           build = null;
           write(OFF, true);
@@ -276,7 +338,13 @@ function browserFallback(): ExiladoBridge {
     // Browser test: #/ferramentas?tab=live&demo=1 and #/live-card?demo=1 (add &panel=1 for the list) use sample data (live-demo.ts).
     live: ((): ExiladoBridge['live'] => {
       const demo = () => /[?&]demo=1/.test(location.hash);
-      const empty = { searches: [], found: [], max: 10, runMs: 60 * 60 * 1000, warnMs: 2 * 60 * 1000 };
+      const empty = {
+        searches: [],
+        found: [],
+        max: 10,
+        runMs: 60 * 60 * 1000,
+        warnMs: 2 * 60 * 1000,
+      };
       const state = async () => ({ ok: true as const, data: demo() ? demoLiveState() : empty });
       const fail = async () => ({ ok: false as const, error: appOnly() });
       return {
@@ -308,7 +376,18 @@ function browserFallback(): ExiladoBridge {
     // Browser test: #/castelos?demo=1 and #/castles-card?demo=1 use sample data (castles-demo.ts).
     castles: ((): ExiladoBridge['castles'] => {
       const demo = () => /[?&]demo=1/.test(location.hash);
-      const none = { status: 'no-war' as const, league: '', leagues: [], updatedAt: '', fetchedAt: 0, nextAt: 0, castles: [], events: [], dayStart: null, account: '' };
+      const none = {
+        status: 'no-war' as const,
+        league: '',
+        leagues: [],
+        updatedAt: '',
+        fetchedAt: 0,
+        nextAt: 0,
+        castles: [],
+        events: [],
+        dayStart: null,
+        account: '',
+      };
       const state = async () => (demo() ? demoCastlesState() : none);
       return {
         state,
@@ -339,11 +418,19 @@ function browserFallback(): ExiladoBridge {
       };
       const ok = <T>(data: T) => ({ ok: true as const, data });
       const fail = async () => ({ ok: false as const, code: 'offline' as const, error: appOnly() });
-      const out = { loggedIn: false, user: null, links: [], services: [], rep: null, verifyUrl: null };
+      const out = {
+        loggedIn: false,
+        user: null,
+        links: [],
+        services: [],
+        rep: null,
+        verifyUrl: null,
+      };
       const me = async () => ok(demo() ? demoMe() : out);
       const requests = async () => (demo() ? ok(demoRequests()) : fail());
       return {
-        list: async (_league, kind) => (demo() ? ok({ services: demoServices(kind), at: Date.now() }) : fail()),
+        list: async (_league, kind) =>
+          demo() ? ok({ services: demoServices(kind), at: Date.now() }) : fail(),
         me,
         login: fail,
         logout: async () => ok(out),

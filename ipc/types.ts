@@ -69,7 +69,9 @@ export interface HudCommand {
 // The main process never throws: it returns ok/error.
 // `status` = HTTP status when the site answered (0 = nothing reached it: login, wait, network).
 // code 'league' = the player is not in the seller's league; 'login' = not signed in to the trade site.
-export type PriceReply<T> = { ok: true; data: T } | { ok: false; error: string; retry?: number; status?: number; code?: string };
+export type PriceReply<T> =
+  | { ok: true; data: T }
+  | { ok: false; error: string; retry?: number; status?: number; code?: string };
 
 export interface TradeAuthState {
   loggedIn: boolean;
@@ -238,10 +240,31 @@ export interface ExiladoPobApi {
   pickFolder(): Promise<string | null>;
   pickXml(): Promise<string | null>;
   importCode(input: string, profileId: string): Promise<PobReply<PobImportData>>;
-  loadBuild(opts: { pobPath?: string; buildPath: string; context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string }): Promise<PobReply<PobLoadBuildData>>;
+  loadBuild(opts: {
+    pobPath?: string;
+    buildPath: string;
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+  }): Promise<PobReply<PobLoadBuildData>>;
   listPresets(): Promise<PobReply<PobPresetsData>>;
-  setPreset(opts: { context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string }): Promise<PobReply<PobLoadBuildData>>;
-  evaluate(opts: { itemRaw: string; buildPath?: string; pobPath?: string; context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string; valueProfile?: string }): Promise<PobReply<PobEvaluateData>>;
+  setPreset(opts: {
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+  }): Promise<PobReply<PobLoadBuildData>>;
+  evaluate(opts: {
+    itemRaw: string;
+    buildPath?: string;
+    pobPath?: string;
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+    valueProfile?: string;
+  }): Promise<PobReply<PobEvaluateData>>;
   deleteXml(filePath: string): Promise<boolean>;
   // Missing id = active build. Codes: NO_BUILD, INVALID_XML, READ_FAILED.
   buildData(profileId?: string): Promise<PobReply<PobBuildData>>;
@@ -323,7 +346,12 @@ export interface Pob2Tree {
   versions: string[];
   bounds: { minX: number; minY: number; maxX: number; maxY: number };
   constants: { orbitRadii: number[]; skillsPerOrbit: number[] };
-  classes: { id: number; name: string; startNode: number | null; ascendancies: { id: string; name: string }[] }[];
+  classes: {
+    id: number;
+    name: string;
+    startNode: number | null;
+    ascendancies: { id: string; name: string }[];
+  }[];
   groups: Record<string, { x: number; y: number }>;
   nodes: Record<string, Pob2TreeNode>;
 }
@@ -590,12 +618,20 @@ export type LootfilterIntent =
   | { type: 'set-enabled'; target: LootfilterTarget; enabled: boolean }
   | { type: 'add-base' | 'remove-base'; target: LootfilterTarget; base: string }
   | { type: 'move-base'; target: LootfilterTarget; from: string; base: string }
-  | { type: 'set-threshold'; target: LootfilterTarget; condition: string; operator: string; value: number }
+  | {
+      type: 'set-threshold';
+      target: LootfilterTarget;
+      condition: string;
+      operator: string;
+      value: number;
+    }
   | { type: 'set-action'; target: LootfilterTarget; action: string; values: string[] }
   | { type: 'set-sound'; target: LootfilterTarget; sound: LootfilterSound | null };
 
 /** `game`: the game's own alert sounds (1 to 16); `custom`: a sound file next to the filter. Volume 0 to 300. */
-export type LootfilterSound = { kind: 'game'; id: number; volume: number } | { kind: 'custom'; file: string; volume: number; optional?: boolean };
+export type LootfilterSound =
+  | { kind: 'game'; id: number; volume: number }
+  | { kind: 'custom'; file: string; volume: number; optional?: boolean };
 
 export type LootfilterSoundPick = { kind: 'game'; id: number } | { kind: 'custom'; file: string };
 
@@ -694,7 +730,9 @@ export interface ExiladoLootfilterApi {
   resetLook(target: LootfilterTarget): Promise<LootfilterReply<LootfilterView>>;
   undo(index: number): Promise<LootfilterReply<LootfilterView>>;
   reset(types?: string[]): Promise<LootfilterReply<LootfilterView>>;
-  apply(): Promise<LootfilterReply<{ written: boolean; sent: boolean; unresolved: number; command: string }>>;
+  apply(): Promise<
+    LootfilterReply<{ written: boolean; sent: boolean; unresolved: number; command: string }>
+  >;
   fetchUpdate(): Promise<LootfilterReply<{ sent: boolean; command: string }>>;
   sounds(): Promise<LootfilterReply<{ game: boolean; custom: string[] }>>;
   sound(pick: LootfilterSoundPick): Promise<LootfilterReply<{ mime: string; data: Uint8Array }>>;
@@ -708,11 +746,51 @@ export interface ExiladoLootfilterApi {
 }
 
 export interface ExiladoPobTraderApi {
-  getMeta(opts?: { buildPath?: string; pobPath?: string; context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string }): Promise<PobReply<PobTraderMetaData>>;
-  detectSlot(opts: { buildPath?: string; pobPath?: string; context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string; itemRaw: string }): Promise<PobReply<PobTraderDetectSlotData>>;
-  listSlotMods(opts: { buildPath?: string; pobPath?: string; slotName: string; nodeId?: number | null; jewelType?: 'Base' | 'Radius'; baselineItemRaw?: string }): Promise<PobReply<{ mods: PobTraderSlotMod[]; item_category?: string }>>;
-  searchUpgrades(opts: PobTraderSearchOpts): Promise<PobReply<PobTraderSearchResult> & { retry?: number }>;
-  evaluateUrl(opts: { url: string; league?: string; fetchPages?: number; buildPath?: string; pobPath?: string; context?: PobContext; itemSet?: string; treeSet?: string; loadout?: string; slotName: string; nodeId?: number | null; statWeights?: PobTraderStatWeight[]; augmentBehaviour?: 'Copy Current' | 'Keep' | 'Remove'; anointBehaviour?: 'Copy Current' | 'Keep' | 'Remove'; baselineItemRaw?: string }): Promise<PobReply<PobTraderSearchResult> & { retry?: number }>;
+  getMeta(opts?: {
+    buildPath?: string;
+    pobPath?: string;
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+  }): Promise<PobReply<PobTraderMetaData>>;
+  detectSlot(opts: {
+    buildPath?: string;
+    pobPath?: string;
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+    itemRaw: string;
+  }): Promise<PobReply<PobTraderDetectSlotData>>;
+  listSlotMods(opts: {
+    buildPath?: string;
+    pobPath?: string;
+    slotName: string;
+    nodeId?: number | null;
+    jewelType?: 'Base' | 'Radius';
+    baselineItemRaw?: string;
+  }): Promise<PobReply<{ mods: PobTraderSlotMod[]; item_category?: string }>>;
+  searchUpgrades(
+    opts: PobTraderSearchOpts,
+  ): Promise<PobReply<PobTraderSearchResult> & { retry?: number }>;
+  evaluateUrl(opts: {
+    url: string;
+    league?: string;
+    fetchPages?: number;
+    buildPath?: string;
+    pobPath?: string;
+    context?: PobContext;
+    itemSet?: string;
+    treeSet?: string;
+    loadout?: string;
+    slotName: string;
+    nodeId?: number | null;
+    statWeights?: PobTraderStatWeight[];
+    augmentBehaviour?: 'Copy Current' | 'Keep' | 'Remove';
+    anointBehaviour?: 'Copy Current' | 'Keep' | 'Remove';
+    baselineItemRaw?: string;
+  }): Promise<PobReply<PobTraderSearchResult> & { retry?: number }>;
   onProgress(cb: (p: PobTraderProgress) => void): Unsub;
   openFromItem(text: string): void;
   onOpenFromItem(cb: (payload: { raw: string; at: number }) => void): Unsub;
@@ -731,7 +809,9 @@ export interface ExiladoCompareApi {
 
 export interface ExiladoPriceApi {
   // `token` comes back in ready() once the first search ended, so the window shows complete.
-  onShow(cb: (p: { text: string; locked: boolean; token: number; maxHeight?: number }) => void): Unsub;
+  onShow(
+    cb: (p: { text: string; locked: boolean; token: number; maxHeight?: number }) => void,
+  ): Unsub;
   size(height: number): void;
   ready(token: number): void;
   close(): void;
@@ -995,7 +1075,19 @@ export interface TreeShow {
   gameHeight: number;
 }
 
-export type TreeKey = 'prev' | 'next' | 'zoomIn' | 'zoomOut' | 'up' | 'down' | 'left' | 'right' | 'upFast' | 'downFast' | 'leftFast' | 'rightFast';
+export type TreeKey =
+  | 'prev'
+  | 'next'
+  | 'zoomIn'
+  | 'zoomOut'
+  | 'up'
+  | 'down'
+  | 'left'
+  | 'right'
+  | 'upFast'
+  | 'downFast'
+  | 'leftFast'
+  | 'rightFast';
 
 // Class start offset from the game centre in DIP.
 export interface TreeViewPatch {
@@ -1047,8 +1139,18 @@ export interface ExiladoStashApi {
 }
 
 // --- slot: follow --- (followed build: the Minha build tab, the Alt+B card #/follow and the stage notice #/notice)
-export type FollowErrorCode = 'empty' | 'unsupported' | 'network' | 'blocked' | 'not-found' | 'invalid' | 'cancelled' | 'wait' | 'no-pob';
-export type FollowReply<T> = { ok: true; data: T } | { ok: false; code: FollowErrorCode; error: string };
+export type FollowErrorCode =
+  | 'empty'
+  | 'unsupported'
+  | 'network'
+  | 'blocked'
+  | 'not-found'
+  | 'invalid'
+  | 'cancelled'
+  | 'wait'
+  | 'no-pob';
+export type FollowReply<T> =
+  { ok: true; data: T } | { ok: false; code: FollowErrorCode; error: string };
 
 // What the main window sends to the Alt+B card: the whole build so Q/E can browse, plus the stage for the current level.
 export interface FollowCardState {
@@ -1085,7 +1187,11 @@ export interface FollowNoticeGroup {
 }
 
 export type CharacterImportResult =
-  | { ok: true; xmlPath: string; meta: { level: number | null; className: string; ascendancy: string } }
+  | {
+      ok: true;
+      xmlPath: string;
+      meta: { level: number | null; className: string; ascendancy: string };
+    }
   | { ok: false; code: 'not-pob' | 'empty' | 'fetch' | 'invalid' };
 
 export interface ExiladoCharacterApi {
@@ -1212,7 +1318,12 @@ export interface ExiladoLiveApi {
   state(): Promise<PriceReply<LiveState>>;
   addLink(url: string, name: string): Promise<PriceReply<LiveState>>;
   // query = the price check search with the maximum price already in it.
-  addQuery(league: string, query: unknown, name: string, maxPrice: { amount: number; currency: LiveCurrency }): Promise<PriceReply<LiveState>>;
+  addQuery(
+    league: string,
+    query: unknown,
+    name: string,
+    maxPrice: { amount: number; currency: LiveCurrency },
+  ): Promise<PriceReply<LiveState>>;
   renew(id: string): Promise<PriceReply<LiveState>>;
   remove(id: string): Promise<PriceReply<LiveState>>;
   clearFound(): Promise<PriceReply<LiveState>>;
@@ -1321,8 +1432,20 @@ export interface ExiladoCastlesApi {
 // --- slot: services --- (tab /servicos: community services and bulk market; data from the Services Worker, sign-in with Discord)
 // service = a carry/help offer; sell = items in bulk, priced per unit.
 export type ServiceKind = 'service' | 'sell';
-export type ServiceCategory = 'ascendancy' | 'boss' | 'atlas' | 'maps' | 'campaign' | 'craft' | 'other';
-export type BulkCategory = 'abyss' | 'gold' | 'bases' | 'expedition' | 'relic' | 'fragment' | 'gem' | 'tablet' | 'trial' | 'waystone' | 'other';
+export type ServiceCategory =
+  'ascendancy' | 'boss' | 'atlas' | 'maps' | 'campaign' | 'craft' | 'other';
+export type BulkCategory =
+  | 'abyss'
+  | 'gold'
+  | 'bases'
+  | 'expedition'
+  | 'relic'
+  | 'fragment'
+  | 'gem'
+  | 'tablet'
+  | 'trial'
+  | 'waystone'
+  | 'other';
 export type ServiceType = ServiceCategory | BulkCategory;
 export type ServiceCurrency = 'exalted' | 'chaos' | 'divine' | 'mirror';
 export type ServiceEta = '15m' | '30m' | '1h' | 'deal';
@@ -1347,7 +1470,8 @@ export type ServicesErrorCode =
   | 'failed'
   | 'cancelled';
 // error: friendly text, already in the interface language.
-export type ServicesReply<T> = { ok: true; data: T } | { ok: false; code: ServicesErrorCode; error: string };
+export type ServicesReply<T> =
+  { ok: true; data: T } | { ok: false; code: ServicesErrorCode; error: string };
 
 export interface ServiceRep {
   // Vouches with 4 or 5 stars.
@@ -1471,7 +1595,11 @@ export interface ExiladoServicesApi {
   // Seven more days from now.
   renew(id: number): Promise<ServicesReply<ServicesMe>>;
   // whisper: typed in the game chat (PoE2 must be in front); copy: whisper text to the clipboard. qty: bulk only.
-  request(serviceId: number, mode: 'whisper' | 'copy', qty?: number): Promise<ServicesReply<ServiceRequestResult>>;
+  request(
+    serviceId: number,
+    mode: 'whisper' | 'copy',
+    qty?: number,
+  ): Promise<ServicesReply<ServiceRequestResult>>;
   requests(): Promise<ServicesReply<ServiceRequest[]>>;
   vouch(requestId: number, stars: number, text: string): Promise<ServicesReply<ServiceRequest[]>>;
 }
