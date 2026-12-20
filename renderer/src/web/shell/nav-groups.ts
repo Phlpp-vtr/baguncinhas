@@ -59,6 +59,7 @@ export const NAV_GROUPS: readonly NavGroup[] = [
       { path: '/upgrader', icon: 'gem', label: 'nav.upgrader' },
       { path: TOOLS, tab: 'craft', icon: 'hammer', label: 'nav.craft' },
       { path: TOOLS, tab: 'anoints', icon: 'drop', label: 'anoints.title' },
+      { path: TOOLS, tab: 'runes', icon: 'diamond', label: 'nav.runes' },
     ],
   },
   {

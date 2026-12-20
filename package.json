@@ -1,6 +1,6 @@
 {
   "name": "baguncinhas",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "scripts": {
     "ng": "ng",
     "test": "node scripts/run-tests.mjs",
@@ -56,6 +56,7 @@
     "test:worker": "node --no-warnings scripts/test-pob-worker.mjs",
     "test:obs": "node --no-warnings scripts/test-obs-server.mjs",
     "test:runes": "node --no-warnings scripts/test-runes.mjs",
+    "test:rune-planner": "node --no-warnings scripts/test-rune-planner.mjs",
     "test:help": "node --no-warnings scripts/test-help.mjs",
     "test:log-paths": "node --no-warnings scripts/test-log-paths.mjs",
     "test:hotkeys": "node --no-warnings scripts/test-hotkey-swap.mjs",

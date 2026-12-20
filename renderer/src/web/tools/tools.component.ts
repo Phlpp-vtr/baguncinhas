@@ -11,16 +11,17 @@ import { NotesComponent } from '../notes/notes.component';
 import { AnointsComponent } from '../anoints/anoints.component';
 // --- slot: live ---
 import { LiveSearchComponent } from '../live-search/live-search.component';
+import { RunePlannerComponent } from '../runes/rune-planner.component';
 import { PageHeadComponent, PageHeadTab } from '../ui/page-head.component';
 import { TOOLS_PAGE_TABS } from '../shell/nav-groups';
 
 // --- slot: anoints --- (add 'anoints' to Tab and TAB_IDS)
-type Tab = 'alarm' | 'notes' | 'macros' | 'craft' | 'anoints' | 'live';
-const TAB_IDS: Tab[] = ['macros', 'craft', 'anoints', 'live', 'alarm', 'notes'];
+type Tab = 'alarm' | 'notes' | 'macros' | 'craft' | 'anoints' | 'live' | 'runes';
+const TAB_IDS: Tab[] = ['macros', 'craft', 'anoints', 'runes', 'live', 'alarm', 'notes'];
 
 @Component({
   selector: 'app-tools',
-  imports: [AlarmsComponent, CraftComponent, NotesComponent, MacrosComponent, AnointsComponent, LiveSearchComponent, PageHeadComponent],
+  imports: [AlarmsComponent, CraftComponent, NotesComponent, MacrosComponent, AnointsComponent, LiveSearchComponent, RunePlannerComponent, PageHeadComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tools.component.html',
   styleUrl: './tools.component.scss',
