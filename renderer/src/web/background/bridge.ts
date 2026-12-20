@@ -5,7 +5,6 @@ import type { FollowBuild } from '../../../../ipc/models';
 import { demoFollowBuild } from '../builds/follow/follow-demo';
 import { demoLiveCard, demoLiveState } from '../live-search/live-demo';
 import { demoCastlesCard, demoCastlesState } from '../castles/castles-demo';
-import { demoAuthorFilters } from '../lootfilter/lootfilter-author-demo';
 import { demoMe, demoRequests, demoServices } from '../services/services-demo';
 
 export type * from '../../../../ipc/types';
@@ -463,9 +462,6 @@ function browserFallback(): ExiladoBridge {
       valuePreview: async () => ({ error: 'prices' as const }),
       sounds: async () => ({ game: false, custom: [] }),
       sound: async () => ({ error: 'no-game-sounds' as const }),
-      authorList: async () => demoAuthorFilters(/[?&]demo=1/.test(location.hash)),
-      authorCheck: async () => demoAuthorFilters(/[?&]demo=1/.test(location.hash)),
-      authorOpen: async () => demoAuthorFilters(/[?&]demo=1/.test(location.hash)),
       onUpdate: noop,
     },
     pobTrader: {

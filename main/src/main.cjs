@@ -27,7 +27,6 @@ const gameFocus = require('./shortcuts/game-focus.cjs');
 const hotkeys = require('./shortcuts/hotkeys.cjs');
 const pobIpc = require('./pob/pob-ipc.cjs');
 const lootfilterIpc = require('./lootfilter/lootfilter-ipc.cjs');
-const authorWindow = require('./lootfilter/author-window.cjs');
 const tradeIpc = require('./trade/trade-ipc.cjs');
 const tradeAuth = require('./trade/trade-auth.cjs');
 const compareWindow = require('./windowing/compare-window.cjs');
@@ -162,7 +161,7 @@ const navRules = { packaged: app.isPackaged, rendererDir: RENDERER_DIR };
 app.on('web-contents-created', (_e, wc) => {
   const guard = (ev, url) => {
     // These load outside sites, have no preload and keep their own navigation rules.
-    if (tradeAuth.isLoginContents(wc) || tradeCheck.isCheckContents(wc) || followPages.isPageContents(wc) || authorWindow.isAuthorContents(wc) || servicesIpc.isLoginContents(wc)) return;
+    if (tradeAuth.isLoginContents(wc) || tradeCheck.isCheckContents(wc) || followPages.isPageContents(wc) || servicesIpc.isLoginContents(wc)) return;
     if (security.isAllowedNavigation(url, navRules)) return;
     ev.preventDefault();
     dlog('navegação bloqueada', { url: logUrl(url) });
