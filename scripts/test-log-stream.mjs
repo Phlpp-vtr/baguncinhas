@@ -94,16 +94,16 @@ test('a chat message quoting the area text is not an area change', () => {
 
 test('level-up tails for Japanese, Korean and Traditional Chinese clients', () => {
   const cases = [
-    ['Zahduk (魔女)は現在レベル12です', 12, '魔女'],
-    ['Zahduk (마녀)의 레벨이 33이(가) 되었습니다', 33, '마녀'],
-    ['Zahduk (女巫) 現在等級 7', 7, '女巫'],
+    ['Bagunca (魔女)は現在レベル12です', 12, '魔女'],
+    ['Bagunca (마녀)의 레벨이 33이(가) 되었습니다', 33, '마녀'],
+    ['Bagunca (女巫) 現在等級 7', 7, '女巫'],
   ];
   for (const [text, level, cls] of cases) {
     const ev = parseLine(SAY(text));
     assert.equal(ev?.type, 'level', text);
     assert.equal(ev.level, level, text);
     assert.equal(ev.className, cls, text);
-    assert.equal(ev.character, 'Zahduk', text);
+    assert.equal(ev.character, 'Bagunca', text);
   }
 });
 
@@ -118,15 +118,15 @@ test('level-up edge values: level 1, level 100, class with a space, name with un
 });
 
 test('death variants: suicide, Portuguese, no final dot; names with accents', () => {
-  assert.deepEqual(parseLine(SAY('Zahduk has committed suicide.')), { type: 'death', character: 'Zahduk', time: '2026/12/10 14:00:00' });
+  assert.deepEqual(parseLine(SAY('Bagunca has committed suicide.')), { type: 'death', character: 'Bagunca', time: '2026/12/10 14:00:00' });
   assert.equal(parseLine(DEATH_PT('Joãozinho')).character, 'Joãozinho');
-  assert.equal(parseLine(SAY('Zahduk has been slain')).type, 'death');
-  assert.equal(parseLine(SAY('Zahduk morreu')).type, 'death');
+  assert.equal(parseLine(SAY('Bagunca has been slain')).type, 'death');
+  assert.equal(parseLine(SAY('Bagunca morreu')).type, 'death');
 });
 
 test('death text with something after it is not a death', () => {
-  assert.equal(parseLine(SAY('Zahduk has been slain. lol')), null);
-  assert.equal(parseLine(SAY('Zahduk morreu. de novo')), null);
+  assert.equal(parseLine(SAY('Bagunca has been slain. lol')), null);
+  assert.equal(parseLine(SAY('Bagunca morreu. de novo')), null);
 });
 
 test('login: login server line and log opening line, in any case', () => {
@@ -141,7 +141,7 @@ test('chat lines quoting the login text are not logins', () => {
 });
 
 test('junk, empty and timestamp-only lines give null', () => {
-  for (const line of ['', ' ', '\r', T, NOISE(1), 'Generating level 5 area', '] : (Monk) is now level 5', `${T} [INFO Client 2772] : Zahduk (Monk) is now level`]) {
+  for (const line of ['', ' ', '\r', T, NOISE(1), 'Generating level 5 area', '] : (Monk) is now level 5', `${T} [INFO Client 2772] : Bagunca (Monk) is now level`]) {
     assert.equal(parseLine(line), null, JSON.stringify(line));
   }
 });

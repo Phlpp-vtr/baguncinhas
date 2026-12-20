@@ -922,7 +922,7 @@ const PAGES = {
 function page(kind, status = 200) {
   const [tp, pp, te, pe] = PAGES[kind];
   const html =
-    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Guia do Exilado</title>' +
+    '<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>BAGUNCINHAS</title>' +
     '<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#16110d;color:#e8d9c4;font:16px/1.5 Georgia,serif}' +
     'main{max-width:28rem;padding:2rem;text-align:center}h1{color:#d98a4a;font-size:1.4rem;margin:.2rem 0}p{margin:.2rem 0 1.4rem}.en{opacity:.7}</style></head>' +
     `<body><main><h1>${tp}</h1><p>${pp}</p><h1 class="en" lang="en">${te}</h1><p class="en" lang="en">${pe}</p></main></body></html>`;
@@ -1267,7 +1267,7 @@ function newCode() {
 const COMMAND_HANDLERS = {
   async ligar(c, who) {
     const url = `${c.base}/oauth/start`;
-    return ephemeral(tr(who, ['Clique para ligar sua conta do Discord ao Guia do Exilado.', 'Click to link your Discord account to Guia do Exilado.']), {
+    return ephemeral(tr(who, ['Clique para ligar sua conta do Discord ao BAGUNCINHAS.', 'Click to link your Discord account to BAGUNCINHAS.']), {
       components: [{ type: 1, components: [{ type: 2, style: 5, label: tr(who, ['Ligar conta', 'Link account']), url }] }],
     });
   },
@@ -1530,8 +1530,8 @@ async function askButton(c, who, customId) {
   const price = s.amount > 0 && cur ? ` por ${fmtNum(s.amount)} ${cur}` : '';
   const whisper = (
     bulk
-      ? `@${s.character} Olá, quero comprar ${qty}x ${s.title} por ${fmtNum(s.amount * qty)} ${cur} (Guia do Exilado).`
-      : `@${s.character} Olá, quero contratar seu serviço "${s.title}"${price} (Guia do Exilado).`
+      ? `@${s.character} Olá, quero comprar ${qty}x ${s.title} por ${fmtNum(s.amount * qty)} ${cur} (BAGUNCINHAS).`
+      : `@${s.character} Olá, quero contratar seu serviço "${s.title}"${price} (BAGUNCINHAS).`
   ).replace(/`/g, "'");
   return ephemeral(
     `Pedido anotado. Copie e cole no chat do jogo:\n\`\`\`\n${whisper}\n\`\`\`\nDaqui a 15 minutos você pode avaliar com \`/vouch\` ou no app.`,
@@ -1650,7 +1650,7 @@ const charOpt = (name = 'personagem') => opt(STRING, name, 'Nome do personagem',
 const userOpt = () => opt(USER, 'usuario', 'Pessoa no Discord', 'Person on Discord');
 
 export const COMMANDS = [
-  command('ligar', 'Liga sua conta do Discord ao Guia do Exilado', 'Link your Discord account to Guia do Exilado'),
+  command('ligar', 'Liga sua conta do Discord ao BAGUNCINHAS', 'Link your Discord account to BAGUNCINHAS'),
   command('personagem', 'Seus personagens', 'Your characters', [
     sub('adicionar', 'Liga um personagem seu', 'Link one of your characters', [
       charOpt('nome'),
@@ -1689,7 +1689,7 @@ export const COMMANDS = [
     sub('usuario', 'De uma pessoa', 'Of a person', [userOpt()]),
     sub('personagem', 'De um personagem', 'Of a character', [charOpt('nome')]),
   ]),
-  command('desligar', 'Apaga seus dados do Guia do Exilado', 'Delete your Guia do Exilado data'),
+  command('desligar', 'Apaga seus dados do BAGUNCINHAS', 'Delete your BAGUNCINHAS data'),
   command('conferir', 'Equipe: confere o personagem de alguém', "Staff: verify someone's character", [
     userOpt(),
     charOpt(),

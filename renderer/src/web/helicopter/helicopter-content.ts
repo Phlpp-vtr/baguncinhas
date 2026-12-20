@@ -262,10 +262,10 @@ const PT: HelicopterText = {
   warnAccept: 'Entendo o risco e quero continuar',
   title: 'Helicóptero',
   intro:
-    'Câmera mais alta, minimapa revelado e menos poluição na tela, tudo pelo PoeRedux, que o BAGUNCINHAS baixa, atualiza e abre para você.',
+    'Câmera mais alta, minimapa revelado e menos poluição na tela, tudo pelo Helicóptero, que o BAGUNCINHAS baixa, atualiza e abre para você.',
   ruleBadge: 'Fora das regras da GGG: use por sua conta e risco',
   ruleReview: 'Ver o aviso de novo',
-  statusTitle: 'PoeRedux no BAGUNCINHAS',
+  statusTitle: 'Helicóptero no BAGUNCINHAS',
   installed: 'Versão instalada',
   notInstalled: 'Ainda não baixado',
   latest: 'Versão mais nova',
@@ -273,17 +273,17 @@ const PT: HelicopterText = {
   update: 'Atualizar',
   downloading: 'Baixando…',
   open: 'Abrir o Helicóptero',
-  running: 'O Helicóptero está aberto. Use a janela do PoeRedux.',
+  running: 'O Helicóptero está aberto. Use a janela que abriu.',
   whatsNew: 'Novidades desta versão',
   stepsTitle: 'Como usar, passo a passo',
   steps: [
     {
       title: 'Feche o jogo',
-      body: 'O PoeRedux só consegue mexer nos arquivos com o Path of Exile fechado.',
+      body: 'O Helicóptero só consegue mexer nos arquivos com o Path of Exile fechado.',
     },
     {
       title: 'Abra o Helicóptero',
-      body: 'Clique em "Abrir o Helicóptero". Na primeira vez o BAGUNCINHAS baixa o PoeRedux oficial e confere o arquivo (SHA-256) antes de abrir.',
+      body: 'Clique em "Abrir o Helicóptero". Na primeira vez o BAGUNCINHAS baixa a versão oficial e confere o arquivo (SHA-256) antes de abrir.',
     },
     {
       title: 'Escolha o jogo e o arquivo',
@@ -300,7 +300,7 @@ const PT: HelicopterText = {
   ],
   gameFileTitle: 'Arquivo do jogo encontrado',
   gameFileNone:
-    'Não achei o jogo nas pastas de costume. No PoeRedux, use Browse e procure a pasta onde o Path of Exile 2 está instalado.',
+    'Não achei o jogo nas pastas de costume. Na janela do Helicóptero, use Browse e procure a pasta onde o Path of Exile 2 está instalado.',
   showInFolder: 'Mostrar na pasta',
   patchesTitle: 'O que cada função faz',
   filterAll: 'Todas',
@@ -312,11 +312,11 @@ const PT: HelicopterText = {
   tipLabel: 'Dica',
   undoTitle: 'Como desfazer',
   undo: [
-    'No PoeRedux, clique em "Restore original": ele devolve os arquivos originais e apaga o backup.',
+    'Na janela do Helicóptero, clique em "Restore original": ele devolve os arquivos originais e apaga o backup.',
     'Não apague o backup com patches aplicados, senão o Restore não consegue desfazer.',
     'Se algo der errado: na Steam, Propriedades › Arquivos instalados › Verificar integridade. No cliente da GGG, rode o PackCheck.exe da pasta do jogo.',
   ],
-  patchedYes: 'O PoeRedux tem patches aplicados no PoE 2 (existe backup).',
+  patchedYes: 'O Helicóptero tem patches aplicados no PoE 2 (existe backup).',
   patchedNo: 'Nenhum patch aplicado no PoE 2 agora.',
   openLogs: 'Abrir os logs',
   openBackups: 'Abrir os backups',
@@ -336,10 +336,10 @@ const EN: HelicopterText = {
   warnAccept: 'I understand the risk and want to continue',
   title: 'Helicopter',
   intro:
-    'Higher camera, revealed minimap and a cleaner screen, all through PoeRedux, which BAGUNCINHAS downloads, updates and opens for you.',
+    'Higher camera, revealed minimap and a cleaner screen, all through the Helicopter, which BAGUNCINHAS downloads, updates and opens for you.',
   ruleBadge: "Outside GGG's rules: use at your own risk",
   ruleReview: 'See the warning again',
-  statusTitle: 'PoeRedux in BAGUNCINHAS',
+  statusTitle: 'Helicopter in BAGUNCINHAS',
   installed: 'Installed version',
   notInstalled: 'Not downloaded yet',
   latest: 'Latest version',
@@ -347,17 +347,17 @@ const EN: HelicopterText = {
   update: 'Update',
   downloading: 'Downloading…',
   open: 'Open the Helicopter',
-  running: 'The Helicopter is open. Use the PoeRedux window.',
+  running: 'The Helicopter is open. Use the window that opened.',
   whatsNew: "What's new in this version",
   stepsTitle: 'How to use it, step by step',
   steps: [
     {
       title: 'Close the game',
-      body: 'PoeRedux can only change the files while Path of Exile is closed.',
+      body: 'The Helicopter can only change the files while Path of Exile is closed.',
     },
     {
       title: 'Open the Helicopter',
-      body: 'Click "Open the Helicopter". The first time, BAGUNCINHAS downloads the official PoeRedux and checks the file (SHA-256) before opening it.',
+      body: 'Click "Open the Helicopter". The first time, BAGUNCINHAS downloads the official release and checks the file (SHA-256) before opening it.',
     },
     {
       title: 'Pick the game and the file',
@@ -374,7 +374,7 @@ const EN: HelicopterText = {
   ],
   gameFileTitle: 'Game file found',
   gameFileNone:
-    'I could not find the game in the usual folders. In PoeRedux, use Browse and look for the folder where Path of Exile 2 is installed.',
+    'I could not find the game in the usual folders. In the Helicopter window, use Browse and look for the folder where Path of Exile 2 is installed.',
   showInFolder: 'Show in folder',
   patchesTitle: 'What each feature does',
   filterAll: 'All',
@@ -386,11 +386,11 @@ const EN: HelicopterText = {
   tipLabel: 'Tip',
   undoTitle: 'How to undo',
   undo: [
-    'In PoeRedux, click "Restore original": it puts the original files back and deletes the backup.',
+    'In the Helicopter window, click "Restore original": it puts the original files back and deletes the backup.',
     'Do not delete the backup while patches are applied, or Restore cannot undo them.',
     "If something goes wrong: on Steam, Properties › Installed Files › Verify integrity. In GGG's client, run PackCheck.exe from the game folder.",
   ],
-  patchedYes: 'PoeRedux has patches applied to PoE 2 (a backup exists).',
+  patchedYes: 'The Helicopter has patches applied to PoE 2 (a backup exists).',
   patchedNo: 'No patches applied to PoE 2 right now.',
   openLogs: 'Open the logs',
   openBackups: 'Open the backups',

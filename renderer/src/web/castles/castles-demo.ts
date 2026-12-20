@@ -6,7 +6,7 @@ const SNAPSHOT: [number, number, number, number, number, number[]][] = [[-2,12,0
 
 const FACTIONS: CastleFaction[] = ['Ezomyte', 'Maraketh', 'Karui'];
 const OWNERS = ['Lobo#4004', 'Areia#2002', 'Tala#3003', 'Brasa#5005', 'Rio#6006', 'Duna#7007', 'Mar#8008'];
-const ME = 'Exilado#1001';
+const ME = 'Bagunca#1001';
 const MINE = [10, 48];
 const SIEGE = [7, 48];
 const BLOOD_MOON = [56, 13];

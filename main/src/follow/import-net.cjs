@@ -6,7 +6,7 @@ const { fail, FollowError } = require('./follow-errors.cjs');
 const MAX_BYTES = 5 * 1024 * 1024;
 const TIMEOUT_MS = 15000;
 const MAX_REDIRECTS = 3;
-const USER_AGENT = 'GuiaDoExilado (build import)';
+const USER_AGENT = 'Baguncinhas (build import)';
 
 function statusError(status) {
   if (status === 404 || status === 410) return 'not-found';

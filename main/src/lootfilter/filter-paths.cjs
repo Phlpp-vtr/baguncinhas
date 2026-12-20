@@ -4,8 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-// No spaces on purpose (`/itemfilter GuiaDoExilado`).
-const LOCAL_NAME = 'GuiaDoExilado';
+// No spaces on purpose (`/itemfilter Baguncinhas`).
+const LOCAL_NAME = 'Baguncinhas';
 const GAME_FOLDER = path.join('My Games', 'Path of Exile 2');
 const HEADER_LINES = 30;
 const MAX_FILTER_BYTES = 5 * 1024 * 1024;

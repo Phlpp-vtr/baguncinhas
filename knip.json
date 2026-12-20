@@ -6,7 +6,6 @@
     "main/src/lootfilter/alert-sound-worker.cjs",
     "dataParser/*.mjs",
     "scripts/*.{mjs,cjs}",
-    "cloudflare/twitch-status/worker.js"
   ],
   "project": ["main/src/**/*.cjs", "renderer/src/**/*.ts", "ipc/**/*.ts", "dataParser/**/*.mjs", "scripts/**/*.{mjs,cjs}"],
   "ignoreDependencies": ["prettier"]

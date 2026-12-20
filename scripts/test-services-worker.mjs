@@ -1131,7 +1131,7 @@ await test('discord: botão Pedir no post anota o pedido e devolve o sussurro', 
   const before = DB.raw.prepare('SELECT COUNT(*) AS n FROM requests WHERE requester_id = ?').get('100000000000000055').n;
   const r1 = await press('100000000000000055', `ask:${svc.id}`);
   assert.equal(r1.data.data.flags, 64, 'only the clicker sees it');
-  assert.match(r1.data.data.content, new RegExp(`\\n\`\`\`\\n@${svc.character} Olá, quero contratar seu serviço ".+" por \\d+ \\w+ \\(Guia do Exilado\\)\\.\\n\`\`\``));
+  assert.match(r1.data.data.content, new RegExp(`\\n\`\`\`\\n@${svc.character} Olá, quero contratar seu serviço ".+" por \\d+ \\w+ \\(BAGUNCINHAS\\)\\.\\n\`\`\``));
   assert.match(r1.data.data.content, /15 minutos/);
   const enPress = await interact({ type: 3, id: '4', token: 't', locale: 'en-US', member: { user: { id: '100000000000000055' }, roles: [] }, data: { custom_id: `ask:${svc.id}`, component_type: 2 } });
   assert.match(enPress.data.data.content, /^Pedido anotado\./, 'Portuguese even for en-US');

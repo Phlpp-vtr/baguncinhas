@@ -78,9 +78,9 @@ same(pobData.parseNotes('<PathOfBuilding2><Notes>^xFF0000Fogo^7 acima de 30%\n\n
 same(pobData.parseNotes('<Notes>\n\t\t\n\t</Notes>'), '', 'notas vazias');
 
 // --- PoB build with one stage (the author's Stormweaver) ---
-const code = fs.readFileSync(path.join(fixtures, 'pob-zahduk.txt'), 'utf8').trim();
+const code = fs.readFileSync(path.join(fixtures, 'pob-exemplo.txt'), 'utf8').trim();
 const xml = zlib.inflateSync(Buffer.from(code.replace(/-/g, '+').replace(/_/g, '/'), 'base64')).toString('utf8');
-same(xml, fs.readFileSync(path.join(fixtures, 'pob-zahduk.xml'), 'utf8'), 'código do PoB = XML salvo');
+same(xml, fs.readFileSync(path.join(fixtures, 'pob-exemplo.xml'), 'utf8'), 'código do PoB = XML salvo');
 const sorc = pobFollow.buildFromPobXml(xml, { id: 'sorc', importedAt: 1 });
 same([sorc.className, sorc.ascendancy, sorc.stages.length, sorc.notes], ['Sorceress', 'Stormweaver', 1, ''], 'build do PoB sem etapas');
 const st = sorc.stages[0];

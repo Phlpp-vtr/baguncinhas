@@ -6,7 +6,7 @@
   "readMin": 5,
   "desc": "Set up a loot filter on FilterBlade and adjust it in BAGUNCINHAS.",
   "cover": "cover.webp",
-  "creator": "zahduk",
+  "creator": "baguncinhas",
   "about": [
     {
       "t": "p",
@@ -230,7 +230,7 @@
         },
         {
           "t": "p",
-          "text": "To use the changes, click **Apply in game**. BAGUNCINHAS saves a copy of the filter with the changes, named **GuiaDoExilado**, and the game starts using that copy."
+          "text": "To use the changes, click **Apply in game**. BAGUNCINHAS saves a copy of the filter with the changes, named **Baguncinhas**, and the game starts using that copy."
         },
         {
           "t": "callout",
@@ -273,7 +273,7 @@
         {
           "t": "callout",
           "kind": "warn",
-          "text": "**Important:** **Apply in game** and **Get update** send a command in the game chat, so Path of Exile 2 has to be open. With the game closed, **Apply in game** only saves the filter; then just choose **GuiaDoExilado** in the game options."
+          "text": "**Important:** **Apply in game** and **Get update** send a command in the game chat, so Path of Exile 2 has to be open. With the game closed, **Apply in game** only saves the filter; then just choose **Baguncinhas** in the game options."
         }
       ]
     }

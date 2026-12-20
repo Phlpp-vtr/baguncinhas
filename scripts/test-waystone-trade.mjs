@@ -267,7 +267,7 @@ test('variante com linhas de grupos diferentes não vale', () => {
 // Every current waystone mod against the real site data (fresh file or the app's cache).
 const root = path.resolve(import.meta.dirname, '..');
 const readJson = (f) => JSON.parse(fs.readFileSync(f, 'utf8'));
-const appCache = process.env.APPDATA && path.join(process.env.APPDATA, 'guia-do-exilado', 'price-data', 'trade-data-en.json');
+const appCache = process.env.APPDATA && path.join(process.env.APPDATA, 'BAGUNCINHAS', 'price-data', 'trade-data-en.json');
 const siteStats = process.env.TRADE_STATS_EN ? readJson(process.env.TRADE_STATS_EN).result : appCache && fs.existsSync(appCache) ? readJson(appCache).stats : null;
 if (siteStats) {
   const { CURRENT_WAYSTONE_MODS } = await import('../renderer/src/web/map-check/map-mods-pt.ts');

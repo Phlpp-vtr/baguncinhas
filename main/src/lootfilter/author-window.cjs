@@ -121,7 +121,7 @@ let checking = null;
 // The player passes the Cloudflare check (or signs in) in a visible window; the list is read from it → { html } or { error: 'cancelled' }.
 function checkProfile() {
   if (checking) return checking;
-  const { win, closed } = openSiteWindow(PROFILE_URL, tr('Filtros do Zahduk: verificação do site', "Zahduk's filters: site check"));
+  const { win, closed } = openSiteWindow(PROFILE_URL, tr('Filtros prontos: verificação do site', 'Ready-made filters: site check'));
   checking = (async () => {
     const until = Date.now() + CHECK_TIMEOUT_MS;
     let gone = false;

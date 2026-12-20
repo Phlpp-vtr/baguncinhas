@@ -25,7 +25,7 @@ const MAX_ACCOUNT = 64;
 const MAX_LEAGUES_KEPT = 10;
 const MAX_CANDIDATES = 8;
 const NOTIFY_KEYS_MAX = 500;
-const USER_AGENT = 'GuiaDoExilado';
+const USER_AGENT = 'Baguncinhas';
 
 class CastlesError extends Error {
   constructor(code, message) {

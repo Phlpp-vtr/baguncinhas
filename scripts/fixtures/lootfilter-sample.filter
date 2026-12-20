@@ -3,7 +3,7 @@
 #version:0.1
 #realm:poe2
 #===============================================================================================================
-# Sample loot filter written for the Guia do Exilado tests (same shape as the generated filters, made-up tiers)
+# Sample loot filter written for the BAGUNCINHAS tests (same shape as the generated filters, made-up tiers)
 #===============================================================================================================
 
 Show # %D7 $type->gold $tier->stack2 !gold_large

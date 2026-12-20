@@ -4,14 +4,11 @@
 
 <p align="center"><b><a href="https://github.com/Phlpp-vtr/baguncinhas/releases/latest">Baixar a última versão</a></b> · <a href="#indicar-uma-build">Indicar uma build</a> · <a href="#helicóptero">Helicóptero</a></p>
 
-> O BAGUNCINHAS é um fork do [Guia do Exilado](https://github.com/zahduk/guia-do-exilado) (MIT). Todo o trabalho das telas de campanha,
-> price check, regex, upgrader e afins é de lá; aqui entram o **Helicóptero** e as **builds indicadas pelos amigos**.
-
 > Na primeira vez, o Windows pode avisar "aplicativo não reconhecido". Clique em **Mais informações → Executar assim mesmo**: o app ainda não tem certificado de assinatura.
 
 ## O que tem
 
-- **Helicóptero:** câmera mais alta, minimapa revelado e menos poluição na tela, pelo [PoeRedux](https://github.com/Gineticus/PoeRedux), que o app baixa, atualiza e abre. Com passo a passo e explicação de cada função. **Fora das regras da GGG** (veja abaixo).
+- **Helicóptero:** câmera mais alta, minimapa revelado e menos poluição na tela, que o app baixa, atualiza e abre. Com passo a passo e explicação de cada função. **Fora das regras da GGG** (veja abaixo).
 - **Builds:** dicas de build indicadas pelos amigos, que aparecem para todo mundo que usa o app.
 - **Campanha, HUD e layouts das áreas:** passo a passo dos atos com cronômetro e o mapa da área por cima do jogo.
 - **Price check (Ctrl+D), comparar item e Upgrader:** preços do trade e upgrades para a sua build do Path of Building 2.
@@ -19,13 +16,13 @@
 
 ## Helicóptero
 
-O Helicóptero usa o PoeRedux, que **altera os arquivos do jogo**. Os Termos de Uso da GGG proíbem isso, e algumas funções
+O Helicóptero usa um programa externo de código aberto que **altera os arquivos do jogo** (créditos em [NOTICE.md](NOTICE.md)). Os Termos de Uso da GGG proíbem isso, e algumas funções
 (minimapa revelado, ícones de monstros) dão vantagem. **Quem usa pode ter a conta suspensa ou banida.**
 
 - Ao abrir a aba, o app avisa e só continua se você aceitar. O aviso volta a cada vez que o app é aberto.
 - O app **não esconde** nada da GGG. Sem usar a aba, o resto do BAGUNCINHAS segue as regras ([POLITICAS_GGG.md](docs/POLITICAS_GGG.md)).
-- O PoeRedux é baixado só da página oficial do GitHub, e o arquivo é conferido pelo SHA-256 antes de abrir.
-- Para desfazer: **Restore original** no PoeRedux, ou verificar a integridade dos arquivos na Steam/Epic.
+- O programa é baixado só da página oficial do GitHub, e o arquivo é conferido pelo SHA-256 antes de abrir.
+- Para desfazer: **Restore original** na janela do Helicóptero, ou verificar a integridade dos arquivos na Steam/Epic.
 
 ## Indicar uma build
 

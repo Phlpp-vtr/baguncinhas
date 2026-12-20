@@ -9,7 +9,7 @@ import { SlideIndicatorDirective } from '../ui/slide-indicator.directive';
 import { CampaignSettingsComponent } from '../leveling/campaign-settings.component';
 import { MapsSettingsComponent } from '../map-check/maps-settings.component';
 import { RegexSettingsComponent } from '../stash-search/regex-settings.component';
-import { COMMUNITY_SECTION, SECTIONS, SUPPORT_SECTION, SettingsState, sectionAlias } from './settings.state';
+import { COMMUNITY_SECTION, SECTIONS, SettingsState, sectionAlias } from './settings.state';
 import { SettingsGameComponent } from './settings-game.component';
 import { SettingsHotkeysComponent } from './settings-hotkeys.component';
 import { SettingsOverlaysComponent } from './settings-overlays.component';
@@ -17,7 +17,6 @@ import { SettingsPriceComponent } from './settings-price.component';
 import { SettingsObsComponent } from './settings-obs.component';
 import { SettingsVersionComponent } from './settings-version.component';
 import { SettingsAboutComponent } from './settings-about.component';
-import { SettingsSupportComponent } from './settings-support.component';
 import { SettingsCommunityComponent } from './settings-community.component';
 import { applySettingsFilter } from './settings-search';
 
@@ -38,7 +37,6 @@ import { applySettingsFilter } from './settings-search';
     SettingsObsComponent,
     SettingsVersionComponent,
     SettingsAboutComponent,
-    SettingsSupportComponent,
     SettingsCommunityComponent,
   ],
   providers: [SettingsState],
@@ -50,7 +48,6 @@ import { applySettingsFilter } from './settings-search';
 export class SettingsComponent {
   protected readonly state = inject(SettingsState);
   protected readonly sections = SECTIONS;
-  protected readonly support = SUPPORT_SECTION;
   protected readonly community = COMMUNITY_SECTION;
   // -1 while not searching.
   protected readonly found = signal(-1);

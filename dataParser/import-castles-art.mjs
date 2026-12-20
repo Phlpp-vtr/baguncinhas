@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const outDir = path.join(root, 'renderer', 'public', 'art', 'castles');
-const UA = 'Mozilla/5.0 (compatible; guia-do-exilado-import; +https://github.com/zahduk/guia-do-exilado)';
+const UA = 'Mozilla/5.0 (compatible; baguncinhas-import; +https://github.com/Phlpp-vtr/baguncinhas)';
 const HOSTS = new Set(['web.poecdn.com', 'cdn.poe2db.tw']);
 const MAX_BYTES = 5 * 1024 * 1024;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

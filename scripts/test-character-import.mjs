@@ -9,8 +9,8 @@ import { ROOT, requireMain, collector } from './fixtures/test-harness.mjs';
 const { ok, same, done } = collector('meu personagem');
 const require = createRequire(import.meta.url);
 const fixtures = path.join(ROOT, 'scripts', 'fixtures', 'follow');
-const code = fs.readFileSync(path.join(fixtures, 'pob-zahduk.txt'), 'utf8').trim();
-const xml = fs.readFileSync(path.join(fixtures, 'pob-zahduk.xml'), 'utf8');
+const code = fs.readFileSync(path.join(fixtures, 'pob-exemplo.txt'), 'utf8').trim();
+const xml = fs.readFileSync(path.join(fixtures, 'pob-exemplo.xml'), 'utf8');
 
 const electron = { app: { getPath: () => os.tmpdir() }, ipcMain: { handle: () => undefined } };
 const characterIpc = requireMain('character/character-ipc.cjs', {

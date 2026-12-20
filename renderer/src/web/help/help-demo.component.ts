@@ -14,7 +14,7 @@ const RUN = {
   area: 'g2_9_2',
   next: 'g2_town',
   build: 'Pathfinder ice shot',
-  filter: 'Zahduk campanha Crossbow',
+  filter: 'Campanha Crossbow',
   favorites: ['Helm, Bodys, Gloves', 'Boots with movement speed', 'Crossbows — Adds Physical Damage + Adds Fire Damage +6'],
   filterMoves: [
     { base: 'Exalted Orb', from: 's', to: 'd' },

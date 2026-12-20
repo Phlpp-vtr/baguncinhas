@@ -21,7 +21,7 @@ const ok = (cond, msg) => {
 };
 const same = (a, b, msg) => ok(JSON.stringify(a) === JSON.stringify(b), `${msg}: ${JSON.stringify(a)} != ${JSON.stringify(b)}`);
 
-const xml = fs.readFileSync(path.join(fixtures, 'pob-zahduk.xml'), 'utf8');
+const xml = fs.readFileSync(path.join(fixtures, 'pob-exemplo.xml'), 'utf8');
 const followed = pobFollow.buildFromPobXml(xml, { id: 'sorc', importedAt: 1 });
 const stage = followed.stages[0];
 const mine = pobData.parseBuildData(xml);

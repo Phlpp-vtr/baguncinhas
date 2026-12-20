@@ -8,7 +8,7 @@ import path from 'node:path';
 
 const src = process.argv[2];
 if (!src) throw new Error('Informe o stats.ndjson (en) do Exiled-Exchange-2');
-const siteFile = process.argv[3] ?? path.join(process.env.APPDATA ?? '', 'guia-do-exilado', 'price-data', 'trade-data-en.json');
+const siteFile = process.argv[3] ?? path.join(process.env.APPDATA ?? '', 'BAGUNCINHAS', 'price-data', 'trade-data-en.json');
 if (!fs.existsSync(siteFile)) throw new Error('Abra uma checagem de preço no app antes (precisa das listas do trade salvas) ou informe o arquivo');
 const dir = path.resolve(import.meta.dirname, '..', 'renderer', 'src', 'web', 'price-check', 'trade');
 const tradeKey = (t) => t.replace(/\+#/g, '#').replace(/\s+/g, ' ').trim().toLowerCase();

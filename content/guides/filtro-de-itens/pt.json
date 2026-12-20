@@ -9,7 +9,7 @@
   "readMin": 5,
   "desc": "Monte um filtro de itens no FilterBlade e ajuste-o no BAGUNCINHAS.",
   "cover": "cover.webp",
-  "creator": "zahduk",
+  "creator": "baguncinhas",
   "about": [
     {
       "t": "p",
@@ -233,7 +233,7 @@
         },
         {
           "t": "p",
-          "text": "Para usar as mudanças, clique em **Aplicar no jogo**. O BAGUNCINHAS salva uma cópia do filtro com as mudanças, chamada **GuiaDoExilado**, e o jogo passa a usar essa cópia."
+          "text": "Para usar as mudanças, clique em **Aplicar no jogo**. O BAGUNCINHAS salva uma cópia do filtro com as mudanças, chamada **Baguncinhas**, e o jogo passa a usar essa cópia."
         },
         {
           "t": "callout",
@@ -276,7 +276,7 @@
         {
           "t": "callout",
           "kind": "warn",
-          "text": "**Importante:** **Aplicar no jogo** e **Buscar atualização** mandam um comando no chat do jogo, então o Path of Exile 2 precisa estar aberto. Com o jogo fechado, **Aplicar no jogo** só salva o filtro; depois é só escolher **GuiaDoExilado** nas opções do jogo."
+          "text": "**Importante:** **Aplicar no jogo** e **Buscar atualização** mandam um comando no chat do jogo, então o Path of Exile 2 precisa estar aberto. Com o jogo fechado, **Aplicar no jogo** só salva o filtro; depois é só escolher **Baguncinhas** nas opções do jogo."
         }
       ]
     }

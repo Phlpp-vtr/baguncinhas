@@ -134,7 +134,7 @@ test('config: anything but an object is refused', () => {
 });
 test('config: log file must be a Client.txt', () => {
   const prev = { log: { file: 'C:\\PoE2\\logs\\Client.txt' } };
-  assert.equal(sanitizeConfig({ log: { file: 'C:\\Users\\x\\AppData\\Roaming\\Guia do Exilado\\Partitions\\ggg-trade\\Network\\Cookies' } }, prev).log.file, prev.log.file);
+  assert.equal(sanitizeConfig({ log: { file: 'C:\\Users\\x\\AppData\\Roaming\\BAGUNCINHAS\\Partitions\\ggg-trade\\Network\\Cookies' } }, prev).log.file, prev.log.file);
   assert.equal(sanitizeConfig({ log: { file: 'D:\\Steam\\Path of Exile 2\\logs\\LatestClient.txt' } }, prev).log.file, 'D:\\Steam\\Path of Exile 2\\logs\\LatestClient.txt');
   assert.equal(sanitizeConfig({ log: { file: 'C:\\Kakao\\logs\\KakaoClient.txt' } }, prev).log.file, 'C:\\Kakao\\logs\\KakaoClient.txt');
   assert.equal(sanitizeConfig({ log: { file: null } }, prev).log.file, null);

@@ -48,7 +48,6 @@ export class LootfilterComponent implements OnInit {
   protected readonly navItems = computed<SideNavItem[]>(() => [
     { id: BUILD, icon: 'target', label: 'lf.build.title', accent: true },
     { id: VALUE, icon: 'coins', label: 'lf.value.title', accent: true },
-    { id: AUTHOR, icon: 'shield', label: 'lf.zh.title', accent: true },
     { id: HELP, icon: 'help', label: 'lf.howTo' },
     { id: CHANGES, icon: 'list', label: 'lf.changes', count: this.state.view()?.intents.length ?? 0 },
     ...this.state.groups().map((g) => ({

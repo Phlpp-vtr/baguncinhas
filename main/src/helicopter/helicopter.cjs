@@ -88,8 +88,8 @@ class Helicopter {
     if (!asset)
       throw new Error(
         tr(
-          'A versão mais nova do PoeRedux não tem o EXE esperado.',
-          'The latest PoeRedux release has no expected EXE.',
+          'A versão mais nova do Helicóptero não tem o EXE esperado.',
+          'The latest Helicopter release has no expected EXE.',
         ),
       );
     this.release = {
@@ -189,7 +189,7 @@ class Helicopter {
     if (this.busy) return this.status;
     if (this.child) {
       this.set({
-        error: tr('Feche o PoeRedux antes de atualizar.', 'Close PoeRedux before updating.'),
+        error: tr('Feche o Helicóptero antes de atualizar.', 'Close the Helicopter before updating.'),
       });
       return this.status;
     }
@@ -245,7 +245,7 @@ class Helicopter {
     } catch (err) {
       this.set({
         error:
-          tr('Não consegui abrir o PoeRedux: ', 'Could not open PoeRedux: ') +
+          tr('Não consegui abrir o Helicóptero: ', 'Could not open the Helicopter: ') +
           String(err.message || err),
       });
     }

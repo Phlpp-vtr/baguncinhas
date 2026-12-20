@@ -5,7 +5,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const gemDir = path.join(root, 'renderer', 'public', 'icons', 'gems');
 const out = path.join(root, 'renderer', 'public', 'data', 'gem-icons.json');
-const UA = 'Mozilla/5.0 (compatible; guia-do-exilado-import; +https://github.com/zahduk/guia-do-exilado)';
+const UA = 'Mozilla/5.0 (compatible; baguncinhas-import; +https://github.com/Phlpp-vtr/baguncinhas)';
 const PAGES = ['Skill_Gems', 'Support_Gems'];
 const PAUSE_MS = 150;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

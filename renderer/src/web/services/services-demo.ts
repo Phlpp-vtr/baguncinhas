@@ -80,14 +80,14 @@ export function demoServices(kind: ServiceKind): ServiceItem[] {
 
 export function demoMe(): ServicesMe {
   const now = Date.now();
-  const link = { id: 9, character: 'ExiladoDemo', account: 'Exilado#1234', league: DEMO_LEAGUE, verified: true, verifiedAt: now - 3 * DAY };
-  const me: DemoOwner = { character: link.character, name: 'exilado', tier: 'bronze', count: 6, average: 4.7 };
+  const link = { id: 9, character: 'BaguncaDemo', account: 'Bagunca#1234', league: DEMO_LEAGUE, verified: true, verifiedAt: now - 3 * DAY };
+  const me: DemoOwner = { character: link.character, name: 'bagunca', tier: 'bronze', count: 6, average: 4.7 };
   nextId = 900;
-  const own = (s: ServiceItem, leftH: number): ServiceItem => ({ ...s, owner: { id: '9999', name: 'exilado' }, expiresAt: now + leftH * HOUR });
+  const own = (s: ServiceItem, leftH: number): ServiceItem => ({ ...s, owner: { id: '9999', name: 'bagunca' }, expiresAt: now + leftH * HOUR });
   return {
     loggedIn: true,
-    user: { id: '9999', name: 'exilado' },
-    links: [link, { id: 10, character: 'ReservaDemo', account: 'Exilado#1234', league: DEMO_LEAGUE, verified: false, verifiedAt: null }],
+    user: { id: '9999', name: 'bagunca' },
+    links: [link, { id: 10, character: 'ReservaDemo', account: 'Bagunca#1234', league: DEMO_LEAGUE, verified: false, verifiedAt: null }],
     services: [
       own(item('service', me, { type: 'boss', title: 'Xesht no Ato 2', amount: 2, currency: 'divine', eta: '15m', schedule: hours(BR, true, WEEKDAYS) }, 24), 6 * 24),
       own(item('sell', me, { type: 'bases', title: 'Utility Belt', amount: 0.12, currency: 'divine', qty: 300, minQty: 30, schedule: hours(BR, false) }, 96), 3 * 24),

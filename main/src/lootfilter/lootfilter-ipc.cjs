@@ -1,5 +1,5 @@
 'use strict';
-// The followed online filter is never changed; the changes go to a copy (GuiaDoExilado.filter).
+// The followed online filter is never changed; the changes go to a copy (Baguncinhas.filter).
 // One click = one chat message: Apply and Fetch update are always separate clicks.
 const { app, dialog, ipcMain } = require('electron');
 const fs = require('node:fs');

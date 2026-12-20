@@ -138,7 +138,7 @@ class TradeClient {
 
   userAgent() {
     const base = (app.userAgentFallback || '').replace(/\s+Electron\/\S+/i, '').replace(/\s+baguncinhas\/\S+/i, '');
-    return `${base} GuiaDoExilado/${app.getVersion()}`.trim();
+    return `${base} Baguncinhas/${app.getVersion()}`.trim();
   }
 
   async hasLogin() {

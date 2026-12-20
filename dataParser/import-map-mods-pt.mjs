@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const root = path.resolve(import.meta.dirname, '..');
 const file = path.join(root, 'renderer/public/data/map-mods.json');
-const UA = { 'User-Agent': 'GuiaDoExilado-import (dados abertos)' };
+const UA = { 'User-Agent': 'Baguncinhas-import (dados abertos)' };
 
 const get = async (host) => {
   const r = await fetch(`https://${host}/api/trade2/data/stats`, { headers: UA });

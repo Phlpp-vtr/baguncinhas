@@ -19,7 +19,7 @@ const { importBuild } = require('../main/src/follow/follow-import.cjs');
 const root = path.resolve(import.meta.dirname, '..');
 const fixtures = path.join(root, 'scripts', 'fixtures', 'follow');
 const fixture = (name) => JSON.parse(fs.readFileSync(path.join(fixtures, name), 'utf8'));
-const pobCode = fs.readFileSync(path.join(fixtures, 'pob-zahduk.txt'), 'utf8').trim();
+const pobCode = fs.readFileSync(path.join(fixtures, 'pob-exemplo.txt'), 'utf8').trim();
 let errorsFound = 0;
 let checked = 0;
 const ok = (cond, msg) => {
@@ -336,7 +336,7 @@ const mobBuild = (file, opts = {}) => {
     sourceUrl: j.source,
   });
 };
-same(pasteMod.buildFromPobText(fs.readFileSync(new URL('./fixtures/follow/pob-zahduk.xml', import.meta.url), 'utf8').replace(/ascendClassName="[^"]*"/, 'ascendClassName="None"'), { id: 'n', importedAt: 1 }).ascendancy, '', 'PoB sem ascendência: não vira "None"');
+same(pasteMod.buildFromPobText(fs.readFileSync(new URL('./fixtures/follow/pob-exemplo.xml', import.meta.url), 'utf8').replace(/ascendClassName="[^"]*"/, 'ascendClassName="None"'), { id: 'n', importedAt: 1 }).ascendancy, '', 'PoB sem ascendência: não vira "None"');
 const huntress = mobBuild('mobalytics-public-act-titles.json');
 {
   // Weapon set points come in set1Tree/set2Tree, apart from mainTree (chaos-dot-lich-starter, 10/12/2026).
@@ -1023,7 +1023,7 @@ try {
 }
 
 function pobFollowSets() {
-  const xml = fs.readFileSync(new URL('./fixtures/follow/pob-zahduk.xml', import.meta.url), 'utf8');
+  const xml = fs.readFileSync(new URL('./fixtures/follow/pob-exemplo.xml', import.meta.url), 'utf8');
   const b = require('../main/src/follow/pob-follow.cjs').buildFromPobXml(xml, { id: 'w' });
   const kept = store.cleanBuild(b);
   const tree = kept.stages.find((s) => s.tree)?.tree;

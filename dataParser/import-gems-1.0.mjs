@@ -8,7 +8,7 @@ const gemDir = path.join(root, 'renderer', 'public', 'icons', 'gems');
 const catalogFile = path.join(dataDir, 'gem-catalog.json');
 const iconsFile = path.join(dataDir, 'gem-icons.json');
 const SITE = 'https://vaal.tools';
-const UA = 'Mozilla/5.0 (compatible; guia-do-exilado-import; +https://github.com/zahduk/guia-do-exilado)';
+const UA = 'Mozilla/5.0 (compatible; baguncinhas-import; +https://github.com/Phlpp-vtr/baguncinhas)';
 const PAUSE_MS = 300;
 // The site shows this picture when it has no art for the skill yet.
 const PLACEHOLDER_ICON = /\/icons\/[0-9a-f]{16}\.webp$/;

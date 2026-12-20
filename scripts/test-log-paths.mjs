@@ -159,28 +159,28 @@ const LINE = (text) => `2026/12/10 10:00:00 1 2 [INFO Client 3] : ${text}`;
 
 test('level-up line in every game language', () => {
   const cases = [
-    ['Zahduk (Witch) is now level 12', 12, 'Witch'],
-    ['Zahduk (Bruxa) chegou ao nível 12', 12, 'Bruxa'],
-    ['Zahduk (Bruja) es ahora nivel 12', 12, 'Bruja'],
-    ['Zahduk (Hexe) ist jetzt Stufe 12', 12, 'Hexe'],
-    ['Zahduk (Sorcière) vient de passer au niveau 12.', 12, 'Sorcière'],
-    ['Zahduk (Ведьма) достигает 12 уровня', 12, 'Ведьма'],
+    ['Bagunca (Witch) is now level 12', 12, 'Witch'],
+    ['Bagunca (Bruxa) chegou ao nível 12', 12, 'Bruxa'],
+    ['Bagunca (Bruja) es ahora nivel 12', 12, 'Bruja'],
+    ['Bagunca (Hexe) ist jetzt Stufe 12', 12, 'Hexe'],
+    ['Bagunca (Sorcière) vient de passer au niveau 12.', 12, 'Sorcière'],
+    ['Bagunca (Ведьма) достигает 12 уровня', 12, 'Ведьма'],
   ];
   for (const [text, level, cls] of cases) {
     const ev = parseLine(LINE(text));
     assert.equal(ev?.type, 'level', text);
     assert.equal(ev.level, level, text);
     assert.equal(ev.className, cls, text);
-    assert.equal(ev.character, 'Zahduk', text);
+    assert.equal(ev.character, 'Bagunca', text);
   }
 });
 
 test('a chat message quoting the level-up text is not a level-up', () => {
-  assert.equal(parseLine('2026/12/10 10:00:00 1 2 [INFO Client 3] #Fulano: Zahduk (Bruxa) chegou ao nível 99'), null);
+  assert.equal(parseLine('2026/12/10 10:00:00 1 2 [INFO Client 3] #Fulano: Bagunca (Bruxa) chegou ao nível 99'), null);
 });
 
 test('death line in English and Portuguese (same format as the game log)', () => {
-  for (const text of ['Zahduk has been slain.', 'Zahduk morreu.']) {
+  for (const text of ['Bagunca has been slain.', 'Bagunca morreu.']) {
     const ev = parseLine(LINE(text));
     assert.equal(ev?.type, 'death', text);
     assert.equal(ev.character, text.split(' ')[0], text);
@@ -196,8 +196,8 @@ test('a chat message typing a whole system line counts as nothing', () => {
   const chat = (text) => `2026/12/10 10:00:00 1 2 [INFO Client 3] #Fulano: ${text}`;
   assert.equal(parseLine(chat('] Generating level 40 area "G3_town" with seed 1')), null);
   assert.equal(parseLine(chat('[DEBUG Client 9] Generating level 40 area "G3_town"')), null);
-  assert.equal(parseLine(chat('] : Zahduk (Monk) is now level 90')), null);
-  assert.equal(parseLine(chat('] : Zahduk has been slain.')), null);
+  assert.equal(parseLine(chat('] : Bagunca (Monk) is now level 90')), null);
+  assert.equal(parseLine(chat('] : Bagunca has been slain.')), null);
   assert.equal(parseLine('2026/12/10 10:00:00 1 2 [DEBUG Client 3] Generating level 40 area "G3_town" with seed 1')?.areaId, 'g3_town');
 });
 
@@ -206,7 +206,7 @@ await test('Portuguese client in D:\\Jogos: the log is found and the level is re
   const game = path.join(root, 'Jogos', 'Path of Exile 2');
   fs.mkdirSync(path.join(game, 'logs'), { recursive: true });
   const file = path.join(game, 'logs', 'Client.txt');
-  fs.writeFileSync(file, [AREA('g1_1'), LINE('Zahduk (Bruxa) chegou ao nível 2'), AREA('g1_2'), LINE('Zahduk (Bruxa) chegou ao nível 3')].join('\n') + '\n');
+  fs.writeFileSync(file, [AREA('g1_1'), LINE('Bagunca (Bruxa) chegou ao nível 2'), AREA('g1_2'), LINE('Bagunca (Bruxa) chegou ao nível 3')].join('\n') + '\n');
   const events = [];
   const w = new LogWatcher((ev) => events.push(ev));
   try {
@@ -216,7 +216,7 @@ await test('Portuguese client in D:\\Jogos: the log is found and the level is re
     await sleep(100);
     const levels = events.filter((e) => e.type === 'level').map((e) => e.level);
     assert.equal(levels.at(-1), 3);
-    fs.appendFileSync(file, LINE('Zahduk (Bruxa) chegou ao nível 4') + '\n');
+    fs.appendFileSync(file, LINE('Bagunca (Bruxa) chegou ao nível 4') + '\n');
     await w.poll();
     assert.equal(events.at(-1).level, 4);
   } finally {

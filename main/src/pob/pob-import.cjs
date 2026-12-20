@@ -30,7 +30,7 @@ async function fetchPobbinXml(rawUrl) {
     const resp = await fetch(targetUrl, {
       method: 'GET',
       redirect: 'manual',
-      headers: { 'User-Agent': 'GuiaDoExilado-PoB/1.0' },
+      headers: { 'User-Agent': 'Baguncinhas-PoB/1.0' },
       signal: AbortSignal.timeout(10000),
     });
 
